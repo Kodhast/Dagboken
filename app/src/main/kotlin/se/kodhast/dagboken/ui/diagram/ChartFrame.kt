@@ -11,6 +11,7 @@ import androidx.compose.ui.semantics.semantics
 import se.kodhast.dagboken.R
 import se.kodhast.dagboken.core.engine.health.MIN_TREND_POINTS
 import se.kodhast.ui.components.EmptyState
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.theme.Spacing
 
 /** Så många kända punkter behövs innan ett diagram ritas (TRD-13: en trend kräver två) – samma gräns som Idags trendrader (HEM-17). */
@@ -36,7 +37,7 @@ internal fun ChartFrame(
         // En nod för skärmläsaren med hela budskapet: "Vilopuls: för lite data än. <uppmaning>".
         val spoken = stringResource(R.string.chart_a11y_empty, label) + ". " + emptyHint
         EmptyState(
-            icon = R.drawable.ic_trend,
+            icon = UiR.drawable.ic_trend,
             title = emptyTitle,
             message = emptyHint,
             modifier = modifier.semantics(mergeDescendants = true) { contentDescription = spoken },

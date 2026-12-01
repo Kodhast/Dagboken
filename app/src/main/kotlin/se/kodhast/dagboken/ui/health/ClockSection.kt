@@ -46,7 +46,7 @@ fun ClockStatus(status: HealthStatus?, missing: Set<OptionalHealthMetric>?, onEv
     when (status) {
         HealthStatus.AVAILABLE -> NoticeBanner(
             stringResource(R.string.health_connected),
-            R.drawable.ic_watch,
+            UiR.drawable.ic_watch,
             onClick = null,
             tone = Tone.Positive,
             detail = stringResource(R.string.health_connected_detail)
@@ -64,7 +64,7 @@ fun ClockStatus(status: HealthStatus?, missing: Set<OptionalHealthMetric>?, onEv
         // Måtten i enumets ordning, inte mängdens – samma uppräkning varje gång.
         val names = OptionalHealthMetric.entries.filter { it in missing }.map { stringResource(it.label()) }
         StatPill(
-            R.drawable.ic_lock,
+            UiR.drawable.ic_lock,
             stringResource(R.string.health_missing_permissions_format, missing.size),
             names.joinToString(CHART_SEPARATOR),
             tone = Tone.Sun,
@@ -77,7 +77,7 @@ fun ClockStatus(status: HealthStatus?, missing: Set<OptionalHealthMetric>?, onEv
 
 @Composable
 private fun StatusBanner(title: Int, detail: Int, action: Int, tone: Tone, onClick: () -> Unit) {
-    NoticeBanner(stringResource(title), R.drawable.ic_watch, onClick, tone = tone, detail = stringResource(detail), action = stringResource(action))
+    NoticeBanner(stringResource(title), UiR.drawable.ic_watch, onClick, tone = tone, detail = stringResource(detail), action = stringResource(action))
 }
 
 /**
@@ -93,14 +93,14 @@ fun HealthTodaySection(state: ClockUiState) {
     val rowSpacing = LocalDetailSectionGap.current
     StatPillGrid(
         listOf(
-            StatPillItem(R.drawable.ic_steps, metricValue(WatchMetric.STEPS, day), stringResource(WatchMetric.STEPS.label())),
-            StatPillItem(R.drawable.ic_heart, metricValue(WatchMetric.HEART_RATE_AVG, day), stringResource(R.string.health_heart_rate_avg)),
-            StatPillItem(R.drawable.ic_heart, metricValue(WatchMetric.RESTING_HEART_RATE, day), stringResource(WatchMetric.RESTING_HEART_RATE.label()))
+            StatPillItem(UiR.drawable.ic_steps, metricValue(WatchMetric.STEPS, day), stringResource(WatchMetric.STEPS.label())),
+            StatPillItem(UiR.drawable.ic_heart, metricValue(WatchMetric.HEART_RATE_AVG, day), stringResource(R.string.health_heart_rate_avg)),
+            StatPillItem(UiR.drawable.ic_heart, metricValue(WatchMetric.RESTING_HEART_RATE, day), stringResource(WatchMetric.RESTING_HEART_RATE.label()))
         ),
         Tone.Neutral,
         rowSpacing = rowSpacing
     )
-    StatPill(R.drawable.ic_moon, metricValue(WatchMetric.SLEEP_TOTAL, day), stringResource(R.string.health_sleep_last_night), Tone.Neutral, Modifier.fillMaxWidth())
+    StatPill(UiR.drawable.ic_moon, metricValue(WatchMetric.SLEEP_TOTAL, day), stringResource(R.string.health_sleep_last_night), Tone.Neutral, Modifier.fillMaxWidth())
     day?.sleepStages?.takeUnless { it.isEmpty }?.let { stages ->
         Text(stagesText(stages), Modifier.padding(horizontal = Spacing.l), style = AppTypography.caption, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
@@ -119,9 +119,9 @@ fun HealthTodaySection(state: ClockUiState) {
     SleepFlagNotices(state.sleepFlags)
     StatPillGrid(
         listOf(
-            StatPillItem(R.drawable.ic_run, metricValue(WatchMetric.EXERCISE, day), stringResource(R.string.health_exercise_today)),
-            StatPillItem(R.drawable.ic_flame, metricValue(WatchMetric.ACTIVE_CALORIES, day), stringResource(WatchMetric.ACTIVE_CALORIES.label())),
-            StatPillItem(R.drawable.ic_route, metricValue(WatchMetric.DISTANCE, day), stringResource(WatchMetric.DISTANCE.label())),
+            StatPillItem(UiR.drawable.ic_run, metricValue(WatchMetric.EXERCISE, day), stringResource(R.string.health_exercise_today)),
+            StatPillItem(UiR.drawable.ic_flame, metricValue(WatchMetric.ACTIVE_CALORIES, day), stringResource(WatchMetric.ACTIVE_CALORIES.label())),
+            StatPillItem(UiR.drawable.ic_route, metricValue(WatchMetric.DISTANCE, day), stringResource(WatchMetric.DISTANCE.label())),
             StatPillItem(R.drawable.ic_oxygen, metricValue(WatchMetric.OXYGEN_SATURATION, day), stringResource(WatchMetric.OXYGEN_SATURATION.label()))
         ),
         Tone.Neutral,
@@ -139,7 +139,7 @@ internal fun SleepFlagNotices(flags: List<SleepFlag>) {
     flags.forEach { flag ->
         val icon = when (flag) {
             SleepFlag.LOW_OXYGEN_SATURATION -> R.drawable.ic_oxygen
-            SleepFlag.ELEVATED_SLEEPING_HEART_RATE -> R.drawable.ic_heart
+            SleepFlag.ELEVATED_SLEEPING_HEART_RATE -> UiR.drawable.ic_heart
         }
         NoticeBanner(stringResource(flag.label()), icon, onClick = null, Modifier.fillMaxWidth(), tone = Tone.Warning)
     }

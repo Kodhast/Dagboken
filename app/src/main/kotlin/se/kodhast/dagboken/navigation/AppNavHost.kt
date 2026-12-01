@@ -9,6 +9,7 @@ import se.kodhast.dagboken.ui.components.LogChoice
 import se.kodhast.dagboken.ui.sync.SyncEvent
 import se.kodhast.ui.common.SyncUiState
 import se.kodhast.ui.components.AppMenuItem
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.ToolbarAction
 import se.kodhast.ui.components.ToolbarItem
 import se.kodhast.ui.navigation.AppNavHost as LibraryNavHost
@@ -41,7 +42,7 @@ fun AppNavHost(
         modifier = modifier,
         sync = sync,
         onSyncErrorShown = { onSyncEvent(SyncEvent.WriteErrorShown) },
-        action = onLog?.let { ToolbarAction(logLabel, R.drawable.ic_add, logMenu(it)) },
+        action = onLog?.let { ToolbarAction(logLabel, UiR.drawable.ic_add, logMenu(it)) },
         onPopped = onPopped,
         account = account
     )
@@ -53,8 +54,8 @@ private fun logMenu(onPick: (LogChoice) -> Unit): List<AppMenuItem> = LogChoice.
 
 @Composable
 private fun toolbarItems(): List<ToolbarItem> = listOf(
-    ToolbarItem(stringResource(R.string.tab_today), R.drawable.ic_sun),
-    ToolbarItem(stringResource(R.string.tab_diary), R.drawable.ic_book),
-    ToolbarItem(stringResource(R.string.tab_trends), R.drawable.ic_trend),
-    ToolbarItem(stringResource(R.string.tab_medicines), R.drawable.ic_pill)
+    ToolbarItem(stringResource(R.string.tab_today), UiR.drawable.ic_sun),
+    ToolbarItem(stringResource(R.string.tab_diary), UiR.drawable.ic_book),
+    ToolbarItem(stringResource(R.string.tab_trends), UiR.drawable.ic_trend),
+    ToolbarItem(stringResource(R.string.tab_medicines), UiR.drawable.ic_pill)
 )

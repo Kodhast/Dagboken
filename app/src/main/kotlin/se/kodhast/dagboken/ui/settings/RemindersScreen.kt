@@ -43,6 +43,7 @@ import se.kodhast.ui.components.AppCard
 import se.kodhast.ui.components.EntityEditScreen
 import se.kodhast.ui.components.LabeledGroup
 import se.kodhast.ui.components.NoticeBanner
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.ReminderTimeRow
 import se.kodhast.ui.components.SwitchRow
 import se.kodhast.ui.components.rememberNotificationAccess
@@ -174,7 +175,7 @@ fun RemindersScreen(
         if (!access.notifications) {
             NoticeBanner(
                 stringResource(R.string.reminders_notifications_off),
-                R.drawable.ic_bell,
+                UiR.drawable.ic_bell,
                 onOpenNotificationSettings,
                 onClickLabel = stringResource(R.string.reminders_open_system_settings),
                 detail = stringResource(R.string.reminders_notifications_off_detail),
@@ -184,7 +185,7 @@ fun RemindersScreen(
         if (!access.exactAlarms) {
             NoticeBanner(
                 stringResource(R.string.reminders_exact_off),
-                R.drawable.ic_clock,
+                UiR.drawable.ic_clock,
                 onOpenExactAlarmSettings,
                 onClickLabel = stringResource(R.string.reminders_open_system_settings),
                 detail = stringResource(R.string.reminders_exact_off_detail),
@@ -247,7 +248,7 @@ private fun MomentSection(reminders: ReminderSettings, access: ReminderAccess, o
         if (moment.enabled && moment.takeover && !access.fullScreen) {
             NoticeBanner(
                 stringResource(R.string.reminders_full_screen_off),
-                R.drawable.ic_bell,
+                UiR.drawable.ic_bell,
                 onOpenFullScreenSettings,
                 onClickLabel = stringResource(R.string.reminders_open_system_settings),
                 detail = stringResource(R.string.reminders_full_screen_off_detail),

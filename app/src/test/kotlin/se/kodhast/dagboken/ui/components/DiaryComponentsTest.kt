@@ -58,7 +58,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import se.kodhast.dagboken.R
 import se.kodhast.dagboken.core.model.Feeling
 import se.kodhast.dagboken.core.model.Option
 import se.kodhast.dagboken.core.model.OptionKind
@@ -78,6 +77,7 @@ import se.kodhast.ui.components.InfoPill
 import se.kodhast.ui.components.NoteCard
 import se.kodhast.ui.components.NoticeBanner
 import se.kodhast.ui.components.QuantityStepper
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.ReminderTimeRow
 import se.kodhast.ui.components.SectionFoldout
 import se.kodhast.ui.components.StatPill
@@ -257,7 +257,7 @@ class DiaryComponentsTest {
     @Test
     fun `rubrikvarianten behåller räknaren stängd och hela raden växlar (NFR-18, HEM-22)`() {
         var expanded by mutableStateOf(true)
-        show { SectionFoldout("Mediciner", expanded, { expanded = !expanded }, icon = R.drawable.ic_pill, count = "3/5") { androidx.compose.material3.Text("Raderna") } }
+        show { SectionFoldout("Mediciner", expanded, { expanded = !expanded }, icon = UiR.drawable.ic_pill, count = "3/5") { androidx.compose.material3.Text("Raderna") } }
         rule.onNodeWithText("Raderna").assertIsDisplayed()
         rule.onNodeWithText("Mediciner").assert(button).assert(state("Utfälld")).assertHeightIsAtLeast(48.dp).performClick()
         rule.waitForIdle()
@@ -428,7 +428,7 @@ class DiaryComponentsTest {
     @Test
     fun `NoticeBanner med åtgärd men utan onClick fäller också`() {
         kotlin.test.assertFailsWith<IllegalArgumentException> {
-            show { NoticeBanner("Health Connect saknas", se.kodhast.dagboken.R.drawable.ic_watch, onClick = null, action = "Installera", tone = Tone.Warning) }
+            show { NoticeBanner("Health Connect saknas", se.kodhast.ui.components.R.drawable.ic_watch, onClick = null, action = "Installera", tone = Tone.Warning) }
         }
     }
 

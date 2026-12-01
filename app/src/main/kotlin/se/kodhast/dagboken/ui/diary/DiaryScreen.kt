@@ -49,6 +49,7 @@ import se.kodhast.ui.components.InfoPill
 import se.kodhast.ui.components.ListArchive
 import se.kodhast.ui.components.ListGroup
 import se.kodhast.ui.components.ListScrollRequest
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.theme.Tone
 
 @Composable
@@ -155,15 +156,15 @@ private fun emptyContent(controls: DiaryControls): EmptyContent {
     val period = pluralStringResource(R.plurals.diary_period, controls.years, controls.years)
     val single = filter.types.singleOrNull()
     return when {
-        filter.showsAll -> EmptyContent(R.drawable.ic_book, stringResource(R.string.diary_empty_title), stringResource(R.string.diary_empty_message, period))
+        filter.showsAll -> EmptyContent(UiR.drawable.ic_book, stringResource(R.string.diary_empty_title), stringResource(R.string.diary_empty_message, period))
 
         single != null -> EmptyContent(
-            R.drawable.ic_book,
+            UiR.drawable.ic_book,
             stringResource(single.emptyTitle),
             stringResource(R.string.diary_empty_type_message, stringResource(single.chip), period)
         )
 
-        else -> EmptyContent(R.drawable.ic_book, stringResource(R.string.diary_empty_title), stringResource(R.string.diary_empty_selected_message, period))
+        else -> EmptyContent(UiR.drawable.ic_book, stringResource(R.string.diary_empty_title), stringResource(R.string.diary_empty_selected_message, period))
     }
 }
 
@@ -175,7 +176,7 @@ private fun ShowOlder(years: Int, loading: Boolean, onEvent: (DiaryEvent) -> Uni
         { onEvent(DiaryEvent.ShowOlder) },
         Modifier.fillMaxWidth(),
         variant = ButtonVariant.Secondary,
-        icon = R.drawable.ic_expand_more,
+        icon = UiR.drawable.ic_expand_more,
         loading = loading
     )
 }

@@ -26,6 +26,7 @@ import se.kodhast.ui.components.AppDivider
 import se.kodhast.ui.components.EntityDetailScreen
 import se.kodhast.ui.components.MessageSnackbar
 import se.kodhast.ui.components.NoticeBanner
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.theme.Tone
 
 /** Export och import med sin ViewModel (SET-8, NAV-9). */
@@ -73,14 +74,14 @@ fun ExportImportScreen(
                 ChoiceRow(
                     R.string.export_title,
                     if (current.exporting) R.string.export_saving else R.string.export_subtitle,
-                    R.drawable.ic_download,
+                    UiR.drawable.ic_download,
                     { export.launch(exportFileName()) },
                     enabled = !current.busy
                 )
                 AppDivider()
-                ChoiceRow(R.string.import_title, R.string.import_note, R.drawable.ic_file, pickFile, enabled = !current.busy)
+                ChoiceRow(R.string.import_title, R.string.import_note, UiR.drawable.ic_file, pickFile, enabled = !current.busy)
             }
-            NoticeBanner(stringResource(R.string.export_note), R.drawable.ic_info, onClick = null, tone = Tone.Neutral)
+            NoticeBanner(stringResource(R.string.export_note), UiR.drawable.ic_info, onClick = null, tone = Tone.Neutral)
         } else {
             ImportStageContent(current.import, import, pickFile, stringResource(R.string.import_done), { import(ImportEvent.Reset) })
         }

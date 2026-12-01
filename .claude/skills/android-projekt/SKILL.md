@@ -52,7 +52,7 @@ byggkonfiguration och etapper står bara i [ARKITEKTUR.md](../../../ARKITEKTUR.m
 - Ordning: skill `shared-ui-components` (regel 4) går före allt, sedan `ui-style` (Dimma och teal), skill `diagram` för diagram. Skärmdumpar och kontraktstester: `testing-strategy`.
 - Tema: `MaterialExpressiveTheme`, `MotionScheme.expressive()`, `AppColors`, `AppTypography`, `AppShapes`, `Spacing`. 3.x-paletten "Sunrise Garden" finns inte längre.
 - Expressive- och Nav3-API:er används bara med namn och signaturer som `VerifiedApisTest` (`app/src/test`) bevisar.
-- Inga bildbibliotek i UI:t utom kontots foto (Coil med diskcache i `cacheDir`, töms vid utloggning – AUTH-3, skill `data-privacy-security`); ikoner är linjeikoner i `res/drawable`.
+- Inga bildbibliotek i UI:t utom kontots foto (Coil med diskcache i `cacheDir`, töms vid utloggning – AUTH-3, skill `data-privacy-security`); ikoner är android-ui:s Lucide-linjeikoner (`UiR.drawable.ic_*`), bara domänikonerna ligger i `res/drawable`.
 - Skärmstruktur: `XScreen(vm = hiltViewModel())` samlar state och lämnar till ramen, t.ex. `EntityListScreen(title, state = state.list, row = { PausableRow(…) }, add = AddAction(label, onClick), key = …)` med `vm.onEvent(PrescriptionsEvent.Add)`.
 - Fel, laddning och knappar: `DataError.toMessage()` i snackbar, `AppLoading`, `AppButton(loading = …)`. Sektionskort: `AppCard` + `SectionHeader`, ihopfällbara med `Foldout` (NFR-18). Postkort med `DagbokenEntryCard` enligt NFR-15/16, listrader enligt NFR-17.
 

@@ -8,8 +8,8 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import se.kodhast.dagboken.R
 import se.kodhast.ui.components.EmptyState
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.SectionHeader
 
 /**
@@ -32,13 +32,13 @@ class BrandStyleTest {
 
     @Test
     fun `sektionsrubrik med ikonruta får inga prickar`() {
-        rule.setContent { DagbokenTheme { SectionHeader("Veckan", icon = R.drawable.ic_calendar) } }
+        rule.setContent { DagbokenTheme { SectionHeader("Veckan", icon = UiR.drawable.ic_calendar) } }
         rule.onNodeWithTag(SECTION_DOTS, useUnmergedTree = true).assertDoesNotExist()
     }
 
     @Test
     fun `fullstort tomt läge visar hästen`() {
-        rule.setContent { DagbokenTheme { EmptyState(R.drawable.ic_book, "Inget loggat", "Logga något på Idag.") } }
+        rule.setContent { DagbokenTheme { EmptyState(UiR.drawable.ic_book, "Inget loggat", "Logga något på Idag.") } }
         rule.onNodeWithTag(EMPTY_STATE_MARK, useUnmergedTree = true).assertExists()
     }
 
@@ -47,8 +47,8 @@ class BrandStyleTest {
         rule.setContent {
             DagbokenTheme {
                 Column {
-                    EmptyState(R.drawable.ic_book, "Inget loggat", "Logga något på Idag.", compact = true)
-                    EmptyState(R.drawable.ic_wifi_off, "Kunde inte hämta", "Försök igen.", isError = true)
+                    EmptyState(UiR.drawable.ic_book, "Inget loggat", "Logga något på Idag.", compact = true)
+                    EmptyState(UiR.drawable.ic_wifi_off, "Kunde inte hämta", "Försök igen.", isError = true)
                 }
             }
         }

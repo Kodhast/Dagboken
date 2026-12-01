@@ -19,6 +19,7 @@ import se.kodhast.ui.common.DateFormat
 import se.kodhast.ui.components.AppBottomSheet
 import se.kodhast.ui.components.AppDivider
 import se.kodhast.ui.components.ItemRow
+import se.kodhast.ui.components.R as UiR
 
 /**
  * Ett måendetillfälle som [OccasionRow] – en gång för Idags Mående-kort (HEM-4, HEM-5) och plusknappens
@@ -74,7 +75,7 @@ fun DosePickerSheet(picker: DosePicker, onClose: () -> Unit, onOpen: (LogTarget)
                 ItemRow(
                     medicine.title(),
                     subtitle = prnLimits(medicine),
-                    icon = R.drawable.ic_pill,
+                    icon = UiR.drawable.ic_pill,
                     onClick = { onOpen(LogTarget.AsNeeded(medicine.id, picker.date)) },
                     navigates = true
                 )
@@ -84,7 +85,7 @@ fun DosePickerSheet(picker: DosePicker, onClose: () -> Unit, onOpen: (LogTarget)
         ItemRow(
             stringResource(R.string.dose_one_off),
             subtitle = stringResource(R.string.dose_one_off_help),
-            icon = R.drawable.ic_add,
+            icon = UiR.drawable.ic_add,
             onClick = { onOpen(LogTarget.OneOffDose(picker.date)) },
             navigates = true
         )
@@ -102,14 +103,14 @@ fun IllnessPickerSheet(picker: IllnessPicker, onClose: () -> Unit, onOpen: (LogT
             ItemRow(
                 stringResource(R.string.illness_checkin_on_format, episode.title()),
                 subtitle = picker.day?.let { illnessDayText(it) },
-                icon = R.drawable.ic_thermometer,
+                icon = UiR.drawable.ic_thermometer,
                 onClick = { onOpen(LogTarget.Checkin(episode.id, picker.date)) },
                 navigates = true
             )
         }
         ItemRow(
             stringResource(R.string.illness_new),
-            icon = R.drawable.ic_add,
+            icon = UiR.drawable.ic_add,
             onClick = { onOpen(LogTarget.NewEpisode(picker.date)) },
             navigates = true
         )

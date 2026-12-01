@@ -423,8 +423,8 @@ private fun DoseFields(form: EntryForm<Dose>, error: (String) -> String?) {
 private fun AsNeededNotice(asNeeded: AsNeededState) {
     val medicine = asNeeded.medicine ?: return
     when (val check = asNeeded.check) {
-        is PrnCheck.Cooldown -> NoticeBanner(cooldownText(R.string.dose_cooldown_notice, CooldownPrompt(medicine, check.remaining)), R.drawable.ic_clock, onClick = null, tone = Tone.Warning)
-        PrnCheck.DailyLimitReached -> NoticeBanner(stringResource(R.string.today_limit_reached_format, medicine.maxPerDay, medicine.displayName), R.drawable.ic_info, onClick = null, tone = Tone.Warning)
+        is PrnCheck.Cooldown -> NoticeBanner(cooldownText(R.string.dose_cooldown_notice, CooldownPrompt(medicine, check.remaining)), UiR.drawable.ic_clock, onClick = null, tone = Tone.Warning)
+        PrnCheck.DailyLimitReached -> NoticeBanner(stringResource(R.string.today_limit_reached_format, medicine.maxPerDay, medicine.displayName), UiR.drawable.ic_info, onClick = null, tone = Tone.Warning)
         PrnCheck.Allowed, null -> Unit
     }
 }

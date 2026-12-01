@@ -14,6 +14,7 @@ import se.kodhast.dagboken.R
 import se.kodhast.dagboken.ui.theme.Positive
 import se.kodhast.ui.components.Confetti
 import se.kodhast.ui.components.KeyFigure
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.SectionCard
 import se.kodhast.ui.theme.Spacing
 import se.kodhast.ui.theme.Tone
@@ -36,7 +37,7 @@ fun DayDoneCard(
 ) {
     val missing = stringResource(R.string.value_missing)
     Box(modifier) {
-        SectionCard(stringResource(R.string.day_done_title), icon = R.drawable.ic_check, tone = Tone.Positive, contentColor = MaterialTheme.colorScheme.onSurface) {
+        SectionCard(stringResource(R.string.day_done_title), icon = UiR.drawable.ic_check, tone = Tone.Positive, contentColor = MaterialTheme.colorScheme.onSurface) {
             Row(Modifier.semantics(mergeDescendants = true) {}, horizontalArrangement = Arrangement.spacedBy(Spacing.l)) {
                 KeyFigure(averageEnergy?.let(::decimal) ?: missing, stringResource(R.string.day_done_average_energy), Modifier.weight(1f), Tone.Positive)
                 KeyFigure(versusYesterday?.let(::signedDecimal) ?: missing, stringResource(R.string.day_done_vs_yesterday), Modifier.weight(1f), Tone.Positive)

@@ -18,6 +18,7 @@ import se.kodhast.dagboken.ui.common.label
 import se.kodhast.dagboken.ui.theme.AppTypography
 import se.kodhast.dagboken.ui.theme.Neutral
 import se.kodhast.ui.components.InfoPill
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.theme.Spacing
 import se.kodhast.ui.theme.Tone
 
@@ -56,6 +57,6 @@ fun MinMaxCaption(
         itemVerticalAlignment = Alignment.CenterVertically
     ) {
         Text(text, style = AppTypography.caption, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        trend?.let { InfoPill(stringResource(it.label()), tone = Tone.Neutral, icon = R.drawable.ic_trend) }
+        trend?.let { InfoPill(stringResource(it.label()), tone = Tone.Neutral, icon = UiR.drawable.ic_trend) }
     }
 }

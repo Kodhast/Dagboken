@@ -96,6 +96,7 @@ import se.kodhast.ui.components.InfoPill
 import se.kodhast.ui.components.ItemRow
 import se.kodhast.ui.components.MessageSnackbar
 import se.kodhast.ui.components.NoticeBanner
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.SectionCard
 import se.kodhast.ui.components.SectionFoldout
 import se.kodhast.ui.components.SectionHeader
@@ -242,16 +243,16 @@ private fun TodayCards(content: TodayContent, onEvent: (TodayEvent) -> Unit, lin
 /** "Din vecka" (HEM-13): energin mot förra veckan ("Energi · Uppåt") och andelen tagna doser – utan doser bara energin. */
 @Composable
 private fun WeekSummaryCard(summary: WeekSummary) {
-    SectionCard(stringResource(R.string.today_week_title), icon = R.drawable.ic_calendar) {
+    SectionCard(stringResource(R.string.today_week_title), icon = UiR.drawable.ic_calendar) {
         Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
             val (trend, tone) = when (summary.energyTrend) {
                 EnergyTrend.UP -> R.string.today_week_energy_up to Tone.Positive
                 EnergyTrend.DOWN -> R.string.today_week_energy_down to Tone.Warning
                 EnergyTrend.SAME -> R.string.today_week_energy_same to Tone.Neutral
             }
-            StatPill(R.drawable.ic_trend, stringResource(trend), stringResource(R.string.energy), tone, Modifier.weight(1f))
+            StatPill(UiR.drawable.ic_trend, stringResource(trend), stringResource(R.string.energy), tone, Modifier.weight(1f))
             summary.dosesTakenPercent?.let { percent ->
-                StatPill(R.drawable.ic_pill, stringResource(R.string.today_week_doses_format, percent), stringResource(R.string.today_week_doses), Tone.Neutral, Modifier.weight(1f))
+                StatPill(UiR.drawable.ic_pill, stringResource(R.string.today_week_doses_format, percent), stringResource(R.string.today_week_doses), Tone.Neutral, Modifier.weight(1f))
             }
         }
     }
@@ -326,7 +327,7 @@ private fun MoodGroup(states: List<OccasionState>, label: String?, content: Toda
 @Composable
 private fun IllnessCard(illness: OngoingIllness, expanded: Boolean, onToggle: () -> Unit, onOpen: () -> Unit) {
     AppCard {
-        SectionFoldout(stringResource(R.string.today_illness_title), expanded, onToggle, icon = R.drawable.ic_thermometer, tone = Tone.Warning) {
+        SectionFoldout(stringResource(R.string.today_illness_title), expanded, onToggle, icon = UiR.drawable.ic_thermometer, tone = Tone.Warning) {
             val checkin = illness.lastCheckin
             val checkinDate = checkin?.date
             ItemRow(
@@ -370,7 +371,7 @@ private fun MedicinesCard(content: TodayContent, onEvent: (TodayEvent) -> Unit, 
             }
             // HEM-10: utan nät sparas de beräknade doserna när nätet är tillbaka – ingen felyta, bara en diskret rad.
             if (content.dosesOffline) {
-                NoticeBanner(stringResource(R.string.today_medicines_offline_saving), R.drawable.ic_info, null, tone = Tone.Neutral)
+                NoticeBanner(stringResource(R.string.today_medicines_offline_saving), UiR.drawable.ic_info, null, tone = Tone.Neutral)
             }
             // Radens tillstånd (meny, anteckning, krysset) följer dosen när listan ändras. MED-17: en dos som just bockats av står
             // kvar avbockad en stund och glider sedan åt höger till de tagna; "Visa tagna" nickar när den är borta. En rad som
@@ -387,7 +388,7 @@ private fun MedicinesCard(content: TodayContent, onEvent: (TodayEvent) -> Unit, 
                 content.missingCause != null -> {
                     val offline = content.missingCause == DataError.Offline
                     EmptyState(
-                        R.drawable.ic_warning,
+                        UiR.drawable.ic_warning,
                         stringResource(R.string.today_medicines_missing_title),
                         stringResource(if (offline) R.string.today_medicines_missing_offline else content.missingCause.toMessage()),
                         note = stringResource(if (offline) R.string.today_medicines_missing_offline_retry else R.string.today_medicines_missing_retry),
@@ -399,16 +400,16 @@ private fun MedicinesCard(content: TodayContent, onEvent: (TodayEvent) -> Unit, 
                 // HEM-10: inget kan visas ännu (kall cache) – laddning, aldrig "Inga mediciner" för något som löser sig själv.
                 content.dosesPending -> AppLoading(Modifier.padding(vertical = Spacing.xl))
 
-                list.isEmpty -> EmptyState(R.drawable.ic_pill, stringResource(R.string.today_medicines_none_title), stringResource(R.string.today_medicines_none), compact = true)
+                list.isEmpty -> EmptyState(UiR.drawable.ic_pill, stringResource(R.string.today_medicines_none_title), stringResource(R.string.today_medicines_none), compact = true)
 
                 list.shown.isEmpty() && list.upcoming.isEmpty() && !content.showDone ->
-                    EmptyState(R.drawable.ic_check, stringResource(R.string.today_medicines_all_done_title), stringResource(R.string.today_medicines_all_done), compact = true)
+                    EmptyState(UiR.drawable.ic_check, stringResource(R.string.today_medicines_all_done_title), stringResource(R.string.today_medicines_all_done), compact = true)
 
                 // Allt som återstår ligger mer än tre timmar fram och är dolt (MED-13): säg när nästa dos är – det tidigaste
                 // klockslaget urvalet räknats med (`scheduledTime`; för en receptdos tidpunktens i Påminnelser, NOT-18).
                 rows.isEmpty() && list.upcoming.isNotEmpty() -> list.upcoming.mapNotNull { it.time }.minOrNull()?.let { next ->
                     EmptyState(
-                        R.drawable.ic_clock,
+                        UiR.drawable.ic_clock,
                         stringResource(R.string.today_next_dose_title),
                         stringResource(R.string.today_next_dose_format, DateFormat.time(next)),
                         compact = true
@@ -484,8 +485,8 @@ private fun DoseRow(item: OpenDose, content: TodayContent, onEvent: (TodayEvent)
             enabled = dose.isScheduled,
             menu = when {
                 dose.id in content.projectedIds -> emptyList()
-                deletable -> listOf(AppMenuItem(delete, { onDelete(dose) }, R.drawable.ic_delete, destructive = true))
-                dose.status == DoseStatus.PLANNED -> listOf(AppMenuItem(skip, { onSkip(dose) }, R.drawable.ic_close))
+                deletable -> listOf(AppMenuItem(delete, { onDelete(dose) }, UiR.drawable.ic_delete, destructive = true))
+                dose.status == DoseStatus.PLANNED -> listOf(AppMenuItem(skip, { onSkip(dose) }, UiR.drawable.ic_close))
                 else -> emptyList()
             }
         )

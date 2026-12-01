@@ -120,8 +120,8 @@ kort-/radstandarden NFR-15–18, aldrig från en enskild skärm.
 
 ## Ikoner och emoji
 
-- **Linjeikoner** `res/drawable/ic_*`, rundad linje i Material Symbols-rutnätet – samma uppsättning som
-  canvasen. **Aldrig emoji som knappikon.**
+- **Linjeikoner** ur android-ui:s Lucide-uppsättning (`UiR.drawable.ic_*`, rundad 2 dp-linje); bara
+  domänikonerna (syre, styrka 1–3, appikonen) ligger i appens `res/drawable`, i samma linjestil. **Aldrig emoji som knappikon.**
 - **Ikonstorlekar** bara ur `IconSize` (android-ui), efter var ikonen sitter: `marker` 14 (dagens bock),
   `pill` 16, `small` 18, `button` 20, `row` 22 (kryss, mätvärde, flikar), `standard` 24. En
   rubrik med ikon är alltid en `SectionHeader` med ikonruta, även på ett tonat kort (`DayDoneCard`).
