@@ -86,7 +86,6 @@ import se.kodhast.ui.components.CheckRow
 import se.kodhast.ui.components.ChipRow
 import se.kodhast.ui.components.ConfirmDialog
 import se.kodhast.ui.components.DateStrip
-import se.kodhast.ui.components.DeleteConfirmDialog
 import se.kodhast.ui.components.DepartingExit
 import se.kodhast.ui.components.DepartingItems
 import se.kodhast.ui.components.EmptyState
@@ -353,7 +352,6 @@ private fun IllnessCard(illness: OngoingIllness, expanded: Boolean, onToggle: ()
 @Composable
 private fun MedicinesCard(content: TodayContent, onEvent: (TodayEvent) -> Unit, expanded: Boolean, onToggle: () -> Unit) {
     var skipping by remember { mutableStateOf<Dose?>(null) }
-    var deleting by remember { mutableStateOf<Dose?>(null) }
     var departures by remember { mutableIntStateOf(0) }
     val list = content.checklist
     AppCard {
@@ -382,7 +380,7 @@ private fun MedicinesCard(content: TodayContent, onEvent: (TodayEvent) -> Unit, 
                 departed = { old -> if (old.dose.isDone) null else list.done.firstOrNull { it.id == old.dose.id }?.let { OpenDose(it, null) } },
                 exit = DepartingExit.SlideAway,
                 onDeparted = { departures++ }
-            ) { row -> DoseRow(row, content, onEvent, onSkip = { skipping = it }, onDelete = { deleting = it }) }
+            ) { row -> DoseRow(row, content, onEvent, onSkip = { skipping = it }) }
             when {
                 // HEM-10, MED-4: doser kunde inte skapas – också när några finns; aldrig "Allt avklarat". Orsaken visas, och när det görs om.
                 content.missingCause != null -> {
@@ -446,12 +444,6 @@ private fun MedicinesCard(content: TodayContent, onEvent: (TodayEvent) -> Unit, 
             onDismiss = close
         )
     }
-    deleting?.let { dose ->
-        val close = { deleting = null }
-        // Samma beslut som `DoseRepository.remove`: en receptdos hoppas över (MED-15).
-        val action = dose.deleteAction(dose.takenAt?.toLocalDateTime(content.zone)?.time) { onEvent(TodayEvent.Delete(dose)) }
-        DeleteConfirmDialog(action, close)
-    }
 }
 
 /**
@@ -461,14 +453,14 @@ private fun MedicinesCard(content: TodayContent, onEvent: (TodayEvent) -> Unit, 
  * har också svep åt vänster (NFR-17, android-ui #118): raden fjädrar tillbaka och samma dialog som menyns Radera frågar.
  */
 @Composable
-private fun DoseRow(item: OpenDose, content: TodayContent, onEvent: (TodayEvent) -> Unit, onSkip: (Dose) -> Unit, onDelete: (Dose) -> Unit) {
+private fun DoseRow(item: OpenDose, content: TodayContent, onEvent: (TodayEvent) -> Unit, onSkip: (Dose) -> Unit) {
     val dose = item.dose
     val skip = stringResource(R.string.today_skip)
     val delete = stringResource(R.string.delete)
     // MED-3: en receptdos i schemat hoppas över; allt annat – vid behov, extrados, engångsdos – raderas.
     // HEM-10: en beräknad dos finns inte som dokument än – ingen meny förrän den skapats.
     val deletable = dose.id !in content.projectedIds && !dose.isScheduledPrescription
-    val row = @Composable { modifier: Modifier ->
+    val row = @Composable { modifier: Modifier, requestDelete: () -> Unit ->
         CheckRow(
             modifier = modifier,
             title = dose.title(),
@@ -485,18 +477,21 @@ private fun DoseRow(item: OpenDose, content: TodayContent, onEvent: (TodayEvent)
             enabled = dose.isScheduled,
             menu = when {
                 dose.id in content.projectedIds -> emptyList()
-                deletable -> listOf(AppMenuItem(delete, { onDelete(dose) }, UiR.drawable.ic_delete, destructive = true))
+                deletable -> listOf(AppMenuItem(delete, requestDelete, UiR.drawable.ic_delete, destructive = true))
                 dose.status == DoseStatus.PLANNED -> listOf(AppMenuItem(skip, { onSkip(dose) }, UiR.drawable.ic_close))
                 else -> emptyList()
             }
         )
     }
     if (!deletable) {
-        row(Modifier)
+        row(Modifier) {}
     } else {
-        SwipeToDelete({ onDelete(dose) }, shape = AppTheme.shapes.row) {
+        // Samma beslut som `DoseRepository.remove`: en receptdos hoppas över (MED-15).
+        val action = dose.deleteAction(dose.takenAt?.toLocalDateTime(content.zone)?.time) { onEvent(TodayEvent.Delete(dose)) }
+        // Menyns Radera och svepet frågar i samma dialog (SwipeToDelete(delete), android-ui 3.13.0).
+        SwipeToDelete(action, shape = AppTheme.shapes.row) { requestDelete ->
             // Ogenomskinlig, så att svepets bakgrund bara syns där raden dragits undan.
-            row(Modifier.clip(AppTheme.shapes.row).background(AppTheme.extendedColors.card))
+            row(Modifier.clip(AppTheme.shapes.row).background(AppTheme.extendedColors.card), requestDelete)
         }
     }
 }

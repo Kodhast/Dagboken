@@ -27,7 +27,6 @@ import se.kodhast.ui.components.AppIconButton
 import se.kodhast.ui.components.AppMenuItem
 import se.kodhast.ui.components.AppMenuPopup
 import se.kodhast.ui.components.DeleteAction
-import se.kodhast.ui.components.DeleteConfirmDialog
 import se.kodhast.ui.components.ExpandButton
 import se.kodhast.ui.components.ExpandableContent
 import se.kodhast.ui.components.FavoriteMark
@@ -88,9 +87,9 @@ fun DagbokenEntryCard(
     favoriteStar: EntryFavorite? = null
 ) {
     var menuOpen by remember { mutableStateOf(false) }
-    var confirmDelete by rememberSaveable { mutableStateOf(false) }
-    val menu = entryMenu(onEdit, actions, delete) { confirmDelete = true }
-    val card: @Composable (Modifier) -> Unit = { outer ->
+    // Menyns Radera och svepet frågar båda i samma dialog (SwipeToDelete(delete), android-ui 3.13.0).
+    val card: @Composable (Modifier, () -> Unit) -> Unit = { outer, requestDelete ->
+        val menu = entryMenu(onEdit, actions, delete, requestDelete)
         EntryCardBody(
             title = title,
             onClick = onClick,
@@ -111,10 +110,7 @@ fun DagbokenEntryCard(
             favoriteStar = favoriteStar
         )
     }
-    if (delete == null) card(modifier) else SwipeToDelete({ confirmDelete = true }, modifier) { card(Modifier) }
-    if (delete != null && confirmDelete) {
-        DeleteConfirmDialog(delete, onDismiss = { confirmDelete = false })
-    }
+    if (delete == null) card(modifier) {} else SwipeToDelete(delete, modifier) { requestDelete -> card(Modifier, requestDelete) }
 }
 
 /** [below] följt av [feelings] som pills, med kommentarerna under när de finns (HIST-10, SCR-10); utan känslor oförändrat. */
