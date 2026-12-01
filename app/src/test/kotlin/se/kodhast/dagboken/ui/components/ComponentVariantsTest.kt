@@ -31,7 +31,6 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import se.kodhast.dagboken.R
 import se.kodhast.dagboken.testing.captureLightAndDark
 import se.kodhast.dagboken.testing.captureScreenLightAndDark
 import se.kodhast.dagboken.testing.clickWithoutRipple
@@ -48,6 +47,7 @@ import se.kodhast.ui.components.CheckRow
 import se.kodhast.ui.components.EntityDetailScreen
 import se.kodhast.ui.components.InfoPill
 import se.kodhast.ui.components.ItemRow
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.theme.Spacing
 import se.kodhast.ui.theme.Tone
 
@@ -74,7 +74,7 @@ class ComponentVariantsTest {
                 false,
                 { changes += it },
                 note = "Tas på fastande mage.",
-                menu = listOf(AppMenuItem("Hoppa över", { skipped++ }, R.drawable.ic_close)),
+                menu = listOf(AppMenuItem("Hoppa över", { skipped++ }, UiR.drawable.ic_close)),
                 below = { InfoPill("Försenat") }
             )
         }
@@ -102,7 +102,7 @@ class ComponentVariantsTest {
                 "Ipren 400 mg",
                 true,
                 { changes += it },
-                menu = listOf(AppMenuItem("Radera", { deleted++ }, R.drawable.ic_delete, destructive = true)),
+                menu = listOf(AppMenuItem("Radera", { deleted++ }, UiR.drawable.ic_delete, destructive = true)),
                 enabled = false
             )
         }
@@ -170,7 +170,7 @@ class ComponentVariantsTest {
                 onBack = null,
                 title = "Idag",
                 subtitle = "God morgon · söndag 4 oktober · vecka 40",
-                actions = { AppIconButton(R.drawable.ic_person, "Konto och inställningar", { avatar++ }) }
+                actions = { AppIconButton(UiR.drawable.ic_person, "Konto och inställningar", { avatar++ }) }
             ) { AppCard { ItemRow(it) } }
         }
         rule.onNodeWithText("Idag").assertIsDisplayed()
@@ -191,7 +191,7 @@ class ComponentVariantsTest {
                         {},
                         subtitle = "Förmiddag · 10:00",
                         note = "Tas med mat.",
-                        menu = listOf(AppMenuItem("Hoppa över", {}, R.drawable.ic_close)),
+                        menu = listOf(AppMenuItem("Hoppa över", {}, UiR.drawable.ic_close)),
                         below = { InfoPill("Försenat", tone = Tone.Warning) }
                     )
                 }

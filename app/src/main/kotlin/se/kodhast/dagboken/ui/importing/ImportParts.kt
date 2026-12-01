@@ -24,6 +24,7 @@ import se.kodhast.dagboken.ui.theme.Positive
 import se.kodhast.ui.components.AppDivider
 import se.kodhast.ui.components.ItemRow
 import se.kodhast.ui.components.NoticeBanner
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.SectionCard
 import se.kodhast.ui.theme.IconSize
 import se.kodhast.ui.theme.Spacing
@@ -51,7 +52,7 @@ internal fun StatusCard(
 /** Ett läge som inte gick: varningsikon, rubrik och rapportens rader (antal, aldrig innehåll). */
 @Composable
 internal fun ProblemCard(title: String, lines: List<String>) {
-    StatusCard(R.drawable.ic_warning, title) {
+    StatusCard(UiR.drawable.ic_warning, title) {
         lines.forEach { Text(it, style = AppTypography.body, color = MaterialTheme.colorScheme.onSurface) }
     }
 }
@@ -59,7 +60,7 @@ internal fun ProblemCard(title: String, lines: List<String>) {
 /** Skrivningen pågår: först "Läser läget på servern …" ([done] = `null`), sedan framsteget per rad. */
 @Composable
 internal fun WritingCard(title: String, before: Map<String, Int>, done: Map<String, Int>?) {
-    StatusCard(R.drawable.ic_database, title) {
+    StatusCard(UiR.drawable.ic_database, title) {
         if (done == null) {
             Muted(stringResource(R.string.import_reading_server))
         } else {
@@ -74,7 +75,7 @@ internal fun WritingCard(title: String, before: Map<String, Int>, done: Map<Stri
 @Composable
 internal fun DoneCard(title: String, before: Map<String, Int>, after: Map<String, Int>) {
     StatusCard(
-        R.drawable.ic_database,
+        UiR.drawable.ic_database,
         title,
         count = stringResource(R.string.import_done_verified),
         countTone = Tone.Positive
@@ -153,7 +154,7 @@ private fun CountRow(label: String, before: Int, after: Int?) {
         trailing = {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
                 Text(text, style = AppTypography.itemTitle, color = MaterialTheme.colorScheme.onSurface)
-                if (done) Icon(painterResource(R.drawable.ic_check), null, Modifier.size(IconSize.marker), tint = MaterialTheme.colorScheme.primary)
+                if (done) Icon(painterResource(UiR.drawable.ic_check), null, Modifier.size(IconSize.marker), tint = MaterialTheme.colorScheme.primary)
             }
         }
     )

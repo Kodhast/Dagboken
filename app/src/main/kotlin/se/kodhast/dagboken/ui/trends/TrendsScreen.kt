@@ -85,6 +85,7 @@ import se.kodhast.ui.components.EmptyState
 import se.kodhast.ui.components.EntityDetailScreen
 import se.kodhast.ui.components.Foldout
 import se.kodhast.ui.components.GroupLabel
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.SectionHeader
 import se.kodhast.ui.components.SwitchRow
 import se.kodhast.ui.theme.Spacing
@@ -239,7 +240,7 @@ private fun TrendCardView(card: TrendCard, state: TrendCardState, screen: Trends
 @Composable
 private fun RangePicker(card: TrendCard, range: TrendRange, onEvent: (TrendsEvent) -> Unit) {
     val items = TrendRange.entries.map { choice ->
-        AppMenuItem(stringResource(choice.label), { onEvent(TrendsEvent.SetRange(card, choice)) }, icon = R.drawable.ic_check.takeIf { choice == range })
+        AppMenuItem(stringResource(choice.label), { onEvent(TrendsEvent.SetRange(card, choice)) }, icon = UiR.drawable.ic_check.takeIf { choice == range })
     }
     DropdownPill(stringResource(range.label), items, tone = Tone.Neutral)
 }
@@ -465,7 +466,7 @@ private fun summaryText(card: TrendCard, data: CardData, stats: SeriesStats?): S
 @Composable
 private fun FeelingsChart(data: CardData.Feelings, selected: LocalDate?, notesShown: Int, onEvent: (TrendsEvent) -> Unit) {
     if (data.isEmpty) {
-        EmptyState(R.drawable.ic_trend, stringResource(R.string.feelings_none_in_period), stringResource(R.string.trends_feelings_empty_hint), compact = true)
+        EmptyState(UiR.drawable.ic_trend, stringResource(R.string.feelings_none_in_period), stringResource(R.string.trends_feelings_empty_hint), compact = true)
         return
     }
     val sentence = feelingSentence(data.stats.summary, FeelingSentenceKind.PERIOD)

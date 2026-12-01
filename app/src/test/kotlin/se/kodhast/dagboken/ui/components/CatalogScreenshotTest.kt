@@ -76,6 +76,7 @@ import se.kodhast.ui.components.NoteCard
 import se.kodhast.ui.components.NoticeBanner
 import se.kodhast.ui.components.PausableRow
 import se.kodhast.ui.components.QuantityStepper
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.ReminderTimeRow
 import se.kodhast.ui.components.SectionFoldout
 import se.kodhast.ui.components.SectionHeader
@@ -122,9 +123,9 @@ class CatalogScreenshotTest {
         captureLightAndDark("AppIconButton_varianter") {
             Sheet {
                 Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                    AppIconButton(R.drawable.ic_arrow_back, "Tillbaka", {}, variant = IconButtonVariant.Tonal)
-                    AppIconButton(R.drawable.ic_more_vert, "Fler val", {})
-                    AppIconButton(R.drawable.ic_add, "Lägg till", {}, variant = IconButtonVariant.Tonal, enabled = false)
+                    AppIconButton(UiR.drawable.ic_arrow_back, "Tillbaka", {}, variant = IconButtonVariant.Tonal)
+                    AppIconButton(UiR.drawable.ic_more_vert, "Fler val", {})
+                    AppIconButton(UiR.drawable.ic_add, "Lägg till", {}, variant = IconButtonVariant.Tonal, enabled = false)
                 }
             }
         }
@@ -159,7 +160,7 @@ class CatalogScreenshotTest {
         captureLightAndDark("AppCard_rader") {
             Sheet {
                 AppCard {
-                    SectionHeader("Mediciner", icon = R.drawable.ic_pill, count = "2 / 3")
+                    SectionHeader("Mediciner", icon = UiR.drawable.ic_pill, count = "2 / 3")
                     ItemRow("Levaxin 50 µg", subtitle = "07:00 · 1 tablett")
                     AppDivider()
                     ItemRow("D-vitamin", subtitle = "08:00 · 1 kapsel")
@@ -173,7 +174,7 @@ class CatalogScreenshotTest {
                     ItemRow("Huvudvärk", subtitle = "Svårighetsgrad 4", trailing = { InfoPill("ändrad") })
                     ItemRow("Förkylning", accent = AppColors.swatch(2), tinted = true)
                     ItemRow("Kvällsmedicin", done = true)
-                    ItemRow("Importera från fil", subtitle = "3.x-backup (.json) eller 4.0-export", icon = R.drawable.ic_file, navigates = true, onClick = {})
+                    ItemRow("Importera från fil", subtitle = "3.x-backup (.json) eller 4.0-export", icon = UiR.drawable.ic_file, navigates = true, onClick = {})
                 }
             }
         }
@@ -197,8 +198,8 @@ class CatalogScreenshotTest {
         }
         captureLightAndDark("SectionHeader_toner") {
             Sheet {
-                SectionHeader("Mediciner", icon = R.drawable.ic_pill, count = "2 / 3")
-                SectionHeader("Mående", icon = R.drawable.ic_mood, count = "4 / 4", tone = Tone.Positive)
+                SectionHeader("Mediciner", icon = UiR.drawable.ic_pill, count = "2 / 3")
+                SectionHeader("Mående", icon = UiR.drawable.ic_mood, count = "4 / 4", tone = Tone.Positive)
                 SectionHeader("Pågående sjukdom", count = "1", tone = Tone.Warning)
             }
         }
@@ -226,7 +227,7 @@ class CatalogScreenshotTest {
             }
         }
         captureLightAndDark("InfoPill_ikon_klickbar") {
-            Sheet { InfoPill("Väntar på synk", tone = Tone.Neutral, icon = R.drawable.ic_cloud_upload, onClick = {}) }
+            Sheet { InfoPill("Väntar på synk", tone = Tone.Neutral, icon = UiR.drawable.ic_cloud_upload, onClick = {}) }
         }
         captureLightAndDark("GroupLabel_over_kort") {
             Sheet {
@@ -378,10 +379,10 @@ class CatalogScreenshotTest {
             }
         }
         val tabs = listOf(
-            ToolbarItem("Idag", R.drawable.ic_sun),
-            ToolbarItem("Dagbok", R.drawable.ic_book),
-            ToolbarItem("Trender", R.drawable.ic_trend),
-            ToolbarItem("Mediciner", R.drawable.ic_pill)
+            ToolbarItem("Idag", UiR.drawable.ic_sun),
+            ToolbarItem("Dagbok", UiR.drawable.ic_book),
+            ToolbarItem("Trender", UiR.drawable.ic_trend),
+            ToolbarItem("Mediciner", UiR.drawable.ic_pill)
         )
         captureLightAndDark("AppFloatingToolbar_flikar") {
             Box(Modifier.background(MaterialTheme.colorScheme.background).padding(Spacing.l)) {
@@ -390,7 +391,7 @@ class CatalogScreenshotTest {
         }
         captureLightAndDark("AppFloatingToolbar_plusknapp") {
             Box(Modifier.background(MaterialTheme.colorScheme.background).padding(Spacing.l)) {
-                AppFloatingToolbar(tabs, selectedIndex = 3, onSelect = {}, action = ToolbarAction("Logga", R.drawable.ic_add) {})
+                AppFloatingToolbar(tabs, selectedIndex = 3, onSelect = {}, action = ToolbarAction("Logga", UiR.drawable.ic_add) {})
             }
         }
     }
@@ -467,15 +468,15 @@ class CatalogScreenshotTest {
         }
         captureLightAndDark("NoticeBanner_varning") {
             Sheet {
-                NoticeBanner("Kåvepenin slutar i morgon. Höjningen av Sertralin slutar i morgon – sedan 50 mg.", R.drawable.ic_bell, {}, tone = Tone.Warning)
-                NoticeBanner("Ändringar väntar på att synkas.", R.drawable.ic_cloud_upload, {}, tone = Tone.Neutral)
-                NoticeBanner("Health Connect saknas", R.drawable.ic_clock, onClick = null, detail = "Klockans data visas när Health Connect är kopplat.", tone = Tone.Warning)
+                NoticeBanner("Kåvepenin slutar i morgon. Höjningen av Sertralin slutar i morgon – sedan 50 mg.", UiR.drawable.ic_bell, {}, tone = Tone.Warning)
+                NoticeBanner("Ändringar väntar på att synkas.", UiR.drawable.ic_cloud_upload, {}, tone = Tone.Neutral)
+                NoticeBanner("Health Connect saknas", UiR.drawable.ic_clock, onClick = null, detail = "Klockans data visas när Health Connect är kopplat.", tone = Tone.Warning)
             }
         }
         captureLightAndDark("NoticeBanner_atgard") {
             Sheet {
-                NoticeBanner("Health Connect kopplad", R.drawable.ic_watch, onClick = null, tone = Tone.Positive, detail = "Steg, puls, sömn och sömnkvalitet visas här.")
-                NoticeBanner("Health Connect saknas", R.drawable.ic_watch, {}, detail = "Installera Health Connect från Play Butik för att se klockans data.", action = "Installera", tone = Tone.Warning)
+                NoticeBanner("Health Connect kopplad", UiR.drawable.ic_watch, onClick = null, tone = Tone.Positive, detail = "Steg, puls, sömn och sömnkvalitet visas här.")
+                NoticeBanner("Health Connect saknas", UiR.drawable.ic_watch, {}, detail = "Installera Health Connect från Play Butik för att se klockans data.", action = "Installera", tone = Tone.Warning)
             }
         }
         captureLightAndDark("FavoriteStar_lagen") {
@@ -506,8 +507,8 @@ class CatalogScreenshotTest {
         }
         captureLightAndDark("SectionFoldout_lagen") {
             Sheet {
-                AppCard { SectionFoldout("Mediciner", true, {}, icon = R.drawable.ic_pill, count = "3/5", tone = Tone.Positive) { Text("Raderna", style = AppTypography.body) } }
-                AppCard { SectionFoldout("Mediciner", false, {}, icon = R.drawable.ic_pill, count = "3/5", tone = Tone.Positive) { Text("Raderna", style = AppTypography.body) } }
+                AppCard { SectionFoldout("Mediciner", true, {}, icon = UiR.drawable.ic_pill, count = "3/5", tone = Tone.Positive) { Text("Raderna", style = AppTypography.body) } }
+                AppCard { SectionFoldout("Mediciner", false, {}, icon = UiR.drawable.ic_pill, count = "3/5", tone = Tone.Positive) { Text("Raderna", style = AppTypography.body) } }
                 AppCard { SectionFoldout("Vid behov", false, {}) { Text("Chips", style = AppTypography.body) } }
             }
         }
@@ -542,14 +543,14 @@ class CatalogScreenshotTest {
         captureLightAndDark("StatPill_toner") {
             Sheet {
                 Row(horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                    StatPill(R.drawable.ic_activity, "7 842", "Steg", Tone.Neutral)
-                    StatPill(R.drawable.ic_sun, "7 h 45 min", "Sömn", tone = Tone.Primary)
+                    StatPill(UiR.drawable.ic_activity, "7 842", "Steg", Tone.Neutral)
+                    StatPill(UiR.drawable.ic_sun, "7 h 45 min", "Sömn", tone = Tone.Primary)
                 }
-                StatPill(R.drawable.ic_thermometer, "—", "Puls", tone = Tone.Warning, onClick = {}, onClickLabel = "Begär åtkomst")
+                StatPill(UiR.drawable.ic_thermometer, "—", "Puls", tone = Tone.Warning, onClick = {}, onClickLabel = "Begär åtkomst")
             }
         }
         captureLightAndDark("StatPill_atgard") {
-            Sheet { StatPill(R.drawable.ic_lock, "2 saknas", "Träning · Syremättnad", Tone.Sun, Modifier.fillMaxWidth(), onClick = {}, action = "Ge åtkomst") }
+            Sheet { StatPill(UiR.drawable.ic_lock, "2 saknas", "Träning · Syremättnad", Tone.Sun, Modifier.fillMaxWidth(), onClick = {}, action = "Ge åtkomst") }
         }
         captureLightAndDark("DateTimeRow_standard") { Sheet { DateTimeRow(LocalDate(2026, 10, 4), LocalTime(8, 30), {}, {}) } }
         captureLightAndDark("DurationRow_snabbval") { Sheet { DurationRow(60, {}) } }

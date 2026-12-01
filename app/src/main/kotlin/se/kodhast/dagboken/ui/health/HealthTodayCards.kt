@@ -18,6 +18,7 @@ import se.kodhast.ui.common.DateFormat
 import se.kodhast.ui.components.AppButton
 import se.kodhast.ui.components.AppCard
 import se.kodhast.ui.components.ButtonVariant
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.SectionFoldout
 import se.kodhast.ui.components.StatPillGrid
 import se.kodhast.ui.components.StatPillItem
@@ -33,12 +34,12 @@ import se.kodhast.ui.theme.Tone
 fun HealthTodayCard(state: HealthTodayUiState, onEvent: (HealthEvent) -> Unit, expanded: Boolean = true, onToggle: () -> Unit = {}) {
     if (state.status != HealthStatus.AVAILABLE && state.status != HealthStatus.PERMISSIONS_MISSING) return
     AppCard {
-        SectionFoldout(stringResource(R.string.today_health_title), expanded, onToggle, icon = R.drawable.ic_watch) {
+        SectionFoldout(stringResource(R.string.today_health_title), expanded, onToggle, icon = UiR.drawable.ic_watch) {
             if (state.status == HealthStatus.AVAILABLE) {
                 StatPillGrid(
                     listOf(
-                        StatPillItem(R.drawable.ic_steps, metricValue(WatchMetric.STEPS, state.day), stringResource(WatchMetric.STEPS.label())),
-                        StatPillItem(R.drawable.ic_heart, metricValue(WatchMetric.RESTING_HEART_RATE, state.day), stringResource(WatchMetric.RESTING_HEART_RATE.label()))
+                        StatPillItem(UiR.drawable.ic_steps, metricValue(WatchMetric.STEPS, state.day), stringResource(WatchMetric.STEPS.label())),
+                        StatPillItem(UiR.drawable.ic_heart, metricValue(WatchMetric.RESTING_HEART_RATE, state.day), stringResource(WatchMetric.RESTING_HEART_RATE.label()))
                     ),
                     Tone.Neutral
                 )
@@ -66,7 +67,7 @@ fun WeekTrendsCard(
     onToggle: () -> Unit = {}
 ) {
     AppCard {
-        SectionFoldout(stringResource(R.string.today_week_trends_title), expanded, onToggle, icon = R.drawable.ic_trend) {
+        SectionFoldout(stringResource(R.string.today_week_trends_title), expanded, onToggle, icon = UiR.drawable.ic_trend) {
             val healthLabels = health?.weekDays.orEmpty().map(DateFormat::weekdayShort)
             health?.steps?.let { TrendRow(stringResource(WatchMetric.STEPS.label()), it, healthLabels) }
             health?.restingHeartRate?.let { TrendRow(stringResource(WatchMetric.RESTING_HEART_RATE.label()), it, healthLabels) }

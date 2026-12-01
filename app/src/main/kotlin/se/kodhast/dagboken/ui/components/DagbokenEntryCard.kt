@@ -34,6 +34,7 @@ import se.kodhast.ui.components.FavoriteMark
 import se.kodhast.ui.components.FavoriteStar
 import se.kodhast.ui.components.ItemRowText
 import se.kodhast.ui.components.NoteIndicator
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.SwipeToDelete
 import se.kodhast.ui.components.SwitchControl
 import se.kodhast.ui.components.accentBar
@@ -136,8 +137,8 @@ data class EntryToggle(val checked: Boolean, val onCheckedChange: (Boolean) -> U
 /** Menyn i ordningen NFR-16: Redigera, det kontextspecifika, Radera sist. */
 @Composable
 private fun entryMenu(onEdit: (() -> Unit)?, actions: List<AppMenuItem>, delete: DeleteAction?, onDelete: () -> Unit): List<AppMenuItem> {
-    val edit = onEdit?.let { AppMenuItem(stringResource(R.string.edit), it, R.drawable.ic_edit) }
-    val remove = delete?.let { AppMenuItem(stringResource(R.string.delete), onDelete, R.drawable.ic_delete, destructive = true) }
+    val edit = onEdit?.let { AppMenuItem(stringResource(R.string.edit), it, UiR.drawable.ic_edit) }
+    val remove = delete?.let { AppMenuItem(stringResource(R.string.delete), onDelete, UiR.drawable.ic_delete, destructive = true) }
     return listOfNotNull(edit) + actions + listOfNotNull(remove)
 }
 
@@ -199,7 +200,7 @@ private fun EntryCardBody(
                 if (expandedContent != null) ExpandButton(expanded, { expanded = !expanded })
                 if (menu.isNotEmpty()) {
                     Box {
-                        AppIconButton(R.drawable.ic_more_vert, stringResource(R.string.more_options), { onMenuOpenChange(true) })
+                        AppIconButton(UiR.drawable.ic_more_vert, stringResource(R.string.more_options), { onMenuOpenChange(true) })
                         AppMenuPopup(menu, menuOpen, onDismiss = { onMenuOpenChange(false) })
                     }
                 }

@@ -100,6 +100,7 @@ import se.kodhast.ui.components.FieldError
 import se.kodhast.ui.components.LabeledGroup
 import se.kodhast.ui.components.NoteCard
 import se.kodhast.ui.components.QuantityStepper
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.SegmentWidth
 import se.kodhast.ui.components.SwitchRow
 import se.kodhast.ui.theme.Spacing
@@ -571,7 +572,7 @@ private fun BoostsSection(p: Prescription, canAdd: Boolean, errorAt: (Int) -> Pa
             stringResource(R.string.prescription_boost_add),
             { onEvent(PrescriptionEditEvent.BoostAdded) },
             variant = ButtonVariant.Text,
-            icon = R.drawable.ic_add,
+            icon = UiR.drawable.ic_add,
             enabled = canAdd
         )
     }
@@ -600,7 +601,7 @@ private fun BoostCard(p: Prescription, index: Int, boost: Boost, doseError: Stri
                     error = doseError,
                     suffix = p.unit.ifBlank { null }
                 )
-                AppIconButton(R.drawable.ic_delete, stringResource(R.string.prescription_boost_remove_format, index + 1), { onEvent(PrescriptionEditEvent.BoostRemoved(index)) })
+                AppIconButton(UiR.drawable.ic_delete, stringResource(R.string.prescription_boost_remove_format, index + 1), { onEvent(PrescriptionEditEvent.BoostRemoved(index)) })
             }
             p.totalWith(boost)?.let { total ->
                 Text(stringResource(R.string.prescription_boost_total, doseText(total, p.unit)), style = AppTypography.itemSubtitle, color = MaterialTheme.colorScheme.onSurfaceVariant)

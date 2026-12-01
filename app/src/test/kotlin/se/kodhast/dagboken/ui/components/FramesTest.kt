@@ -69,6 +69,7 @@ import se.kodhast.ui.components.ListArchive
 import se.kodhast.ui.components.ListGroup
 import se.kodhast.ui.components.ListSubgroup
 import se.kodhast.ui.components.LoadErrorState
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.SectionHeader
 import se.kodhast.ui.components.SwitchRow
 import se.kodhast.ui.testing.runEditScreenContract
@@ -82,7 +83,7 @@ class FramesTest {
     @get:Rule
     val rule = createComposeRule()
 
-    private val empty = EmptyContent(R.drawable.ic_activity, "Inga aktivitetstyper än", "Promenad, yoga, städning – det du brukar göra.")
+    private val empty = EmptyContent(UiR.drawable.ic_activity, "Inga aktivitetstyper än", "Promenad, yoga, städning – det du brukar göra.")
     private val add = AddAction("Lägg till", {})
     private val items = listOf("Promenad" to "Rörelse", "Yoga" to "Rörelse", "Städning" to "Hemma")
 
@@ -103,7 +104,7 @@ class FramesTest {
                 EntityListScreen(
                     "Dagbok",
                     state,
-                    EmptyContent(R.drawable.ic_book, "Inga poster än", "Logga med plusknappen."),
+                    EmptyContent(UiR.drawable.ic_book, "Inga poster än", "Logga med plusknappen."),
                     add = null,
                     key = { it.first },
                     group = { ListGroup(it.second, showCount = false) },
@@ -494,7 +495,7 @@ class FramesTest {
                 leading = { Text("🤧", style = AppTypography.headline) }
             ) {
                 AppCard {
-                    SectionHeader("Incheckningar", icon = R.drawable.ic_thermometer, count = "1")
+                    SectionHeader("Incheckningar", icon = UiR.drawable.ic_thermometer, count = "1")
                     ItemRow("sön 4 okt · 08:15", subtitle = "Svårighetsgrad 4 · hosta, snuva", navigates = true, onClick = {})
                 }
             }

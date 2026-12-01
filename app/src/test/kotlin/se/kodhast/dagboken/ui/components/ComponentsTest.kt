@@ -23,7 +23,6 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import se.kodhast.dagboken.R
 import se.kodhast.dagboken.testing.captureLightAndDark
 import se.kodhast.dagboken.testing.captureLightAndDarkPaused
 import se.kodhast.dagboken.ui.theme.DagbokenTheme
@@ -96,7 +95,7 @@ class ComponentsTest {
     fun `EmptyState - i en lista`() = captureLightAndDark("EmptyState_lista") {
         Box(Modifier.background(MaterialTheme.colorScheme.background)) {
             EmptyState(
-                icon = R.drawable.ic_book,
+                icon = UiR.drawable.ic_book,
                 title = "Inget loggat än",
                 message = "Det du loggar med plusknappen hamnar här, dag för dag.",
                 action = { AppButton("Logga", {}, Modifier.fillMaxWidth(), variant = ButtonVariant.Primary) }
@@ -108,7 +107,7 @@ class ComponentsTest {
     fun `EmptyState - helskärm med fotnot`() = captureLightAndDark("EmptyState_helskarm") {
         Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
             EmptyState(
-                icon = R.drawable.ic_download,
+                icon = UiR.drawable.ic_download,
                 title = "Uppdatera appen",
                 message = "Installera den senaste versionen för att fortsätta.",
                 note = "Ingenting ändras förrän appen är uppdaterad.",

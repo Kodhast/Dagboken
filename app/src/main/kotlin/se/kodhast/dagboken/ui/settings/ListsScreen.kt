@@ -39,6 +39,7 @@ import se.kodhast.ui.components.FavoriteStar
 import se.kodhast.ui.components.InfoPill
 import se.kodhast.ui.components.ItemRow
 import se.kodhast.ui.components.ListArchive
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.SwipeToHide
 import se.kodhast.ui.components.TopBarSize
 import se.kodhast.ui.components.collectAsListArchive
@@ -97,9 +98,9 @@ private enum class ListTexts(
     @param:StringRes val emptyMessage: Int,
     @param:StringRes val add: Int
 ) {
-    Activities(OptionKind.ACTIVITY, R.drawable.ic_activity, R.string.lists_empty_activity, R.string.lists_empty_activity_message, R.string.option_new_activity),
-    Symptoms(OptionKind.SYMPTOM, R.drawable.ic_thermometer, R.string.lists_empty_symptom, R.string.lists_empty_symptom_message, R.string.option_new_symptom),
-    Events(OptionKind.EVENT, R.drawable.ic_event, R.string.lists_empty_event, R.string.lists_empty_event_message, R.string.option_new_event)
+    Activities(OptionKind.ACTIVITY, UiR.drawable.ic_activity, R.string.lists_empty_activity, R.string.lists_empty_activity_message, R.string.option_new_activity),
+    Symptoms(OptionKind.SYMPTOM, UiR.drawable.ic_thermometer, R.string.lists_empty_symptom, R.string.lists_empty_symptom_message, R.string.option_new_symptom),
+    Events(OptionKind.EVENT, UiR.drawable.ic_event, R.string.lists_empty_event, R.string.lists_empty_event_message, R.string.option_new_event)
     ;
 
     companion object {

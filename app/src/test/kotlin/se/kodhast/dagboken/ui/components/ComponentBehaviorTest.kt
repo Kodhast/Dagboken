@@ -49,7 +49,6 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import se.kodhast.dagboken.R
 import se.kodhast.dagboken.core.engine.TypeChoices
 import se.kodhast.dagboken.core.model.Option
 import se.kodhast.dagboken.core.model.OptionKind
@@ -74,6 +73,7 @@ import se.kodhast.ui.components.InfoPill
 import se.kodhast.ui.components.ItemRow
 import se.kodhast.ui.components.NoteCard
 import se.kodhast.ui.components.QuantityStepper
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.Suggestion
 import se.kodhast.ui.components.SuggestionField
 import se.kodhast.ui.components.SwipeToHide
@@ -504,10 +504,10 @@ class ComponentBehaviorTest {
         var logged = 0
         show {
             AppFloatingToolbar(
-                listOf(ToolbarItem("Idag", R.drawable.ic_sun), ToolbarItem("Dagbok", R.drawable.ic_book)),
+                listOf(ToolbarItem("Idag", UiR.drawable.ic_sun), ToolbarItem("Dagbok", UiR.drawable.ic_book)),
                 selected,
                 { selected = it },
-                action = ToolbarAction("Logga", R.drawable.ic_add) { logged++ }
+                action = ToolbarAction("Logga", UiR.drawable.ic_add) { logged++ }
             )
         }
         rule.onNodeWithContentDescription("Dagbok").assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Tab)).performClick()
@@ -520,7 +520,7 @@ class ComponentBehaviorTest {
     @Test
     fun `ikonknappen har sin beskrivning och anropar onClick`() {
         var clicks = 0
-        show { AppIconButton(R.drawable.ic_arrow_back, "Tillbaka", { clicks++ }) }
+        show { AppIconButton(UiR.drawable.ic_arrow_back, "Tillbaka", { clicks++ }) }
         rule.onNodeWithContentDescription("Tillbaka").performClick()
         assertEquals(1, clicks)
     }
@@ -528,7 +528,7 @@ class ComponentBehaviorTest {
     @Test
     fun `en klickbar pill är en knapp med 48 dp tryckyta`() {
         var clicks = 0
-        show { InfoPill("Väntar på synk", icon = R.drawable.ic_cloud_upload, onClick = { clicks++ }) }
+        show { InfoPill("Väntar på synk", icon = UiR.drawable.ic_cloud_upload, onClick = { clicks++ }) }
         rule.onNodeWithText("Väntar på synk")
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
             .assertTouchHeightIsEqualTo(48.dp)

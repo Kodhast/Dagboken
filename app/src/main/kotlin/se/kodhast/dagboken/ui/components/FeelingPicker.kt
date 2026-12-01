@@ -57,6 +57,7 @@ import se.kodhast.ui.components.ButtonVariant
 import se.kodhast.ui.components.ChipRow
 import se.kodhast.ui.components.LabeledGroup
 import se.kodhast.ui.components.LongPressSemantics
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.TOUCH_TARGET
 import se.kodhast.ui.components.inactive
 import se.kodhast.ui.components.longPress
@@ -152,7 +153,7 @@ fun FeelingPicker(
                     activeNuance = null
                 },
                 variant = ButtonVariant.Text,
-                icon = R.drawable.ic_chevron_left
+                icon = UiR.drawable.ic_chevron_left
             )
             CoreView(core, selected, full, activeNuance?.takeIf { n -> selected.any { it.core == core && it.nuance == n } }, extras) { change ->
                 activeNuance = change.active
@@ -323,7 +324,7 @@ private fun SelectedPills(selected: List<Feeling>, strengthOf: (Feeling) -> Feel
                 feeling,
                 strength = strengthOf(feeling),
                 onClick = { onRemove(index) },
-                trailingIcon = R.drawable.ic_close,
+                trailingIcon = UiR.drawable.ic_close,
                 onClickLabel = stringResource(R.string.feelings_remove_format, label)
             )
         }
@@ -352,7 +353,7 @@ private fun FeelingNote(feeling: Feeling, note: String, onNoteChange: (String) -
                 { opened = true },
                 Modifier.semantics { contentDescription = addDescription },
                 variant = ButtonVariant.Text,
-                icon = R.drawable.ic_add
+                icon = UiR.drawable.ic_add
             )
         }
         return

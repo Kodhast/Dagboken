@@ -27,6 +27,7 @@ import se.kodhast.ui.common.AuthGate
 import se.kodhast.ui.components.AppHeader
 import se.kodhast.ui.components.EmptyState
 import se.kodhast.ui.components.LocalBottomClearance
+import se.kodhast.ui.components.R as UiR
 
 @RunWith(RobolectricTestRunner::class)
 class ThemeScreenshotTest {
@@ -48,7 +49,7 @@ class ThemeScreenshotTest {
         Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
             AppHeader(stringResource(R.string.tab_today), TopAppBarDefaults.exitUntilCollapsedScrollBehavior())
             Box(Modifier.fillMaxSize().padding(bottom = LocalBottomClearance.current), contentAlignment = Alignment.Center) {
-                EmptyState(R.drawable.ic_sun, "Snart här", "Här kommer klockans mått – steg, puls, sömn och mer – med Health Connect-status.")
+                EmptyState(UiR.drawable.ic_sun, "Snart här", "Här kommer klockans mått – steg, puls, sömn och mer – med Health Connect-status.")
             }
         }
     }

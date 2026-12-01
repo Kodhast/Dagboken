@@ -20,6 +20,7 @@ import se.kodhast.ui.components.AppLoading
 import se.kodhast.ui.components.ButtonVariant
 import se.kodhast.ui.components.ConfirmDialog
 import se.kodhast.ui.components.ItemRow
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.theme.Tone
 
 /*
@@ -86,7 +87,7 @@ fun ImportStageContent(stage: ImportStage, onEvent: (ImportEvent) -> Unit, onPic
 
         is ImportStage.Done -> {
             DoneCard(stringResource(R.string.import_done_title), stage.before, stage.after)
-            Note(stringResource(R.string.import_done_note), R.drawable.ic_check, Tone.Positive)
+            Note(stringResource(R.string.import_done_note), UiR.drawable.ic_check, Tone.Positive)
             Actions { AppButton(doneLabel, onDone, Modifier.fillMaxWidth(), variant = ButtonVariant.Primary) }
         }
 
@@ -104,7 +105,7 @@ fun ImportStageContent(stage: ImportStage, onEvent: (ImportEvent) -> Unit, onPic
 
 @Composable
 private fun Reading() {
-    StatusCard(R.drawable.ic_database, stringResource(R.string.import_reading_file)) {
+    StatusCard(UiR.drawable.ic_database, stringResource(R.string.import_reading_file)) {
         AppLoading()
         Muted(stringResource(R.string.import_reading_note))
     }
@@ -125,7 +126,7 @@ private fun ReadFailed(failed: ImportStage.ReadFailed, onEvent: (ImportEvent) ->
 @Composable
 private fun Review(review: ImportStage.Review, onEvent: (ImportEvent) -> Unit) {
     val format = stringResource(R.string.import_source_export, review.schemaVersion)
-    StatusCard(R.drawable.ic_database, stringResource(R.string.import_review_title), count = format, countTone = Tone.Neutral) {
+    StatusCard(UiR.drawable.ic_database, stringResource(R.string.import_review_title), count = format, countTone = Tone.Neutral) {
         CountRows(review.counts)
     }
     val replaces = if (review.replaced > 0) {
@@ -133,7 +134,7 @@ private fun Review(review: ImportStage.Review, onEvent: (ImportEvent) -> Unit) {
     } else {
         stringResource(R.string.import_replaces)
     }
-    Note(replaces, R.drawable.ic_info, Tone.Neutral)
+    Note(replaces, UiR.drawable.ic_info, Tone.Neutral)
     Actions {
         AppButton(stringResource(R.string.import_action), { onEvent(ImportEvent.Import) }, Modifier.fillMaxWidth(), variant = ButtonVariant.Primary, enabled = review.canImport)
         Cancel(onEvent)

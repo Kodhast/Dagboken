@@ -70,6 +70,7 @@ import se.kodhast.ui.components.InfoPill
 import se.kodhast.ui.components.ListArchive
 import se.kodhast.ui.components.ListGroup
 import se.kodhast.ui.components.NoticeBanner
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.favoriteMenuItem
 import se.kodhast.ui.theme.Spacing
 import se.kodhast.ui.theme.Tone
@@ -211,7 +212,7 @@ fun MedicinesScreen(
         title = stringResource(R.string.tab_medicines),
         state = state,
         empty = EmptyContent(
-            R.drawable.ic_pill,
+            UiR.drawable.ic_pill,
             stringResource(R.string.medicines_empty_title),
             stringResource(R.string.medicines_empty_message),
             examples = listOf(EmptyExample(newPrn) { onOpenPrn(null) })
@@ -219,7 +220,7 @@ fun MedicinesScreen(
         add = AddAction(
             stringResource(R.string.medicines_new_prescription),
             { onOpenPrescription(null) },
-            menu = listOf(AppMenuItem(newPrn, { onOpenPrn(null) }, R.drawable.ic_add), AppMenuItem(stringResource(R.string.dose_log_later_link), onLogDose, R.drawable.ic_clock))
+            menu = listOf(AppMenuItem(newPrn, { onOpenPrn(null) }, UiR.drawable.ic_add), AppMenuItem(stringResource(R.string.dose_log_later_link), onLogDose, UiR.drawable.ic_clock))
         ),
         key = { it.key },
         onRetry = { onEvent(MedicinesEvent.Retry) },
@@ -265,7 +266,7 @@ private fun PrnCard(medicine: PrnMedicine, onEvent: (MedicinesEvent) -> Unit, on
 /** MEDF-2: periodsluten idag och i morgon – tryck öppnar det första receptet. */
 @Composable
 private fun EndingsBanner(endings: List<PeriodEnding>, today: LocalDate, onOpen: () -> Unit) {
-    NoticeBanner(endings.map { endingText(it, today) }.joinToString(" "), R.drawable.ic_bell, onOpen, tone = Tone.Warning)
+    NoticeBanner(endings.map { endingText(it, today) }.joinToString(" "), UiR.drawable.ic_bell, onOpen, tone = Tone.Warning)
 }
 
 @Composable
@@ -308,10 +309,10 @@ private fun PrescriptionCard(item: MedicineItem.Recipe, today: LocalDate, onEven
         expandedContent = if (p.boosts.any { it.start != null }) ({ BoostLines(p) }) else null,
         onEdit = onOpen,
         actions = if (item.ended) {
-            listOf(AppMenuItem(stringResource(R.string.prescription_extend), onExtend, R.drawable.ic_refresh))
+            listOf(AppMenuItem(stringResource(R.string.prescription_extend), onExtend, UiR.drawable.ic_refresh))
         } else {
             listOf(
-                AppMenuItem(toggleLabel, { onEvent(MedicinesEvent.ActiveChanged(p, !p.active)) }, if (p.active) R.drawable.ic_toggle_off else R.drawable.ic_toggle_on),
+                AppMenuItem(toggleLabel, { onEvent(MedicinesEvent.ActiveChanged(p, !p.active)) }, if (p.active) UiR.drawable.ic_toggle_off else UiR.drawable.ic_toggle_on),
                 favoriteMenuItem(p.displayName, p.favorite) { onEvent(MedicinesEvent.PrescriptionFavoriteToggled(p)) }
             )
         },

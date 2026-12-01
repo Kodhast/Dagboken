@@ -41,6 +41,7 @@ import se.kodhast.ui.components.EmptyState
 import se.kodhast.ui.components.EntityDetailScreen
 import se.kodhast.ui.components.InfoPill
 import se.kodhast.ui.components.ItemRow
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.SectionHeader
 import se.kodhast.ui.theme.Spacing
 import se.kodhast.ui.theme.Tone
@@ -89,7 +90,7 @@ fun IllnessDetailScreen(
         onBack = onBack,
         title = title,
         onEdit = onEdit.takeUnless { busy },
-        menu = { detail -> if (detail.deleting) emptyList() else listOf(AppMenuItem(delete, { onEvent(IllnessDetailEvent.Delete) }, R.drawable.ic_delete, destructive = true)) },
+        menu = { detail -> if (detail.deleting) emptyList() else listOf(AppMenuItem(delete, { onEvent(IllnessDetailEvent.Delete) }, UiR.drawable.ic_delete, destructive = true)) },
         onRetry = { onEvent(IllnessDetailEvent.Retry) },
         error = failure,
         onErrorShown = { onEvent(IllnessDetailEvent.ErrorShown) }
@@ -98,7 +99,7 @@ fun IllnessDetailScreen(
         EpisodeCard(detail)
         if (summary.ongoing && !detail.deleting) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(Spacing.s), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                AppButton(stringResource(R.string.checkin_new), { onCheckin(null) }, variant = ButtonVariant.Primary, icon = R.drawable.ic_add)
+                AppButton(stringResource(R.string.checkin_new), { onCheckin(null) }, variant = ButtonVariant.Primary, icon = UiR.drawable.ic_add)
                 // SJ-4: en episod som börjar efter idag går inte att avsluta.
                 if (detail.canFinish) AppButton(stringResource(R.string.illness_finish), { onEvent(IllnessDetailEvent.Finish) }, variant = ButtonVariant.Secondary)
             }
@@ -106,7 +107,7 @@ fun IllnessDetailScreen(
         val checkins = summary.checkins
         SectionHeader(stringResource(R.string.illness_checkins), count = checkins.size.takeIf { it > 0 }?.toString(), tone = Tone.Neutral)
         if (checkins.isEmpty()) {
-            EmptyState(R.drawable.ic_thermometer, stringResource(R.string.illness_checkins_empty_title), stringResource(R.string.illness_checkins_empty_message))
+            EmptyState(UiR.drawable.ic_thermometer, stringResource(R.string.illness_checkins_empty_title), stringResource(R.string.illness_checkins_empty_message))
         }
         checkins.forEach { checkin -> key(checkin.id) { CheckinCard(checkin, detail, title, onEvent, onCheckin) } }
         Prompt(prompt, detail, title, onEvent)

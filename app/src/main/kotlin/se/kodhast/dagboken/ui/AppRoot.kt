@@ -16,6 +16,7 @@ import se.kodhast.dagboken.ui.auth.AuthUiState
 import se.kodhast.dagboken.ui.auth.AuthViewModel
 import se.kodhast.dagboken.ui.common.AppErrors
 import se.kodhast.ui.components.AuthGateHost
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.SignInScreen
 import se.kodhast.ui.components.UpdateRequiredScreen
 
@@ -57,7 +58,7 @@ fun AppRootContent(
         signIn = {
             val context = LocalContext.current
             SignInScreen(
-                appIcon = R.drawable.ic_book,
+                appIcon = UiR.drawable.ic_book,
                 appName = stringResource(R.string.app_name),
                 welcome = stringResource(R.string.sign_in_welcome),
                 note = stringResource(R.string.sign_in_note),

@@ -136,7 +136,7 @@ class MedicineComponentsTest {
     @Test
     fun `NoticeBanner är en knapp som öppnar det meddelandet gäller`() {
         var opened = 0
-        show { NoticeBanner("Kåvepenin slutar i morgon.", se.kodhast.dagboken.R.drawable.ic_bell, { opened++ }, tone = Tone.Warning) }
+        show { NoticeBanner("Kåvepenin slutar i morgon.", se.kodhast.ui.components.R.drawable.ic_bell, { opened++ }, tone = Tone.Warning) }
         rule.onNodeWithText("Kåvepenin slutar i morgon.")
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
             .performClick()
@@ -145,7 +145,7 @@ class MedicineComponentsTest {
 
     @Test
     fun `NoticeBanner utan länk är bara ett meddelande med sin förklaring – ingen knapp`() {
-        show { NoticeBanner("Health Connect saknas", se.kodhast.dagboken.R.drawable.ic_clock, onClick = null, detail = "Klockans data visas när Health Connect är kopplat.", tone = Tone.Warning) }
+        show { NoticeBanner("Health Connect saknas", se.kodhast.ui.components.R.drawable.ic_clock, onClick = null, detail = "Klockans data visas när Health Connect är kopplat.", tone = Tone.Warning) }
         rule.onNodeWithText("Health Connect saknas").assertIsDisplayed().assert(SemanticsMatcher.keyNotDefined(SemanticsProperties.Role))
         rule.onNodeWithText("Klockans data visas när Health Connect är kopplat.").assertIsDisplayed()
         rule.onNode(hasClickAction()).assertDoesNotExist()
@@ -157,7 +157,7 @@ class MedicineComponentsTest {
         show {
             NoticeBanner(
                 "Health Connect saknas",
-                se.kodhast.dagboken.R.drawable.ic_watch,
+                se.kodhast.ui.components.R.drawable.ic_watch,
                 { opened++ },
                 detail = "Installera Health Connect från Play Butik för att se klockans data.",
                 action = "Installera",

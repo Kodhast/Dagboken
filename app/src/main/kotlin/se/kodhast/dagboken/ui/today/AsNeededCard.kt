@@ -36,6 +36,7 @@ import se.kodhast.ui.components.ConfirmDialog
 import se.kodhast.ui.components.DeleteAction
 import se.kodhast.ui.components.DeleteConfirmDialog
 import se.kodhast.ui.components.NoticeBanner
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.SectionFoldout
 import se.kodhast.ui.components.favoriteMenuItem
 import se.kodhast.ui.components.inactive
@@ -57,13 +58,13 @@ private fun prnMark(availability: PrnAvailability?, today: LocalDate, zone: Time
         val time = DateFormat.time(next.time)
         val from = stringResource(if (next.date > today) R.string.today_prn_from_tomorrow else R.string.today_prn_from, time)
         val early = stringResource(R.string.today_prn_early_supporting, from)
-        PrnMark(R.drawable.ic_clock, from, early, R.string.today_prn_early_description, listOf(from))
+        PrnMark(UiR.drawable.ic_clock, from, early, R.string.today_prn_early_description, listOf(from))
     }
 
     is PrnAvailability.DailyLimit -> {
         val count = stringResource(R.string.today_prn_limit_count, availability.taken, availability.limit)
         PrnMark(
-            R.drawable.ic_block,
+            UiR.drawable.ic_block,
             count,
             stringResource(R.string.today_prn_limit_supporting, availability.taken, availability.limit),
             R.string.today_prn_limit_description,
@@ -79,7 +80,7 @@ private fun prnMark(availability: PrnAvailability?, today: LocalDate, zone: Time
 @Composable
 private fun takenMark(takenAt: Instant?, zone: TimeZone): PrnMark? {
     val time = DateFormat.time(takenAt?.toLocalDateTime(zone)?.time ?: return null)
-    return PrnMark(R.drawable.ic_check, stringResource(R.string.today_prn_taken, time), stringResource(R.string.today_prn_taken_supporting, time), R.string.today_prn_taken_description, listOf(time))
+    return PrnMark(UiR.drawable.ic_check, stringResource(R.string.today_prn_taken, time), stringResource(R.string.today_prn_taken_supporting, time), R.string.today_prn_taken_description, listOf(time))
 }
 
 /**
@@ -108,7 +109,7 @@ internal fun AsNeededCard(content: TodayContent, onEvent: (TodayEvent) -> Unit, 
             if (!canLog) {
                 NoticeBanner(
                     stringResource(R.string.today_prn_past_day),
-                    R.drawable.ic_info,
+                    UiR.drawable.ic_info,
                     { onEvent(TodayEvent.SelectDate(content.today)) },
                     tone = Tone.Neutral,
                     onClickLabel = stringResource(R.string.today_show_today)
@@ -136,7 +137,7 @@ internal fun AsNeededCard(content: TodayContent, onEvent: (TodayEvent) -> Unit, 
                             selected = false,
                             onClick = { if (canLog) moreOpen = true },
                             modifier = pastDay,
-                            icon = R.drawable.ic_expand_more
+                            icon = UiR.drawable.ic_expand_more
                         )
                         val recipes = stringResource(R.string.today_more_prescriptions)
                         val items = choices.others.map { moreItem(it, content, onEvent) } +
@@ -187,7 +188,7 @@ private fun PrnChip(chip: AsNeededChip, content: TodayContent, onEvent: (TodayEv
         selected = false,
         onClick = { if (content.isToday) onEvent(log) },
         modifier = pastDay,
-        icon = if (chip.note.isNullOrBlank()) null else R.drawable.ic_note,
+        icon = if (chip.note.isNullOrBlank()) null else UiR.drawable.ic_note,
         onLongClick = onMenu,
         onLongClickLabel = stringResource(R.string.more_options),
         pending = mark?.let { ChipPending(it.icon, it.chipText, stringResource(it.description, title, *it.args.toTypedArray())) }
@@ -235,15 +236,15 @@ private fun chipMenu(
     onNote: () -> Unit,
     onDelete: (PrnMedicine) -> Unit
 ): List<AppMenuItem> {
-    val edit = AppMenuItem(stringResource(R.string.edit), { if (chip is AsNeededChip.Medicine) links.onEditPrn(chip.id) else links.onEditPrescription(chip.id) }, R.drawable.ic_edit)
-    val note = if (chip.note.isNullOrBlank()) null else AppMenuItem(stringResource(R.string.note_show), onNote, R.drawable.ic_note)
+    val edit = AppMenuItem(stringResource(R.string.edit), { if (chip is AsNeededChip.Medicine) links.onEditPrn(chip.id) else links.onEditPrescription(chip.id) }, UiR.drawable.ic_edit)
+    val note = if (chip.note.isNullOrBlank()) null else AppMenuItem(stringResource(R.string.note_show), onNote, UiR.drawable.ic_note)
     return when (chip) {
         is AsNeededChip.Medicine -> listOfNotNull(
             edit,
             favoriteMenuItem(chip.displayName, chip.medicine.favorite) { onEvent(TodayEvent.ToggleFavorite(chip.medicine)) },
-            AppMenuItem(stringResource(R.string.dose_log_later), { links.onLogLater(chip.id, date) }, R.drawable.ic_clock),
+            AppMenuItem(stringResource(R.string.dose_log_later), { links.onLogLater(chip.id, date) }, UiR.drawable.ic_clock),
             note,
-            AppMenuItem(stringResource(R.string.delete), { onDelete(chip.medicine) }, R.drawable.ic_delete, destructive = true)
+            AppMenuItem(stringResource(R.string.delete), { onDelete(chip.medicine) }, UiR.drawable.ic_delete, destructive = true)
         )
 
         is AsNeededChip.Recipe -> listOfNotNull(

@@ -227,7 +227,7 @@ undantag bara i `ui-allowlist.txt`. Att hooken och testet tolkar filen likadant 
     progress, snackbar, `LazyColumn`/`LazyRow`, `Scaffold`, `SwipeToDismissBox`.
   - Hårdkodat utseende: färger, former, textstilar (även `MaterialTheme.typography` – använd
     `AppTypography`) och literala dp för storlek och padding.
-  - **Tillåtet:** `Text` med en `AppTypography`-stil, `Icon` (appens ikoner i `res/drawable`),
+  - **Tillåtet:** `Text` med en `AppTypography`-stil, `Icon` (android-ui:s `UiR.drawable.ic_*`, domänikonerna i appens `res/drawable`),
     `Column`/`Row`/`Box` och `Spacer` med `Spacing`.
 - **All kod utom `ui/theme/` och `ui/components/`:** `ExperimentalMaterial3ExpressiveApi` (opt-in
   för Expressive). Behövs ett Expressive-API i en skärm → bygg eller utöka en delad komponent.

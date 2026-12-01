@@ -41,7 +41,6 @@ import kotlinx.datetime.DatePeriod
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.plus
-import se.kodhast.dagboken.R
 import se.kodhast.dagboken.core.engine.FeelingDay
 import se.kodhast.dagboken.core.engine.FeelingEntry
 import se.kodhast.dagboken.core.engine.FeelingStats
@@ -146,6 +145,7 @@ import se.kodhast.ui.components.NoteCard
 import se.kodhast.ui.components.NoticeBanner
 import se.kodhast.ui.components.PausableRow
 import se.kodhast.ui.components.QuantityStepper
+import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.ReminderTimeRow
 import se.kodhast.ui.components.SectionFoldout
 import se.kodhast.ui.components.SectionHeader
@@ -437,7 +437,7 @@ private fun Diagrams() {
             Text("Energi per dag", style = AppTypography.sectionTitle)
             DropdownPill(
                 periods[period],
-                periods.mapIndexed { i, name -> AppMenuItem(name, { period = i }, icon = if (i == period) R.drawable.ic_check else null) },
+                periods.mapIndexed { i, name -> AppMenuItem(name, { period = i }, icon = if (i == period) UiR.drawable.ic_check else null) },
                 tone = Tone.Neutral
             )
         }

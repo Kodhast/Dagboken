@@ -26,6 +26,7 @@ import se.kodhast.dagboken.ui.common.doseText
 import se.kodhast.dagboken.ui.common.label
 import se.kodhast.dagboken.ui.common.title
 import se.kodhast.dagboken.ui.moment.MomentActivity
+import se.kodhast.ui.components.R as UiR
 
 /**
  * Notiskanalerna och påminnelsernas notiser (NOT-1, NOT-9…NOT-12, NOT-17; skill notifications-alarms). Alla
@@ -79,14 +80,14 @@ class NotificationHelper @Inject constructor(@ApplicationContext private val con
             .setAction(ReminderIntents.ACTION_MARK_TAKEN)
             .putExtra(ReminderIntents.EXTRA_SLOT, slot.wire)
             .putExtra(ReminderIntents.EXTRA_DATE, date.toString())
-        val notification = builder(CHANNEL_MEDS, R.drawable.ic_pill, R.string.notification_med_public_title)
+        val notification = builder(CHANNEL_MEDS, UiR.drawable.ic_pill, R.string.notification_med_public_title)
             .setContentTitle(context.getString(R.string.notification_med_title, context.getString(slot.label())))
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
             .addExtras(bundleOf(EXTRA_BASE_TEXT to body))
             .setContentIntent(openApp(ReminderLaunch.TODAY, REQUEST_OPEN_MED_BASE + slot.ordinal))
             .addAction(
-                R.drawable.ic_check,
+                UiR.drawable.ic_check,
                 context.getString(R.string.notification_med_action_mark_taken),
                 PendingIntent.getBroadcast(context, REQUEST_MARK_TAKEN_BASE + slot.ordinal, markTaken, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
             )
@@ -105,21 +106,21 @@ class NotificationHelper @Inject constructor(@ApplicationContext private val con
     fun postMoodReminder(occasion: Occasion, moment: MomentLaunch? = null) {
         val logNow = openApp(ReminderLaunch.MOOD, REQUEST_LOG_MOOD_BASE + occasion.ordinal) { putExtra(ReminderIntents.EXTRA_OCCASION, occasion.wire) }
         val notification = if (moment == null) {
-            builder(CHANNEL_SCREENING, R.drawable.ic_mood, R.string.notification_mood_public_title)
+            builder(CHANNEL_SCREENING, UiR.drawable.ic_mood, R.string.notification_mood_public_title)
                 .setContentTitle(context.getString(R.string.notification_mood_title, context.getString(occasion.label())))
                 .setContentText(context.getString(R.string.notification_mood_text))
                 .setContentIntent(openApp(ReminderLaunch.TODAY, REQUEST_OPEN_MOOD_BASE + occasion.ordinal))
-                .addAction(R.drawable.ic_mood, context.getString(R.string.notification_mood_action_log_now), logNow)
+                .addAction(UiR.drawable.ic_mood, context.getString(R.string.notification_mood_action_log_now), logNow)
         } else {
             val fullScreen = moment.takeover && canUseFullScreen()
             val start = openMoment(moment)
-            builder(if (fullScreen) CHANNEL_MOMENT else CHANNEL_SCREENING, R.drawable.ic_mood, R.string.notification_moment_public_title)
+            builder(if (fullScreen) CHANNEL_MOMENT else CHANNEL_SCREENING, UiR.drawable.ic_mood, R.string.notification_moment_public_title)
                 .setContentTitle(context.getString(R.string.notification_moment_title, context.getString(occasion.label())))
                 .setContentText(context.getString(R.string.notification_moment_text))
                 .setContentIntent(start)
                 .setAutoCancel(false)
-                .addAction(R.drawable.ic_mood, context.getString(R.string.notification_moment_action_start), start)
-                .addAction(R.drawable.ic_mood, context.getString(R.string.notification_mood_action_log_now), logNow)
+                .addAction(UiR.drawable.ic_mood, context.getString(R.string.notification_moment_action_start), start)
+                .addAction(UiR.drawable.ic_mood, context.getString(R.string.notification_mood_action_log_now), logNow)
                 .apply { if (fullScreen) setPriority(NotificationCompat.PRIORITY_HIGH).setFullScreenIntent(start, true) }
         }
         notify(moodId(occasion), notification.build())
@@ -146,7 +147,7 @@ class NotificationHelper @Inject constructor(@ApplicationContext private val con
             else -> context.resources.getQuantityString(R.plurals.notification_period_multi_title, endings.size, endings.size) to
                 endings.joinToString(", ") { it.name }
         }
-        val notification = builder(CHANNEL_MEDS, R.drawable.ic_pill, R.string.notification_period_public_title)
+        val notification = builder(CHANNEL_MEDS, UiR.drawable.ic_pill, R.string.notification_period_public_title)
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
