@@ -1,5 +1,6 @@
 package se.kodhast.dagboken.ui.log
 
+import app.cash.turbine.test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
@@ -21,6 +22,7 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
 import org.junit.Rule
 import org.junit.Test
+import se.kodhast.dagboken.core.model.Activity
 import se.kodhast.dagboken.core.model.Feeling
 import se.kodhast.dagboken.core.model.FeelingStrength
 import se.kodhast.dagboken.core.model.Occasion
@@ -34,6 +36,7 @@ import se.kodhast.dagboken.core.model.SymptomScore
 import se.kodhast.dagboken.data.FakeCollectionFactory
 import se.kodhast.dagboken.data.FixedClock
 import se.kodhast.dagboken.data.common.DataError
+import se.kodhast.dagboken.data.repository.DefaultActivityRepository
 import se.kodhast.dagboken.data.repository.DefaultIllnessRepository
 import se.kodhast.dagboken.data.repository.DefaultOptionsRepository
 import se.kodhast.dagboken.data.repository.DefaultPrnMedicineRepository
@@ -46,6 +49,7 @@ import se.kodhast.dagboken.navigation.open
 import se.kodhast.dagboken.reminders.ReminderLaunch
 import se.kodhast.dagboken.testing.MainDispatcherRule
 import se.kodhast.dagboken.ui.common.SelectedDay
+import se.kodhast.dagboken.ui.common.SymptomUse
 import se.kodhast.dagboken.ui.common.dataError
 import se.kodhast.dagboken.ui.components.ScreeningStep
 import se.kodhast.dagboken.ui.components.screeningSteps
@@ -73,7 +77,9 @@ class MoodSheetTest {
         screenings: ScreeningRepository = DefaultScreeningRepository(factory, clock),
         options: OptionsRepository = DefaultOptionsRepository(factory)
     ): LogViewModel {
-        val vm = LogViewModel(screenings, DefaultSettingsRepository(factory), options, DefaultPrnMedicineRepository(factory), DefaultIllnessRepository(factory, clock), SelectedDay(factory.scope), clock) { zone }
+        val illnesses = DefaultIllnessRepository(factory, clock)
+        val symptomUse = SymptomUse(screenings, DefaultActivityRepository(factory, clock), illnesses)
+        val vm = LogViewModel(screenings, DefaultSettingsRepository(factory), options, DefaultPrnMedicineRepository(factory), illnesses, symptomUse, SelectedDay(factory.scope), clock) { zone }
         backgroundScope.launch { vm.screening.collect {} }
         runCurrent()
         return vm
@@ -296,6 +302,24 @@ class MoodSheetTest {
         vm.onEvent(LogEvent.SaveScreening)
         runCurrent()
         assertEquals(5, storedScreenings().single().energy)
+    }
+
+    @Test
+    fun `arket får de senast angivna symptomen kring loggens dag, och inga när det stängts (SCR-2, AKT-6)`() = runTest(main.dispatcher) {
+        factory.screenings().upsert(Screening("s", LocalDate(2026, 10, 1), symptoms = listOf(SymptomScore("h", 2)))).getOrThrow()
+        factory.activities().upsert(Activity("a", LocalDate(2026, 9, 30), optionId = "walk", symptoms = listOf(SymptomScore("d", 1)))).getOrThrow()
+        val vm = started()
+        vm.symptomLastUse.test {
+            vm.onEvent(LogEvent.LogScreening(Occasion.LUNCH, null, null))
+            runCurrent()
+            assertEquals(mapOf("h" to LocalDate(2026, 10, 1)), expectMostRecentItem(), "3 dagar sedan = chip, 4 dagar sedan inte")
+            vm.onEvent(LogEvent.CloseScreening)
+            runCurrent()
+            assertEquals(emptyMap(), expectMostRecentItem())
+            vm.onEvent(LogEvent.LogScreening(Occasion.LUNCH, yesterday, null))
+            runCurrent()
+            assertEquals(mapOf("h" to LocalDate(2026, 10, 1), "d" to LocalDate(2026, 9, 30)), expectMostRecentItem(), "en tidigare dag räknas från den dagen")
+        }
     }
 
     @Test

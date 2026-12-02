@@ -28,6 +28,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import se.kodhast.dagboken.core.engine.symptomChoices
 import se.kodhast.dagboken.core.model.SymptomScore
 import se.kodhast.dagboken.testing.captureLightAndDark
 import se.kodhast.dagboken.testing.captureScreenLightAndDark
@@ -110,6 +111,16 @@ class OverlayScreenshotTest {
     @Test
     fun `AppMenu - öppen`() = rule.captureScreenLightAndDark("AppMenu_oppen", open = { onNodeWithContentDescription("Fler val").clickWithoutRipple() }) {
         Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background), contentAlignment = Alignment.TopEnd) { AppMenu(menu) }
+    }
+
+    /** AKT-6: "Fler symptom (2)" öppet – övriga symptom i listans ordning. */
+    @Test
+    fun `SymptomLogCard - Fler symptom öppen`() = rule.captureScreenLightAndDark("SymptomLogCard_fler_symptom_oppen", open = { onNodeWithText("Fler symptom (2)").clickWithoutRipple() }) {
+        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+            val chosen = listOf(SymptomScore("trotthet", 5))
+            val choices = symptomChoices(GALLERY_SYMPTOMS, chosen)
+            SymptomLogCard(choices.chips, chosen, {}, otherOptionId = "ovrigt", more = choices.more)
+        }
     }
 
     @Test

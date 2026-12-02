@@ -50,6 +50,7 @@ import se.kodhast.dagboken.core.engine.StackedPoint
 import se.kodhast.dagboken.core.engine.TrendDirection
 import se.kodhast.dagboken.core.engine.TypeChoices
 import se.kodhast.dagboken.core.engine.computeFeelingStats
+import se.kodhast.dagboken.core.engine.symptomChoices
 import se.kodhast.dagboken.core.model.Feeling
 import se.kodhast.dagboken.core.model.FeelingStrength
 import se.kodhast.dagboken.core.model.Occasion
@@ -244,7 +245,9 @@ private fun Diary() {
         }
     }
     var symptoms by remember { mutableStateOf(listOf(SymptomScore("huvudvark", 4), SymptomScore("ovrigt", 2, "Ont i knät"))) }
-    SymptomLogCard(GALLERY_SYMPTOMS, symptoms, { symptoms = it }, otherOptionId = "ovrigt")
+    // Valda och stjärnmärkta som chips, övriga under "Fler symptom" (AKT-6).
+    val symptomSplit = symptomChoices(GALLERY_SYMPTOMS, symptoms)
+    SymptomLogCard(symptomSplit.chips, symptoms, { symptoms = it }, otherOptionId = "ovrigt", more = symptomSplit.more)
     var type by remember { mutableStateOf("promenad") }
     TypeChoiceField(GALLERY_TYPES, type, { type = it }, otherLabel = "Övrigt")
     var unit by remember { mutableStateOf("mg") }

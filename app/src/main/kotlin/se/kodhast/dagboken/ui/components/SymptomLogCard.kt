@@ -21,15 +21,18 @@ import se.kodhast.dagboken.ui.common.nonBlank
 import se.kodhast.dagboken.ui.theme.AppTypography
 import se.kodhast.ui.components.AppCard
 import se.kodhast.ui.components.AppFilterChip
+import se.kodhast.ui.components.AppMenuItem
 import se.kodhast.ui.components.AppTextField
 import se.kodhast.ui.components.ChipRow
 import se.kodhast.ui.components.Foldout
+import se.kodhast.ui.components.MoreChip
 import se.kodhast.ui.theme.Spacing
 
 /**
  * Symptom med gradering 0–10 (AKT-6, SCR-2, SJ-3) – samma kort i aktivitet, mående och incheckning.
  * Ett kort med en [Foldout] (AKT-8): chips för symptomen ([options], i den ordning de kommer – `symptomChoices` lägger stjärnmärkta först) med styrkan i
- * chipet, och ett [ValueSlider] (högre är sämre, grönt → rött) för det **aktiva** symptomet direkt under
+ * chipet, sist "Fler symptom (N)" ([MoreChip]) med övriga symptom ([more], AKT-6) – ett val där väljer symptomet med
+ * styrkan 1 och gör det aktivt, och anroparen flyttar det till chipsen (`symptomChoices`) – och ett [ValueSlider] (högre är sämre, grönt → rött) för det **aktiva** symptomet direkt under
  * chipsen: det nyss valda, eller det valda chip man tryckt på. Tryck på det aktiva avmarkerar det; då blir
  * det senast valda kvarvarande aktivt. Alternativet [otherOptionId] ("Övrigt") får ett textfält för egen
  * beskrivning (`customText`) ovanför reglaget när det är aktivt. Summan av poängen (den somatiska
@@ -44,17 +47,23 @@ fun SymptomLogCard(
     otherOptionId: String? = null,
     initiallyExpanded: Boolean = false,
     /** Summan som visas: postens `somatic` (med ett bevarat 3.x-värde, DAT-6); standard summan av [scores]. */
-    somatic: Int = scores.somatic
+    somatic: Int = scores.somatic,
+    /** Symptomen under "Fler symptom (N)" (AKT-6); standard inga. */
+    more: List<Option> = emptyList()
 ) {
     var expanded by rememberSaveable { mutableStateOf(initiallyExpanded || scores.isNotEmpty()) }
     // Det aktiva symptomet – en befintlig logg öppnas med det första valda aktivt.
     var activeId by rememberSaveable { mutableStateOf(scores.firstOrNull()?.optionId) }
-    val names = remember(options) { options.associate { it.id to it.name } }
+    val names = remember(options, more) { (options + more).associate { it.id to it.name } }
     val sum = stringResource(R.string.symptom_sum_format, somatic)
     AppCard(modifier, contentColor = MaterialTheme.colorScheme.onSurface) {
         Foldout(stringResource(R.string.symptoms), expanded, { expanded = !expanded }, summary = sum.takeIf { scores.isNotEmpty() }) {
             // Ett reglage åt gången (SCR-2): det aktiva symptomets reglage står på fast plats under chipsen.
             val active = scores.firstOrNull { it.optionId == activeId } ?: scores.firstOrNull()
+            val choose = { option: Option ->
+                onScoresChange(scores + SymptomScore(option.id, score = START_SCORE))
+                activeId = option.id
+            }
             ChipRow {
                 options.forEach { option ->
                     val chosen = scores.firstOrNull { it.optionId == option.id }
@@ -64,10 +73,7 @@ fun SymptomLogCard(
                         chosen != null,
                         onClick = {
                             when {
-                                chosen == null -> {
-                                    onScoresChange(scores + SymptomScore(option.id, score = START_SCORE))
-                                    activeId = option.id
-                                }
+                                chosen == null -> choose(option)
 
                                 !isActive -> activeId = option.id
 
@@ -83,6 +89,9 @@ fun SymptomLogCard(
                         emphasized = isActive
                     )
                 }
+                // Ett valt symptom hör till chipsen – tills anroparen flyttat det står det inte heller i menyn.
+                val unchosen = more.filter { option -> scores.none { it.optionId == option.id } }
+                MoreChip(stringResource(R.string.symptom_more_format, unchosen.size), unchosen.map { option -> AppMenuItem(option.name, { choose(option) }) })
             }
             if (active == null) {
                 Text(stringResource(R.string.symptom_none), style = AppTypography.itemSubtitle, color = MaterialTheme.colorScheme.onSurfaceVariant)

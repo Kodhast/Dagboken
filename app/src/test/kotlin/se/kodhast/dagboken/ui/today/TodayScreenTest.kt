@@ -1001,6 +1001,9 @@ class TodayScreenTest {
         rule.onNodeWithText("Nästa").performClick()
         rule.onNodeWithText("Steg 3 av 4").assertIsDisplayed()
         rule.onNodeWithText("Nästa").performClick()
+        // Inget valt, stjärnmärkt eller nyss angivet: alla symptom under "Fler symptom" (AKT-6).
+        rule.onNodeWithText("Huvudvärk").assertDoesNotExist()
+        rule.onNodeWithText("Fler symptom (3)").performClick()
         rule.onNodeWithText("Övrigt").performClick()
         assertEquals(LogEvent.ChangeSymptoms(listOf(SymptomScore(OTHER_SYMPTOM_ID, 1))), events.last())
         rule.onNodeWithText("Spara").performClick()

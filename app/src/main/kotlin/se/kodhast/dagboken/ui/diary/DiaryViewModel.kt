@@ -18,7 +18,6 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
@@ -38,10 +37,8 @@ import se.kodhast.dagboken.core.engine.diaryDays
 import se.kodhast.dagboken.core.engine.diaryEntries
 import se.kodhast.dagboken.core.engine.jumpTarget
 import se.kodhast.dagboken.core.engine.shownBy
-import se.kodhast.dagboken.core.model.Checkin
 import se.kodhast.dagboken.core.model.OptionKind
 import se.kodhast.dagboken.core.time.recentDays
-import se.kodhast.dagboken.data.common.combineByKey
 import se.kodhast.dagboken.data.common.withFallback
 import se.kodhast.dagboken.data.repository.ActivityRepository
 import se.kodhast.dagboken.data.repository.DoseRepository
@@ -49,6 +46,7 @@ import se.kodhast.dagboken.data.repository.EventRepository
 import se.kodhast.dagboken.data.repository.IllnessRepository
 import se.kodhast.dagboken.data.repository.OptionsRepository
 import se.kodhast.dagboken.data.repository.ScreeningRepository
+import se.kodhast.dagboken.data.repository.observeAllCheckins
 import se.kodhast.dagboken.ui.common.AppErrors
 import se.kodhast.dagboken.ui.common.days
 import se.kodhast.dagboken.ui.common.names
@@ -183,10 +181,7 @@ class DiaryViewModel @Inject constructor(
     }
 
     /** HIST-9: alla episoder (en användare har få) med sina incheckningar; lyssnas om bara när episoderna byts. */
-    private val illness: Flow<DiarySources> = illnesses.observeEpisodes().combineByKey(
-        { episodes -> episodes.map { it.id } },
-        { ids -> if (ids.isEmpty()) flowOf(emptyMap()) else combine(ids.map { id -> illnesses.observeCheckins(id).map { id to it } }) { it.toMap<String, List<Checkin>>() } }
-    ) { episodes, checkins -> DiarySources(episodes = episodes, checkins = checkins) }
+    private val illness: Flow<DiarySources> = illnesses.observeAllCheckins { episodes, checkins -> DiarySources(episodes = episodes, checkins = checkins) }
 
     /** Namnen på aktiviteter och händelser ur Listor – arkiverade med; ett läsfel ger bara typens namn (`withFallback`). */
     private val names: Flow<Map<String, String>> = combine(

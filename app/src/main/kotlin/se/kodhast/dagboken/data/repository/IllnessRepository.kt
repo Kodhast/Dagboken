@@ -4,6 +4,8 @@ import javax.inject.Inject
 import kotlin.time.Clock
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 import se.kodhast.dagboken.core.engine.endDateError
@@ -14,6 +16,7 @@ import se.kodhast.dagboken.core.schema.CheckinCodec
 import se.kodhast.dagboken.core.schema.IllnessEpisodeCodec
 import se.kodhast.dagboken.data.common.CollectionFactory
 import se.kodhast.dagboken.data.common.DataError
+import se.kodhast.dagboken.data.common.combineByKey
 
 /**
  * Sjukdomsepisoderna i samlingen `illnessEpisodes` och deras incheckningar i undersamlingen `checkins`
@@ -108,6 +111,17 @@ interface IllnessRepository {
         const val MAX_CASCADE_ROUNDS = 5
     }
 }
+
+/**
+ * HIST-9-mönstret: alla episoder (en användare har få) med sina incheckningar per episod-id, som [transform] gör ett
+ * värde av; incheckningarna lyssnas om bara när episoderna byts (`combineByKey`). En gång för Dagboken, Trender och
+ * symptomvalen (AKT-6).
+ */
+fun <V> IllnessRepository.observeAllCheckins(transform: (List<IllnessEpisode>, Map<String, List<Checkin>>) -> V): Flow<V> = observeEpisodes().combineByKey(
+    { episodes -> episodes.map { it.id } },
+    { ids -> if (ids.isEmpty()) flowOf(emptyMap()) else combine(ids.map { id -> observeCheckins(id).map { id to it } }) { it.toMap() } },
+    transform
+)
 
 /** Sjukdomsdetaljens underlag ([IllnessRepository.observeEpisode]): [episode] och dess [checkins]. */
 data class EpisodeWithCheckins(val episode: IllnessEpisode, val checkins: List<Checkin>)

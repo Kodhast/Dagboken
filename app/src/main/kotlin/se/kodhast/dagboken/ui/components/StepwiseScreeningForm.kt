@@ -36,7 +36,7 @@ import se.kodhast.ui.theme.Spacing
 /**
  * Mående i steg (HEM-5, SCR-1, SCR-2, SCR-7): känslor → energi → stress → symptom, ett steg i taget med "Steg 1 av 4",
  * stegprickar och Föregående/Nästa; sista steget har Spara. Stegen är en lista ([ScreeningStep], ur
- * [rememberStepwiseScreeningState]): symptomsteget finns bara när det finns [symptomOptions]; formuläret börjar alltid på
+ * [rememberStepwiseScreeningState]): symptomsteget finns bara när det finns [symptomOptions] eller [moreSymptoms]; formuläret börjar alltid på
  * första steget, känslorna. Används i arket bakom "Logga nu"; reglagen är [ValueSlider] (energi:
  * högre är bättre, stress: högre är sämre), känslorna [FeelingPicker] (inget val är ett giltigt svar) och symptomen
  * [SymptomLogCard]. Stegen går också att svepa mellan. Ett stegbyte släpper fokus (tangentbordet stängs) och visar det
@@ -63,7 +63,9 @@ fun StepwiseScreeningForm(
     otherOptionId: String? = null,
     /** Summan som visas under symptomen ([SymptomLogCard]); standard summan av [symptoms]. */
     somatic: Int = symptoms.somatic,
-    state: StepwiseScreeningState = rememberStepwiseScreeningState(symptomOptions),
+    /** Symptomen under "Fler symptom (N)" ([SymptomLogCard], AKT-6); standard inga – alla [symptomOptions] står som chips. */
+    moreSymptoms: List<Option> = emptyList(),
+    state: StepwiseScreeningState = rememberStepwiseScreeningState(symptomOptions + moreSymptoms),
     navigation: Boolean = true,
     /** Styrka och kommentar per vald känsla i känslosteget (SCR-9, SCR-10); standard ingen av dem. */
     feelingExtras: FeelingExtras = FeelingExtras.None
@@ -92,7 +94,7 @@ fun StepwiseScreeningForm(
                 ScreeningStep.ENERGY -> ValueSlider(stringResource(R.string.energy), energy, onEnergyChange)
                 ScreeningStep.FEELINGS -> FeelingPicker(feelings, onFeelingsChange, extras = feelingExtras)
                 ScreeningStep.STRESS -> ValueSlider(stringResource(R.string.stress), stress, onStressChange, higherIsBetter = false)
-                ScreeningStep.SYMPTOMS -> SymptomLogCard(symptomOptions, symptoms, onSymptomsChange, otherOptionId = otherOptionId, initiallyExpanded = true, somatic = somatic)
+                ScreeningStep.SYMPTOMS -> SymptomLogCard(symptomOptions, symptoms, onSymptomsChange, otherOptionId = otherOptionId, initiallyExpanded = true, somatic = somatic, more = moreSymptoms)
                 null -> Unit
             }
         }

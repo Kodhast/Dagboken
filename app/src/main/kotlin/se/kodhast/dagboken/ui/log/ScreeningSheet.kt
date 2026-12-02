@@ -3,8 +3,12 @@ package se.kodhast.dagboken.ui.log
 import javax.inject.Provider
 import kotlin.time.Clock
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
@@ -18,6 +22,7 @@ import se.kodhast.dagboken.core.model.SymptomScore
 import se.kodhast.dagboken.data.repository.OptionsRepository
 import se.kodhast.dagboken.data.repository.ScreeningRepository
 import se.kodhast.dagboken.ui.common.AppErrors
+import se.kodhast.dagboken.ui.common.SymptomUse
 import se.kodhast.dagboken.ui.common.choices
 import se.kodhast.dagboken.ui.common.nowInMinutes
 import se.kodhast.ui.common.EditorSheet
@@ -32,12 +37,14 @@ data class ScreeningSheetInfo(val occasion: Occasion?, val date: LocalDate?)
 /**
  * Måendearket (HEM-5, HEM-8b, SCR-1, SCR-2, SCR-6) – en gång för de två ställen som öppnar det: Idags Mående-kort och
  * plusknappens tillfällesväljare (och Dagbokens måendepost). Formuläret är den delade [EditorSheet]; sparat →
- * klart-läge i arket (SCR-3), inget meddelande. [scope] är ViewModelns och [sharing] hur symptomlistan följs.
+ * klart-läge i arket (SCR-3), inget meddelande. [scope] är ViewModelns och [sharing] hur symptomlistan och de senast
+ * angivna symptomen ([symptomUse]) följs.
  */
 class ScreeningSheet(
     scope: CoroutineScope,
     private val screenings: ScreeningRepository,
     options: OptionsRepository,
+    symptomUse: SymptomUse,
     private val clock: Clock,
     private val zone: Provider<TimeZone>,
     sharing: SharingStarted
@@ -52,6 +59,11 @@ class ScreeningSheet(
 
     /** Arket när det är öppet. */
     val current: StateFlow<EditorSheetState<Screening, ScreeningSheetInfo>?> = sheet.current
+
+    /** Senast angivna symptom kring loggens dag (AKT-6, SCR-2) – för det öppna arket; tom när inget är öppet. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val symptomLastUse: StateFlow<Map<String, LocalDate>> =
+        symptomUse.lastUse(current.flatMapLatest { open -> open?.editor?.state?.map { it.value.date } ?: flowOf(null) }, scope, sharing)
 
     /**
      * HEM-5, HEM-8b, SCR-6: en ny logg för [occasion] på [date] (`null` = idag) – också en tidigare dag. Dag och

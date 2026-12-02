@@ -42,6 +42,7 @@ import se.kodhast.dagboken.data.repository.PrnMedicineRepository
 import se.kodhast.dagboken.data.repository.ScreeningRepository
 import se.kodhast.dagboken.data.repository.SettingsRepository
 import se.kodhast.dagboken.ui.common.SelectedDay
+import se.kodhast.dagboken.ui.common.SymptomUse
 import se.kodhast.dagboken.ui.common.minutes
 import se.kodhast.ui.common.EditorSheetState
 import se.kodhast.ui.common.screenSharing
@@ -146,16 +147,20 @@ class LogViewModel @Inject constructor(
     options: OptionsRepository,
     medicines: PrnMedicineRepository,
     illnesses: IllnessRepository,
+    symptomUse: SymptomUse,
     private val selectedDay: SelectedDay,
     private val clock: Clock,
     private val zone: Provider<TimeZone>
 ) : ViewModel() {
-    private val sheet = ScreeningSheet(viewModelScope, screenings, options, clock, zone, screenSharing())
+    private val sheet = ScreeningSheet(viewModelScope, screenings, options, symptomUse, clock, zone, screenSharing())
 
     /** Måendearket när det är öppet. */
     val screening: StateFlow<EditorSheetState<Screening, ScreeningSheetInfo>?> = sheet.current
 
     val symptomOptions: StateFlow<List<Option>> = sheet.symptomOptions
+
+    /** Senast angivna symptom kring det öppna arkets dag (AKT-6). */
+    val symptomLastUse: StateFlow<Map<String, LocalDate>> = sheet.symptomLastUse
 
     /**
      * Valet som är öppet: tillfälle, dos eller sjukdom, för en tidigare dag eller för idag ([PickFor.date] `null`, som

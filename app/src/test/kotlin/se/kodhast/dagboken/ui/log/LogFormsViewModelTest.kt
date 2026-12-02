@@ -26,6 +26,7 @@ import se.kodhast.dagboken.core.model.Feeling
 import se.kodhast.dagboken.core.model.IllnessEpisode
 import se.kodhast.dagboken.core.model.Option
 import se.kodhast.dagboken.core.model.OptionKind
+import se.kodhast.dagboken.core.model.Screening
 import se.kodhast.dagboken.core.model.Severity
 import se.kodhast.dagboken.core.model.SymptomScore
 import se.kodhast.dagboken.core.schema.ActivityCodec
@@ -39,12 +40,14 @@ import se.kodhast.dagboken.data.repository.DefaultActivityRepository
 import se.kodhast.dagboken.data.repository.DefaultEventRepository
 import se.kodhast.dagboken.data.repository.DefaultIllnessRepository
 import se.kodhast.dagboken.data.repository.DefaultOptionsRepository
+import se.kodhast.dagboken.data.repository.DefaultScreeningRepository
 import se.kodhast.dagboken.data.repository.EventRepository
 import se.kodhast.dagboken.testing.MainDispatcherRule
 import se.kodhast.dagboken.testing.awaitDone
 import se.kodhast.dagboken.testing.awaitFailure
 import se.kodhast.dagboken.testing.expectNoEditorEvents
 import se.kodhast.dagboken.ui.common.EntryEditEvent
+import se.kodhast.dagboken.ui.common.SymptomUse
 import se.kodhast.dagboken.ui.common.dataError
 
 /**
@@ -64,8 +67,10 @@ class LogFormsViewModelTest {
     private val activities = DefaultActivityRepository(factory, clock)
     private val events = DefaultEventRepository(factory, clock)
     private val options = DefaultOptionsRepository(factory)
+    private val screenings = DefaultScreeningRepository(factory, clock)
+    private val symptomUse = SymptomUse(screenings, activities, DefaultIllnessRepository(factory, clock))
 
-    private fun activityForm(id: String? = null, date: LocalDate? = null) = ActivityEditViewModel(activities, options, clock, { zone }, id, date)
+    private fun activityForm(id: String? = null, date: LocalDate? = null) = ActivityEditViewModel(activities, options, symptomUse, clock, { zone }, id, date)
 
     private fun eventForm(id: String? = null, date: LocalDate? = null) = EventEditViewModel(events, options, clock, { zone }, id, date)
 
@@ -362,11 +367,55 @@ class LogFormsViewModelTest {
 
     private val illnesses = DefaultIllnessRepository(factory, clock)
 
-    private fun episodeForm(date: LocalDate? = null) = EpisodeNewViewModel(illnesses, options, clock, { zone }, date)
+    private fun episodeForm(date: LocalDate? = null) = EpisodeNewViewModel(illnesses, options, symptomUse, clock, { zone }, date)
 
-    private fun checkinForm(episodeId: String, id: String? = null, date: LocalDate? = null) = CheckinEditViewModel(illnesses, options, clock, { zone }, episodeId, id, date)
+    private fun checkinForm(episodeId: String, id: String? = null, date: LocalDate? = null) = CheckinEditViewModel(illnesses, options, symptomUse, clock, { zone }, episodeId, id, date)
 
     private val flu = IllnessEpisode("flu", "Förkylning", LocalDate(2026, 10, 3), createdAt = Instant.fromEpochSeconds(1_790_000_000))
+
+    // ── Senast angivna symptom (AKT-6, SCR-2, SJ-3) ───────────────────────
+
+    private val oct2 = LocalDate(2026, 10, 2)
+    private val oct3 = LocalDate(2026, 10, 3)
+
+    /** Huvudvärk i en måendelogg 3 dagar sedan, yrsel i en aktivitet 4 dagar sedan, trötthet i en incheckning igår. */
+    private suspend fun symptomLogs() {
+        factory.screenings().upsert(Screening("s", oct3, symptoms = listOf(SymptomScore("h", 2)))).getOrThrow()
+        factory.activities().upsert(Activity("a", oct2, optionId = "walk", symptoms = listOf(SymptomScore("d", null)))).getOrThrow()
+        factory.illnessEpisodes().upsert(flu).getOrThrow()
+        factory.checkins("flu").upsert(Checkin("c", yesterday, symptoms = listOf(SymptomScore("t", 5)))).getOrThrow()
+    }
+
+    @Test
+    fun `aktiviteten får de senast angivna symptomen inom tre dagar och räknar om vid datumbyte (AKT-6)`() = runTest(main.dispatcher) {
+        symptomLogs()
+        val vm = activityForm()
+        vm.symptomLastUse.test {
+            runCurrent()
+            assertEquals(mapOf("h" to oct3, "t" to yesterday), expectMostRecentItem(), "4 dagar sedan räknas inte")
+            vm.change { it.copy(date = yesterday) }
+            runCurrent()
+            assertEquals(mapOf("h" to oct3, "d" to oct2, "t" to yesterday), expectMostRecentItem())
+        }
+    }
+
+    @Test
+    fun `incheckningen och den nya episoden får de senast angivna symptomen kring sin dag (SJ-3, AKT-6)`() = runTest(main.dispatcher) {
+        symptomLogs()
+        val checkin = checkinForm("flu", date = yesterday)
+        checkin.symptomLastUse.test {
+            runCurrent()
+            assertEquals(mapOf("h" to oct3, "d" to oct2, "t" to yesterday), expectMostRecentItem())
+            checkin.form.onEvent(EntryEditEvent.Changed(null) { it.copy(date = today) })
+            runCurrent()
+            assertEquals(mapOf("h" to oct3, "t" to yesterday), expectMostRecentItem())
+        }
+        val episode = episodeForm(date = oct3)
+        episode.symptomLastUse.test {
+            runCurrent()
+            assertEquals(mapOf("h" to oct3, "d" to oct2), expectMostRecentItem(), "igår ligger efter startdagen")
+        }
+    }
 
     @Test
     fun `en ny episod börjar den visade dagen med svårighetsgrad 5, och typen krävs (SJ-1, HEM-14)`() = runTest(main.dispatcher) {

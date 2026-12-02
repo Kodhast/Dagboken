@@ -12,16 +12,12 @@ import org.junit.Test
 import se.kodhast.dagboken.core.model.Checkin
 import se.kodhast.dagboken.core.model.IllnessEpisode
 import se.kodhast.dagboken.core.model.Occasion
-import se.kodhast.dagboken.core.model.Option
-import se.kodhast.dagboken.core.model.OptionIds
-import se.kodhast.dagboken.core.model.OptionKind
 import se.kodhast.dagboken.core.model.ReminderSettings
 import se.kodhast.dagboken.core.model.Screening
-import se.kodhast.dagboken.core.model.SymptomScore
 
 /**
- * Idags kort under checklistan: pågående sjukdom (HEM-12), 7-dagarstrenden (HEM-7) och formulärets
- * symptomval (SCR-2, AKT-6). Fasta datum, aldrig "nu".
+ * Idags kort under checklistan: pågående sjukdom (HEM-12) och 7-dagarstrenden (HEM-7). Symptomvalen står i
+ * `SymptomChoicesTest`. Fasta datum, aldrig "nu".
  */
 class TodayCardsTest {
 
@@ -115,28 +111,5 @@ class TodayCardsTest {
         assertEquals(listOf(null, null, null, 3f, null, null, 7f), dailyEnergyAverages(screenings, days))
         // Samma dagsvärde som Trender (TRD-8): computeDailyEnergyStats.
         assertEquals(computeDailyEnergyStats(screenings).last().avg, dailyEnergyAverages(screenings, days).last())
-    }
-
-    // ── Symptomvalen (SCR-2, AKT-6) ───────────────────────────────────────
-
-    @Test fun `aktiva symptom och de arkiverade som posten redan har`() {
-        val headache = Option("h", OptionKind.SYMPTOM, "Huvudvärk", sortOrder = 0)
-        val dizzy = Option("d", OptionKind.SYMPTOM, "Yrsel", sortOrder = 1, archived = true)
-        val nausea = Option("n", OptionKind.SYMPTOM, "Illamående", sortOrder = 2, archived = true)
-        val walk = Option("w", OptionKind.ACTIVITY, "Promenad")
-        assertEquals(listOf(headache), symptomChoices(listOf(headache, dizzy, nausea, walk), emptyList()))
-        assertEquals(listOf(headache, dizzy), symptomChoices(listOf(headache, dizzy, nausea, walk), listOf(SymptomScore("d", 3))))
-    }
-
-    @Test fun `stjärnmärkta symptom först, sedan listans ordning`() {
-        val headache = Option("h", OptionKind.SYMPTOM, "Huvudvärk", sortOrder = 0)
-        val dizzy = Option("d", OptionKind.SYMPTOM, "Yrsel", sortOrder = 1, favorite = true)
-        val tired = Option("t", OptionKind.SYMPTOM, "Trötthet", sortOrder = 2)
-        val nausea = Option("n", OptionKind.SYMPTOM, "Illamående", sortOrder = 3, favorite = true)
-        assertEquals(listOf(dizzy, nausea, headache, tired), symptomChoices(listOf(tired, nausea, headache, dizzy), emptyList()))
-    }
-
-    @Test fun `Övrigt har samma id som konverteraren ger det`() {
-        assertEquals(OptionIds.of(OptionKind.SYMPTOM, "Övrigt"), OTHER_SYMPTOM_ID)
     }
 }

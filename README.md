@@ -264,6 +264,7 @@ Versionen och raden nedan höjs och skrivs i funktions-PR:en; releasen görs via
 
 | Version | Innehåll |
 |---|---|
+| 4.26.0 | **Fler symptom** (#483): i symptomkortet står bara valda, stjärnmärkta och de symptom som angetts de senaste 3 dagarna som chips; övriga ligger under "Fler symptom (N)" – i måendearket, aktiviteten och incheckningen (AKT-6, SCR-2, SJ-3). "Fler" bland vid behov-medicinerna på Idag använder samma delade `MoreChip` (FAV-2). android-ui 5.6.0 → 5.8.0. |
 | 4.25.0 | **Snackbar vid ny version** (android-ui #142): när en nyare release finns visar appen en snackbar "Ny version X finns" med åtgärden **Hämta**, en gång per version (NAV-13). android-ui 5.4.0 → 5.6.0. |
 | 4.24.3 | Postkortens och Idags dosraders svep åt vänster använder bibliotekets `SwipeToDelete(delete)` med frågan inbyggd, i stället för dialogens läge skrivet för hand (android-ui #140). Inget synligt ändrat. |
 | 4.24.2 | **Pluppen på avataren** betyder inloggad och ansluten och är samma gröna i alla Kodhäst-appar, inte längre Dagbokens egen gröna; utan nät en grå ihålig ring, utloggad ingen plupp (NAV-12). **Ikonerna** kommer från android-ui:s gemensamma Lucide-uppsättning; appens 50 egna kopior är borta, bara domänikonerna (syre, styrka, appikonen) är kvar (#479). android-ui 4.0.0 → 5.4.0. |

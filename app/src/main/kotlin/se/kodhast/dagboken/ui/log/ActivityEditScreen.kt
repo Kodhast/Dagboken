@@ -18,6 +18,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Provider
 import kotlin.time.Clock
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import se.kodhast.dagboken.R
@@ -38,6 +39,7 @@ import se.kodhast.dagboken.ui.common.EntryDateTimeRow
 import se.kodhast.dagboken.ui.common.EntryEditScreen
 import se.kodhast.dagboken.ui.common.EntryEditor
 import se.kodhast.dagboken.ui.common.EntryForm
+import se.kodhast.dagboken.ui.common.SymptomUse
 import se.kodhast.dagboken.ui.common.choices
 import se.kodhast.dagboken.ui.common.dayAndTime
 import se.kodhast.dagboken.ui.common.entryDeleteAction
@@ -96,6 +98,7 @@ private val SHOWN_ERRORS = setOf(ActivityField.TYPE, ActivityField.DESCRIPTION, 
 class ActivityEditViewModel @AssistedInject constructor(
     activities: ActivityRepository,
     options: OptionsRepository,
+    symptomUse: SymptomUse,
     clock: Clock,
     zone: Provider<TimeZone>,
     @Assisted id: String?,
@@ -115,6 +118,9 @@ class ActivityEditViewModel @AssistedInject constructor(
     val activityOptions: StateFlow<List<Option>> = options.choices(OptionKind.ACTIVITY, viewModelScope)
     val symptomOptions: StateFlow<List<Option>> = options.choices(OptionKind.SYMPTOM, viewModelScope)
 
+    /** Senast angivna symptom kring aktivitetens dag (AKT-6) – räknas om när dagen byts. */
+    val symptomLastUse: StateFlow<Map<String, LocalDate>> = symptomUse.lastUse(form.editor.state.map { it.value.date }, viewModelScope)
+
     @AssistedFactory
     interface Factory {
         fun create(id: String?, date: LocalDate?): ActivityEditViewModel
@@ -126,7 +132,8 @@ fun ActivityEditRoute(id: String?, date: LocalDate?, onClose: () -> Unit) {
     val viewModel = hiltViewModel<ActivityEditViewModel, ActivityEditViewModel.Factory> { it.create(id, date) }
     val activityOptions by viewModel.activityOptions.collectAsStateWithLifecycle()
     val symptomOptions by viewModel.symptomOptions.collectAsStateWithLifecycle()
-    ActivityEditScreen(rememberEntryForm(viewModel.form), onClose, activityOptions, symptomOptions)
+    val symptomLastUse by viewModel.symptomLastUse.collectAsStateWithLifecycle()
+    ActivityEditScreen(rememberEntryForm(viewModel.form), onClose, activityOptions, symptomOptions, symptomLastUse)
 }
 
 /**
@@ -134,14 +141,16 @@ fun ActivityEditRoute(id: String?, date: LocalDate?, onClose: () -> Unit) {
  * som chips och övriga under "Fler typer", med "Övrigt" sist och dess beskrivning (AKT-2) – Återhämtande och
  * Energitjuv (AKT-3), tidsåtgången (AKT-7), mätvärdena energi −10…+10 och stress 0–10 ihopfällda (AKT-4, AKT-5,
  * AKT-8), känslorna ihopfällda (AKT-13), symptomen (AKT-6) och anteckningen (AKT-11). En befintlig kan raderas i menyn, efter bekräftelse som
- * namnger den lagrade posten (HIST-5); symptomval som arkiverats står kvar med namn.
+ * namnger den lagrade posten (HIST-5); symptomval som arkiverats står kvar med namn. Vilka symptom som står som chips
+ * avgör `symptomChoices` med [symptomLastUse] (AKT-6).
  */
 @Composable
 fun ActivityEditScreen(
     form: EntryForm<Activity>,
     onClose: () -> Unit,
     activityOptions: List<Option> = emptyList(),
-    symptomOptions: List<Option> = emptyList()
+    symptomOptions: List<Option> = emptyList(),
+    symptomLastUse: Map<String, LocalDate> = emptyMap()
 ) {
     val a = form.value
     val types = remember(activityOptions, a.optionId) { typeChoices(activityOptions, OptionKind.ACTIVITY, a.optionId, OTHER_ACTIVITY_ID) }
@@ -173,8 +182,10 @@ fun ActivityEditScreen(
         DurationRow(a.minutes ?: 0, { minutes -> form.change { it.copy(minutes = minutes) } })
         MetricsCard(a) { change -> form.change(transform = change) }
         FeelingsCard(a) { change -> form.change(transform = change) }
-        val symptoms = remember(symptomOptions, form.stored) { symptomChoices(symptomOptions, form.stored?.symptoms.orEmpty()) }
-        SymptomLogCard(symptoms, a.symptoms, { scores -> form.change { it.withSymptoms(scores) } }, otherOptionId = OTHER_SYMPTOM_ID, somatic = a.somatic)
+        val symptoms = remember(symptomOptions, form.stored, a.symptoms, symptomLastUse, a.date) {
+            symptomChoices(symptomOptions, form.stored?.symptoms.orEmpty() + a.symptoms, symptomLastUse, a.date)
+        }
+        SymptomLogCard(symptoms.chips, a.symptoms, { scores -> form.change { it.withSymptoms(scores) } }, otherOptionId = OTHER_SYMPTOM_ID, somatic = a.somatic, more = symptoms.more)
         NoteCard(a.note, { note -> form.change(ActivityField.NOTE) { it.copy(note = note) } }, error = error(ActivityField.NOTE), maxLength = TextLimits.LONG)
     }
 }

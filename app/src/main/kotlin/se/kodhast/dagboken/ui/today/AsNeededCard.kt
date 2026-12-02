@@ -35,6 +35,7 @@ import se.kodhast.ui.components.ChipRow
 import se.kodhast.ui.components.ConfirmDialog
 import se.kodhast.ui.components.DeleteAction
 import se.kodhast.ui.components.DeleteConfirmDialog
+import se.kodhast.ui.components.MoreChip
 import se.kodhast.ui.components.NoticeBanner
 import se.kodhast.ui.components.R as UiR
 import se.kodhast.ui.components.SectionFoldout
@@ -96,7 +97,6 @@ internal fun AsNeededCard(content: TodayContent, onEvent: (TodayEvent) -> Unit, 
     if (choices.chips.isEmpty() && choices.moreCount == 0) return
     // Nyckeln innehåller typen: ett id är unikt bara inom sin samling.
     var menuFor by remember { mutableStateOf<String?>(null) }
-    var moreOpen by remember { mutableStateOf(false) }
     var deleting by remember { mutableStateOf<PrnMedicine?>(null) }
     var noteOf by remember { mutableStateOf<Pair<String, String>?>(null) }
     val canLog = content.isToday
@@ -130,21 +130,10 @@ internal fun AsNeededCard(content: TodayContent, onEvent: (TodayEvent) -> Unit, 
                         AppMenuPopup(items, expanded = menuFor == chip.key, onDismiss = { menuFor = null })
                     }
                 }
-                if (choices.moreCount > 0) {
-                    Box {
-                        AppFilterChip(
-                            stringResource(R.string.today_more_format, choices.moreCount),
-                            selected = false,
-                            onClick = { if (canLog) moreOpen = true },
-                            modifier = pastDay,
-                            icon = UiR.drawable.ic_expand_more
-                        )
-                        val recipes = stringResource(R.string.today_more_prescriptions)
-                        val items = choices.others.map { moreItem(it, content, onEvent) } +
-                            choices.prescriptions.map { recipeItem(it, content, onEvent, recipes) }
-                        AppMenuPopup(items, expanded = moreOpen, onDismiss = { moreOpen = false })
-                    }
-                }
+                val recipes = stringResource(R.string.today_more_prescriptions)
+                val items = choices.others.map { moreItem(it, content, onEvent) } +
+                    choices.prescriptions.map { recipeItem(it, content, onEvent, recipes) }
+                MoreChip(stringResource(R.string.today_more_format, choices.moreCount), items, modifier = pastDay, canOpen = canLog)
             }
         }
     }

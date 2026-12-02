@@ -6,6 +6,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.datetime.LocalDate
 import se.kodhast.dagboken.R
 import se.kodhast.dagboken.core.engine.OTHER_SYMPTOM_ID
 import se.kodhast.dagboken.core.engine.symptomChoices
@@ -25,13 +26,18 @@ import se.kodhast.ui.components.blockInput
  * Måendearket (HEM-5, HEM-8b, SCR-1, SCR-2, SCR-7): `StepwiseScreeningForm` i `AppBottomSheet` med tillfällets namn – och
  * dagen när det inte är idag – som rubrik, tagen när arket öppnades ([ScreeningSheetInfo]), så att arket står sig
  * också när skärmen bakom laddar om. Symptomvalen följer [symptomOptions] medan arket är öppet – listans aktiva och
- * de arkiverade som loggen redan har; "Övrigt" får fritext. Osparade ändringar – eller en ny logg vars sparning
+ * de arkiverade som loggen redan har; vilka som står som chips avgör `symptomChoices` med [symptomLastUse] (AKT-6); "Övrigt" får fritext. Osparade ändringar – eller en ny logg vars sparning
  * misslyckats – frågar "Släng ändringar?" innan arket stängs, och medan det sparas går det inte att stänga
  * (`canDismiss` läser formulärets aktuella läge, NFR-10); ett skrivfel visas i arket. Sparat → klart-läget ("Sparat" i knappraden, SCR-3) en kort stund, sedan döljs arket
  * animerat och stängs. Stegknapparna står i arkets fasta knapprad (NFR-21), så att de syns också med utfällda symptom. Ett enda ark för Idag, plusknappen och Dagbok ([LogSheets], händelserna till `LogViewModel`).
  */
 @Composable
-fun ScreeningSheetView(sheet: EditorSheetState<Screening, ScreeningSheetInfo>, symptomOptions: List<Option>, onEvent: (LogEvent) -> Unit) {
+fun ScreeningSheetView(
+    sheet: EditorSheetState<Screening, ScreeningSheetInfo>,
+    symptomOptions: List<Option>,
+    onEvent: (LogEvent) -> Unit,
+    symptomLastUse: Map<String, LocalDate> = emptyMap()
+) {
     val state by sheet.editor.state.collectAsStateWithLifecycle()
     val error by sheet.error.collectAsStateWithLifecycle()
     val unsaved by sheet.unsaved.collectAsStateWithLifecycle()
@@ -40,8 +46,10 @@ fun ScreeningSheetView(sheet: EditorSheetState<Screening, ScreeningSheetInfo>, s
     val info = sheet.context
     val name = info.occasion?.let { stringResource(it.label()) } ?: stringResource(R.string.log_mood)
     val title = info.date?.let { stringResource(R.string.today_screening_title_day_format, name, DateFormat.display(it)) } ?: name
-    val choices = remember(symptomOptions, sheet.loaded) { symptomChoices(symptomOptions, sheet.loaded?.symptoms.orEmpty()) }
-    val steps = rememberStepwiseScreeningState(choices)
+    val choices = remember(symptomOptions, sheet.loaded, edited.symptoms, symptomLastUse, edited.date) {
+        symptomChoices(symptomOptions, sheet.loaded?.symptoms.orEmpty() + edited.symptoms, symptomLastUse, edited.date)
+    }
+    val steps = rememberStepwiseScreeningState(choices.all)
     val hiding by sheet.hiding.collectAsStateWithLifecycle()
     val savedText = stringResource(R.string.today_screening_saved)
     AppBottomSheet(
@@ -61,7 +69,8 @@ fun ScreeningSheetView(sheet: EditorSheetState<Screening, ScreeningSheetInfo>, s
             onFeelingsChange = { onEvent(LogEvent.ChangeFeelings(it)) },
             stress = edited.stress,
             onStressChange = { onEvent(LogEvent.ChangeStress(it)) },
-            symptomOptions = choices,
+            symptomOptions = choices.chips,
+            moreSymptoms = choices.more,
             symptoms = edited.symptoms,
             onSymptomsChange = { onEvent(LogEvent.ChangeSymptoms(it)) },
             onSave = { onEvent(LogEvent.SaveScreening) },
