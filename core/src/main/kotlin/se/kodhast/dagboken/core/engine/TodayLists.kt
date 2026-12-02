@@ -100,10 +100,10 @@ private fun doseOrder(reminders: ReminderSettings): Comparator<Dose> = compareBy
     .thenBy { it.id }
 
 /**
- * Vid behov-kortet på Idag (FAV-2, FAV-11, FAV-12): [favorites] – de stjärnmärkta vid behov-medicinerna – och
- * [favoritePrescriptions] – de stjärnmärkta recepten – som snabbval, tillsammans i [chips]; och i
- * "Fler" [others] – de övriga vid behov-medicinerna – och under "Recept" [prescriptions], de övriga aktiva recepten som
- * gäller dagen.
+ * Vid behov-kortet på Idag (FAV-2, FAV-11, FAV-12): [favorites] – de stjärnmärkta och de nyligen tagna vid behov-medicinerna –
+ * och [favoritePrescriptions] – de stjärnmärkta recepten och de vars extrados tagits nyligen – som snabbval, tillsammans i
+ * [chips]; och i "Fler" [others] – de övriga vid behov-medicinerna – och under "Recept" [prescriptions], de övriga aktiva
+ * recepten som gäller dagen. Nyligen = inom [recentUseWindow] för idag (FAV-2).
  */
 data class AsNeededChoices(
     val favorites: List<PrnMedicine> = emptyList(),
@@ -111,7 +111,7 @@ data class AsNeededChoices(
     val prescriptions: List<Prescription> = emptyList(),
     val favoritePrescriptions: List<Prescription> = emptyList()
 ) {
-    /** Snabbvalen (FAV-2, FAV-12): stjärnmärkta vid behov-mediciner och recept tillsammans, efter namn (lika namn på id). */
+    /** Snabbvalen (FAV-2, FAV-12): stjärnmärkta och nyligen tagna vid behov-mediciner och recept tillsammans, efter namn (lika namn på id). */
     val chips: List<AsNeededChip> = (favorites.map(AsNeededChip::Medicine) + favoritePrescriptions.map(AsNeededChip::Recipe)).sortedWith(CHIP_ORDER)
 
     /** Antalet i "Fler" (FAV-2). */
@@ -167,14 +167,18 @@ private fun normalizedMedicineText(text: String) = text.trim().lowercase().repla
 private fun sameMedicineNormalized(nameA: String, strengthA: String, nameB: String, strengthB: String) = nameA == nameB && (strengthA.isEmpty() || strengthB.isEmpty() || strengthA == strengthB)
 
 /**
- * FAV-2, FAV-11, FAV-12: delar vid behov-medicinerna på stjärnan, efter namn, och tar med de aktiva recept vars
+ * FAV-2, FAV-11, FAV-12: delar vid behov-medicinerna i snabbval och "Fler", efter namn, och tar med de aktiva recept vars
  * period täcker [today] – utom ett recept som redan finns bland vid behov-medicinerna ([sameMedicine]), så att
- * samma medicin aldrig står två gånger. De stjärnmärkta recepten blir snabbval ([AsNeededChoices.favoritePrescriptions])
- * oavsett om de är aktiva eller om perioden täcker dagen, och står inte under "Recept". Lika namn ordnas på id.
+ * samma medicin aldrig står två gånger. Snabbval är en vid behov-medicin som är stjärnmärkt eller har en tagen dos
+ * ([isTakenDoseOf]) bland [doses] inom [recentUseWindow] för [today], och ett recept som är stjärnmärkt eller har en
+ * extrados ([isExtraDoseOf]) inom samma fönster – oavsett om receptet är aktivt eller om perioden täcker dagen; de står inte
+ * under "Recept". Lika namn ordnas på id.
  */
-fun asNeededChoices(medicines: List<PrnMedicine>, prescriptions: List<Prescription>, today: LocalDate): AsNeededChoices {
+fun asNeededChoices(medicines: List<PrnMedicine>, prescriptions: List<Prescription>, today: LocalDate, doses: Iterable<Dose> = emptyList()): AsNeededChoices {
+    val window = recentUseWindow(today)
+    val recent = doses.filter { dose -> dose.date?.let { it in window } == true }
     val known = medicines.map { normalizedMedicineText(it.name) to normalizedMedicineText(it.strength) }
-    val (favorites, others) = medicines.partition { it.favorite }
+    val (favorites, others) = medicines.partition { m -> m.favorite || recent.any(m::isTakenDoseOf) }
     val (favoriteRecipes, otherRecipes) = prescriptions
         .filter { p ->
             normalizedMedicineText(p.name).let { name ->
@@ -182,7 +186,7 @@ fun asNeededChoices(medicines: List<PrnMedicine>, prescriptions: List<Prescripti
                 known.none { (knownName, knownStrength) -> sameMedicineNormalized(knownName, knownStrength, name, strength) }
             }
         }
-        .partition { it.favorite }
+        .partition { p -> p.favorite || recent.any(p::isExtraDoseOf) }
         .let { (favorite, other) -> favorite to other.filter { it.active && it.period.covers(today) } }
     return AsNeededChoices(
         favorites.sortedWith(nameThenId<PrnMedicine> { it.name }),
@@ -193,13 +197,18 @@ fun asNeededChoices(medicines: List<PrnMedicine>, prescriptions: List<Prescripti
 }
 
 /**
- * FAV-13: när receptets medicin senast togs som extrados på [date] ([Dose.takenMoment]) ur [doses], eller `null` när ingen
- * är loggad. Bara extradoser räknas (tagna, vid behov och utan receptkoppling, FAV-11) – en planerad receptdos som bockats av
- * hör till schemat. Samma medicin som [sameMedicine]: namn och styrka, eller att någon styrka saknas.
+ * FAV-11, FAV-13: om [dose] är en extrados av receptets medicin – tagen, vid behov och utan receptkoppling (en planerad
+ * receptdos som bockats av hör till schemat), med samma medicin som [sameMedicine]: namn och styrka, eller att någon styrka saknas.
+ */
+fun Prescription.isExtraDoseOf(dose: Dose): Boolean = dose.status == DoseStatus.TAKEN && dose.slot == Slot.AS_NEEDED &&
+    dose.prescriptionId == null && dose.prnId == null && sameMedicine(name, strength, dose.name, dose.strength)
+
+/**
+ * FAV-13: när receptets medicin senast togs som extrados ([isExtraDoseOf]) på [date] ([Dose.takenMoment]) ur [doses], eller
+ * `null` när ingen är loggad.
  */
 fun Prescription.lastExtraTakenOn(doses: Iterable<Dose>, date: LocalDate): Instant? = doses
-    .filter { it.date == date && it.status == DoseStatus.TAKEN && it.slot == Slot.AS_NEEDED && it.prescriptionId == null && it.prnId == null }
-    .filter { sameMedicine(name, strength, it.name, it.strength) }
+    .filter { it.date == date && isExtraDoseOf(it) }
     .mapNotNull { it.takenMoment() }
     .maxOrNull()
 

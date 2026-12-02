@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.datetime.LocalDate
 import se.kodhast.dagboken.core.engine.lastSymptomUse
-import se.kodhast.dagboken.core.engine.recentSymptomWindow
+import se.kodhast.dagboken.core.engine.recentUseWindow
 import se.kodhast.dagboken.data.common.withFallback
 import se.kodhast.dagboken.data.repository.ActivityRepository
 import se.kodhast.dagboken.data.repository.IllnessRepository
@@ -23,7 +23,7 @@ import se.kodhast.ui.common.screenSharing
 
 /**
  * Senast angivna symptom för formulärens symptomval (AKT-6, SCR-2, SJ-3) – en gång för måendearket, aktiviteten och
- * incheckningen: måendeloggarna, aktiviteterna och incheckningarna i [recentSymptomWindow] för postens dag, räknade
+ * incheckningen: måendeloggarna, aktiviteterna och incheckningarna i [recentUseWindow] för postens dag, räknade
  * i `:core` ([lastSymptomUse]) till symptomets id → senast angiven dag. Läses om när dagen byts; tom utan dag och vid
  * läsfel (ett tillägg som inte får fälla formuläret, `withFallback`).
  */
@@ -42,7 +42,7 @@ class SymptomUse @Inject constructor(
         if (day == null) {
             flowOf(emptyMap())
         } else {
-            val window = recentSymptomWindow(day)
+            val window = recentUseWindow(day)
             combine(
                 screenings.observeDays(window.start, window.endInclusive).withFallback(emptyList()),
                 activities.observeDays(window.start, window.endInclusive).withFallback(emptyList()),

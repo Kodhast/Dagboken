@@ -238,7 +238,7 @@ private fun chipMenu(
 
         is AsNeededChip.Recipe -> listOfNotNull(
             edit,
-            favoriteMenuItem(chip.displayName, true) { onEvent(TodayEvent.ToggleRecipeFavorite(chip.prescription)) },
+            favoriteMenuItem(chip.displayName, chip.prescription.favorite) { onEvent(TodayEvent.ToggleRecipeFavorite(chip.prescription)) },
             note
         )
     }

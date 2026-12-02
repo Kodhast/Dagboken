@@ -284,6 +284,66 @@ class TodayListsTest {
         assertEquals(old.takenAt, levaxin.lastExtraTakenOn(listOf(old), today))
     }
 
+    // ── Nyligen tagna som snabbval (FAV-2) ──────────────────────────────────
+
+    @Test fun `en vid behov-medicin tagen för 3 dagar sedan är snabbval, för 4 dagar sedan i Fler (FAV-2)`() {
+        val loratadin = PrnMedicine("3", "Loratadin")
+        val postafen = PrnMedicine("4", "Postafen")
+        val imovane = PrnMedicine("5", "Imovane")
+        val doses = listOf(
+            extra("a", "Loratadin", date = day("2026-10-01"), prn = "3"),
+            extra("b", "Postafen", date = day("2026-09-30"), prn = "4")
+        )
+
+        val choices = asNeededChoices(listOf(postafen, loratadin, imovane), emptyList(), today, doses)
+
+        assertEquals(listOf(loratadin), choices.favorites)
+        assertEquals(listOf(imovane, postafen), choices.others)
+        assertEquals(2, choices.moreCount)
+    }
+
+    @Test fun `bara tagna doser räknas, också loggade med samma namn utan koppling (FAV-2, FAV-4)`() {
+        val loratadin = PrnMedicine("3", "Loratadin")
+        val imovane = PrnMedicine("5", "Imovane")
+        val skipped = extra("s", "Imovane", prn = "5", status = DoseStatus.SKIPPED)
+        val planned = extra("p", "Imovane", prn = "5", status = DoseStatus.PLANNED)
+        val byName = extra("n", "loratadin")
+        val undated = Dose("u", null, Slot.AS_NEEDED, "Imovane", status = DoseStatus.TAKEN, prnId = "5")
+
+        val choices = asNeededChoices(listOf(loratadin, imovane), emptyList(), today, listOf(skipped, planned, byName, undated))
+
+        assertEquals(listOf(loratadin), choices.favorites)
+        assertEquals(listOf(imovane), choices.others)
+    }
+
+    @Test fun `stjärnmärkta och nyligen tagna står tillsammans efter namn (FAV-2)`() {
+        val alvedon = PrnMedicine("1", "Alvedon", favorite = true)
+        val ipren = PrnMedicine("2", "Ipren", favorite = true)
+        val loratadin = PrnMedicine("3", "Loratadin")
+
+        val choices = asNeededChoices(listOf(ipren, loratadin, alvedon), emptyList(), today, listOf(extra("a", "Loratadin", prn = "3")))
+
+        assertEquals(listOf("Alvedon", "Ipren", "Loratadin"), choices.chips.map { it.name })
+        assertEquals(0, choices.moreCount)
+    }
+
+    @Test fun `ett recept med extrados de senaste 3 dagarna är snabbval, också inaktivt, sedan som förut (FAV-11, FAV-12)`() {
+        val sertralin = Prescription("s", "Sertralin", strength = "50 mg")
+        val atarax = Prescription("a", "Atarax", active = false)
+        val levaxin = Prescription("l", "Levaxin")
+        val doses = listOf(
+            extra("1", "Sertralin", "50 mg", date = day("2026-10-01")),
+            extra("2", "Atarax", date = today),
+            extra("3", "Levaxin", date = day("2026-09-30")),
+            extra("4", "Levaxin", rx = "l", slot = Slot.MORNING)
+        )
+
+        val choices = asNeededChoices(emptyList(), listOf(sertralin, atarax, levaxin), today, doses)
+
+        assertEquals(listOf(atarax, sertralin), choices.favoritePrescriptions)
+        assertEquals(listOf(levaxin), choices.prescriptions, "4 dagar sedan och en planerad receptdos räknas inte")
+    }
+
     // ── Datumremsans punkter (HEM-14) ────────────────────────────────────────
 
     @Test fun `dagar med avklarade doser eller måendeloggar får en punkt, inte orörda planerade doser`() {
