@@ -697,7 +697,7 @@
     <string name="diary_subject_checkin">Incheckningen för %1$s, %2$s</string>
 
     <!-- Plusknappens loggmeny (NAV-10) -->
-    <string name="log_menu_open">Logga</string>
+    <string name="log_menu_open">Lägg till</string>
     <string name="log_mood">Mående</string>
     <string name="log_activity">Aktivitet</string>
     <!-- "Dos" – en gång: loggmenyn och vid behov-formuläret -->
