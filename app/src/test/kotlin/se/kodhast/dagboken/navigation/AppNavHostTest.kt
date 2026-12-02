@@ -72,7 +72,7 @@ class AppNavHostTest {
                 AppNavHost(backStack, { key -> NavEntry(key) { Text("Skärm: ${key::class.simpleName}") } }, onLog = { picked += it })
             }
         }
-        rule.onNodeWithContentDescription("Logga").performClick()
+        rule.onNodeWithContentDescription("Lägg till").performClick()
         // Valen i ordning, ovanför plusknappen (FAB-menyn); ett val stänger menyn och loggar valet.
         val labels = listOf("Mående", "Aktivitet", "Dos", "Händelse", "Sjukdom")
         val tops = labels.map { rule.onNodeWithText(it).assertIsDisplayed().fetchSemanticsNode().boundsInRoot.top }
@@ -81,19 +81,19 @@ class AppNavHostTest {
         assertEquals(listOf(LogChoice.Activity), picked)
         rule.onNodeWithText("Mående").assertDoesNotExist()
         rule.runOnIdle { backStack.push(ComponentGalleryKey) }
-        rule.onNodeWithContentDescription("Logga").assertDoesNotExist()
+        rule.onNodeWithContentDescription("Lägg till").assertDoesNotExist()
     }
 
     /** Plusknappens loggmeny öppen i Dagbokens tema: FAB-menyn med fem val över den tonade bottenraden (NAV-10). */
     @Test
-    fun `loggmenyn öppen i ljust och mörkt tema`() = rule.captureScreenLightAndDark("AppNavHost_loggmeny", open = { onNodeWithContentDescription("Logga").clickWithoutRipple() }) {
+    fun `loggmenyn öppen i ljust och mörkt tema`() = rule.captureScreenLightAndDark("AppNavHost_loggmeny", open = { onNodeWithContentDescription("Lägg till").clickWithoutRipple() }) {
         AppNavHost(AppBackStack(), { key -> NavEntry(key) { Text("Skärm: ${key::class.simpleName}") } }, onLog = {})
     }
 
     @Test
     fun `utan åtgärd finns ingen plusknapp`() {
         show()
-        rule.onNodeWithContentDescription("Logga").assertDoesNotExist()
+        rule.onNodeWithContentDescription("Lägg till").assertDoesNotExist()
     }
 
     @Test
