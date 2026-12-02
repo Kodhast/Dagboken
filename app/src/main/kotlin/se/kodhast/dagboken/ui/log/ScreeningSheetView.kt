@@ -9,10 +9,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.datetime.LocalDate
 import se.kodhast.dagboken.R
 import se.kodhast.dagboken.core.engine.OTHER_SYMPTOM_ID
-import se.kodhast.dagboken.core.engine.symptomChoices
 import se.kodhast.dagboken.core.model.Option
 import se.kodhast.dagboken.core.model.Screening
 import se.kodhast.dagboken.ui.common.label
+import se.kodhast.dagboken.ui.common.rememberSymptomChoices
 import se.kodhast.dagboken.ui.components.FeelingExtras
 import se.kodhast.dagboken.ui.components.StepwiseScreeningForm
 import se.kodhast.dagboken.ui.components.rememberStepwiseScreeningState
@@ -46,9 +46,7 @@ fun ScreeningSheetView(
     val info = sheet.context
     val name = info.occasion?.let { stringResource(it.label()) } ?: stringResource(R.string.log_mood)
     val title = info.date?.let { stringResource(R.string.today_screening_title_day_format, name, DateFormat.display(it)) } ?: name
-    val choices = remember(symptomOptions, sheet.loaded, edited.symptoms, symptomLastUse, edited.date) {
-        symptomChoices(symptomOptions, sheet.loaded?.symptoms.orEmpty() + edited.symptoms, symptomLastUse, edited.date)
-    }
+    val choices = rememberSymptomChoices(symptomOptions, sheet.loaded?.symptoms.orEmpty(), edited.symptoms, symptomLastUse, edited.date)
     val steps = rememberStepwiseScreeningState(choices.all)
     val hiding by sheet.hiding.collectAsStateWithLifecycle()
     val savedText = stringResource(R.string.today_screening_saved)

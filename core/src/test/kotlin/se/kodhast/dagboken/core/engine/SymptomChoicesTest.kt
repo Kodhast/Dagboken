@@ -47,6 +47,17 @@ class SymptomChoicesTest {
 
     // ── Chips och "Fler symptom" (AKT-6) ──────────────────────────────────
 
+    @Test fun `ett symptom som valts under redigeringen står kvar som chip när det avmarkerats`() {
+        val choices = symptomChoices(listOf(headache, dizzy, tired), emptyList(), date = on, kept = setOf("d"))
+        assertEquals(listOf(dizzy), choices.chips)
+        assertEquals(listOf(headache, tired), choices.more)
+    }
+
+    @Test fun `ett arkiverat symptom som valts under redigeringen visas kvar`() {
+        val archivedDizzy = dizzy.copy(archived = true)
+        assertEquals(listOf(archivedDizzy), symptomChoices(listOf(archivedDizzy, headache), emptyList(), kept = setOf("d")).chips)
+    }
+
     @Test fun `valda och stjärnmärkta står som chips, övriga i menyn`() {
         val favTired = tired.copy(favorite = true)
         val choices = symptomChoices(listOf(headache, dizzy, favTired, nausea), listOf(SymptomScore("n", 2)))

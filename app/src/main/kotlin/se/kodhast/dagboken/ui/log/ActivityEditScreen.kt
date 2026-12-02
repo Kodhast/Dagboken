@@ -24,7 +24,6 @@ import kotlinx.datetime.TimeZone
 import se.kodhast.dagboken.R
 import se.kodhast.dagboken.core.engine.OTHER_ACTIVITY_ID
 import se.kodhast.dagboken.core.engine.OTHER_SYMPTOM_ID
-import se.kodhast.dagboken.core.engine.symptomChoices
 import se.kodhast.dagboken.core.engine.typeChoices
 import se.kodhast.dagboken.core.model.Activity
 import se.kodhast.dagboken.core.model.Option
@@ -46,6 +45,7 @@ import se.kodhast.dagboken.ui.common.entryDeleteAction
 import se.kodhast.dagboken.ui.common.feelingsSummary
 import se.kodhast.dagboken.ui.common.nonBlank
 import se.kodhast.dagboken.ui.common.rememberEntryForm
+import se.kodhast.dagboken.ui.common.rememberSymptomChoices
 import se.kodhast.dagboken.ui.common.rulesValidator
 import se.kodhast.dagboken.ui.common.scaleValueText
 import se.kodhast.dagboken.ui.components.FeelingExtras
@@ -182,9 +182,7 @@ fun ActivityEditScreen(
         DurationRow(a.minutes ?: 0, { minutes -> form.change { it.copy(minutes = minutes) } })
         MetricsCard(a) { change -> form.change(transform = change) }
         FeelingsCard(a) { change -> form.change(transform = change) }
-        val symptoms = remember(symptomOptions, form.stored, a.symptoms, symptomLastUse, a.date) {
-            symptomChoices(symptomOptions, form.stored?.symptoms.orEmpty() + a.symptoms, symptomLastUse, a.date)
-        }
+        val symptoms = rememberSymptomChoices(symptomOptions, form.stored?.symptoms.orEmpty(), a.symptoms, symptomLastUse, a.date)
         SymptomLogCard(symptoms.chips, a.symptoms, { scores -> form.change { it.withSymptoms(scores) } }, otherOptionId = OTHER_SYMPTOM_ID, somatic = a.somatic, more = symptoms.more)
         NoteCard(a.note, { note -> form.change(ActivityField.NOTE) { it.copy(note = note) } }, error = error(ActivityField.NOTE), maxLength = TextLimits.LONG)
     }

@@ -24,7 +24,6 @@ import se.kodhast.dagboken.R
 import se.kodhast.dagboken.core.engine.OTHER_SYMPTOM_ID
 import se.kodhast.dagboken.core.engine.endDateError
 import se.kodhast.dagboken.core.engine.illnessDay
-import se.kodhast.dagboken.core.engine.symptomChoices
 import se.kodhast.dagboken.core.model.Checkin
 import se.kodhast.dagboken.core.model.IllnessEpisode
 import se.kodhast.dagboken.core.model.Option
@@ -53,6 +52,7 @@ import se.kodhast.dagboken.ui.common.illnessDayText
 import se.kodhast.dagboken.ui.common.message
 import se.kodhast.dagboken.ui.common.nonBlank
 import se.kodhast.dagboken.ui.common.rememberEntryForm
+import se.kodhast.dagboken.ui.common.rememberSymptomChoices
 import se.kodhast.dagboken.ui.common.rulesValidator
 import se.kodhast.dagboken.ui.common.title
 import se.kodhast.dagboken.ui.components.SymptomLogCard
@@ -370,8 +370,6 @@ private fun CheckinValues(
             higherIsBetter = false
         )
     }
-    val symptoms = remember(symptomOptions, stored, checkin.symptoms, lastUse, checkin.date) {
-        symptomChoices(symptomOptions, stored + checkin.symptoms, lastUse, checkin.date)
-    }
+    val symptoms = rememberSymptomChoices(symptomOptions, stored, checkin.symptoms, lastUse, checkin.date)
     SymptomLogCard(symptoms.chips, checkin.symptoms, { scores -> change { it.withSymptoms(scores) } }, otherOptionId = OTHER_SYMPTOM_ID, somatic = checkin.somatic, more = symptoms.more)
 }

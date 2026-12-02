@@ -43,15 +43,18 @@ data class SymptomChoices(val chips: List<Option>, val more: List<Option>) {
  * visar sina symptom med namn. Som chips står de valda ([chosen]: den lagrade postens och formulärets), de
  * stjärnmärkta och de som enligt [lastUse] (symptomets id → senast angiven dag, [lastSymptomUse]) angetts inom
  * [recentSymptomWindow] för postens dag [date]; övriga står under "Fler symptom". Utan [date] avgör bara valda och
- * stjärnmärkta. Ordningen är densamma i båda delarna, så att ett chip inte hoppar när det väljs.
+ * stjärnmärkta. [kept] är symptom som valts tidigare under samma redigering: de står kvar som chips också när de
+ * avmarkerats, så att ett chip inte flyttar till menyn mitt i redigeringen. Ordningen är densamma i båda delarna,
+ * så att ett chip inte hoppar när det väljs.
  */
 fun symptomChoices(
     options: List<Option>,
     chosen: List<SymptomScore>,
     lastUse: Map<String, LocalDate> = emptyMap(),
-    date: LocalDate? = null
+    date: LocalDate? = null,
+    kept: Set<String> = emptySet()
 ): SymptomChoices {
-    val ids = chosen.mapTo(HashSet()) { it.optionId }
+    val ids = chosen.mapTo(HashSet(kept)) { it.optionId }
     val window = date?.let(::recentSymptomWindow)
     val (chips, more) = options
         .filter { it.kind == OptionKind.SYMPTOM && (!it.archived || it.id in ids) }
