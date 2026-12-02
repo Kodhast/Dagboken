@@ -365,6 +365,27 @@ class TodayScreenTest {
         assertEquals(TodayEvent.LogExtra(betapred), events.last())
     }
 
+    @Test
+    fun `en icke stjärnmärkt medicin som tagits nyligen står som chip och inte i Fler (FAV-2)`() {
+        val twoDaysAgo = Dose("r", LocalDate(2026, 10, 2), Slot.AS_NEEDED, "Loratadin", "10", "mg", DoseStatus.TAKEN, prnId = loratadin.id)
+        val events = mutableListOf<TodayEvent>()
+        show(content(choices = asNeededChoices(listOf(alvedon, imigran, loratadin), listOf(levaxin, betapred), today, listOf(twoDaysAgo))), onEvent = { events += it })
+        rule.onNodeWithText("Loratadin 10 mg").performScrollTo().performClick()
+        assertEquals(TodayEvent.LogAsNeeded(loratadin), events.last())
+        rule.onNodeWithText("Fler (2)").assertIsDisplayed()
+    }
+
+    @Test
+    fun `ett ostjärnmärkt recept som tagits nyligen är chip och långtryck erbjuder att stjärnmärka (FAV-2, FAV-12, HEM-11)`() {
+        val extra = Dose("x", LocalDate(2026, 10, 3), Slot.AS_NEEDED, "Betapred", "0,5", "mg", DoseStatus.TAKEN)
+        val events = mutableListOf<TodayEvent>()
+        show(content(choices = asNeededChoices(listOf(alvedon, imigran, loratadin), listOf(levaxin, betapred), today, listOf(extra))), onEvent = { events += it })
+        rule.onNodeWithText("Betapred 0,5 mg").performScrollTo().performTouchInput { longClick() }
+        assertEquals(0, rule.onAllNodesWithText("Ta bort Betapred som favorit").fetchSemanticsNodes().size)
+        rule.onNodeWithText("Markera Betapred som favorit").performClick()
+        assertEquals(TodayEvent.ToggleRecipeFavorite(betapred), events.last())
+    }
+
     /** TalkBack läser lägets text som chipets tillstånd (FAV-13): ikonen och texten, inte bara färgen. */
     private fun SemanticsNodeInteraction.assertState(text: String) = assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, text))
 

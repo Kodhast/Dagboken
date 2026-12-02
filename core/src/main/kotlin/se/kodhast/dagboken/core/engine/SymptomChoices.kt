@@ -1,8 +1,6 @@
 package se.kodhast.dagboken.core.engine
 
-import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
-import kotlinx.datetime.minus
 import se.kodhast.dagboken.core.model.Activity
 import se.kodhast.dagboken.core.model.Checkin
 import se.kodhast.dagboken.core.model.Option
@@ -20,15 +18,6 @@ import se.kodhast.dagboken.core.model.SymptomScore
 val OTHER_SYMPTOM_ID: String = OptionIds.of(OptionKind.SYMPTOM, OptionIds.OTHER)
 
 /**
- * AKT-6: ett symptom som angetts i en måendelogg, aktivitet eller incheckning så här många dagar före postens dag (eller
- * samma dag) står som chip; annars under "Fler symptom". 3 dagar sedan = chip, 4 = meny. Ingen inställning.
- */
-const val RECENT_SYMPTOM_DAYS = 3
-
-/** Dagarna vars loggar gör ett symptom aktuellt för en post på [date] (AKT-6): [RECENT_SYMPTOM_DAYS] dagar före till och med [date]. */
-fun recentSymptomWindow(date: LocalDate): ClosedRange<LocalDate> = date.minus(RECENT_SYMPTOM_DAYS, DateTimeUnit.DAY)..date
-
-/**
  * Symptomen i ett formulär (AKT-6): [chips] står som chips, [more] under "Fler symptom (N)" – båda i listans ordning
  * (stjärnmärkta först, sedan `sortOrder`).
  */
@@ -42,7 +31,7 @@ data class SymptomChoices(val chips: List<Option>, val more: List<Option>) {
  * listans ordning (som favoriterna i [typeChoices]), och de arkiverade som posten har ([chosen]) – så att en ändrad post
  * visar sina symptom med namn. Som chips står de valda ([chosen]: den lagrade postens och formulärets), de
  * stjärnmärkta och de som enligt [lastUse] (symptomets id → senast angiven dag, [lastSymptomUse]) angetts inom
- * [recentSymptomWindow] för postens dag [date]; övriga står under "Fler symptom". Utan [date] avgör bara valda och
+ * [recentUseWindow] för postens dag [date]; övriga står under "Fler symptom". Utan [date] avgör bara valda och
  * stjärnmärkta. [kept] är symptom som valts tidigare under samma redigering: de står kvar som chips också när de
  * avmarkerats, så att ett chip inte flyttar till menyn mitt i redigeringen. Ordningen är densamma i båda delarna,
  * så att ett chip inte hoppar när det väljs.
@@ -55,7 +44,7 @@ fun symptomChoices(
     kept: Set<String> = emptySet()
 ): SymptomChoices {
     val ids = chosen.mapTo(HashSet(kept)) { it.optionId }
-    val window = date?.let(::recentSymptomWindow)
+    val window = date?.let(::recentUseWindow)
     val (chips, more) = options
         .filter { it.kind == OptionKind.SYMPTOM && (!it.archived || it.id in ids) }
         .sortedWith(compareByDescending<Option> { it.favorite }.thenBy { it.sortOrder })

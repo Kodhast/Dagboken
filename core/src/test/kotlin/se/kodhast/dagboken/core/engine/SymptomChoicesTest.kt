@@ -106,7 +106,7 @@ class SymptomChoicesTest {
     // ── Senast angivet (AKT-6) ────────────────────────────────────────────
 
     @Test fun `senast angiven dag per symptom ur blandade loggar`() {
-        val window = recentSymptomWindow(on)
+        val window = recentUseWindow(on)
         val screenings = listOf(
             Screening("s1", day("2026-10-03"), symptoms = listOf(SymptomScore("h", 4))),
             Screening("s2", day("2026-10-05"), symptoms = listOf(SymptomScore("d", null)))
@@ -126,7 +126,7 @@ class SymptomChoicesTest {
     }
 
     @Test fun `fönstret är tre dagar före till och med postens dag`() {
-        assertEquals(day("2026-10-03")..on, recentSymptomWindow(on))
-        assertEquals(3, RECENT_SYMPTOM_DAYS)
+        assertEquals(day("2026-10-03")..on, recentUseWindow(on))
+        assertEquals(3, RECENT_USE_DAYS)
     }
 }

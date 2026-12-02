@@ -544,7 +544,7 @@ class TodayViewModel @Inject constructor(
             projectedIds = projected.mapTo(HashSet()) { it.id }.toImmutableSet(),
             toggles = toggles,
             prescriptions = library.prescriptions.associateBy { it.id }.toImmutableMap(),
-            choices = asNeededChoices(library.medicines, library.prescriptions, today),
+            choices = asNeededChoices(library.medicines, library.prescriptions, today, entries.doses),
             checkDoses = if (date == today) entries.doses else emptyList(),
             dayDone = dayDone,
             reminders = library.settings.reminders,

@@ -610,6 +610,21 @@ class TodayViewModelTest {
     }
 
     @Test
+    fun `en dos ur Fler gör medicinen till chip direkt, och Ångra lägger tillbaka den (FAV-2)`() = runTest(main.dispatcher) {
+        seed()
+        val vm = started(viewModel())
+        assertEquals(listOf("alvedon"), vm.content.choices.favorites.map { it.id })
+        vm.onEvent(TodayEvent.LogAsNeeded(imigran))
+        runCurrent()
+        assertEquals(listOf("alvedon", "imigran"), vm.content.choices.favorites.map { it.id })
+        assertTrue(imigran !in vm.content.choices.others)
+        vm.onEvent(TodayEvent.Undo)
+        runCurrent()
+        assertEquals(listOf("alvedon"), vm.content.choices.favorites.map { it.id })
+        assertTrue(imigran in vm.content.choices.others)
+    }
+
+    @Test
     fun `ett stjärnmärkt recept blir ett chip bland favoriterna och lämnar Recept i Fler (FAV-12)`() = runTest(main.dispatcher) {
         seed()
         val vm = started(viewModel())
