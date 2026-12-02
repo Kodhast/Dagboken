@@ -132,8 +132,9 @@ fun LogSheets(viewModel: LogViewModel, onOpen: (LogTarget) -> Unit = {}) {
     screening?.let { sheet ->
         // Symptomlistan följs bara medan arket är öppet.
         val symptomOptions by viewModel.symptomOptions.collectAsStateWithLifecycle()
+        val symptomLastUse by viewModel.symptomLastUse.collectAsStateWithLifecycle()
         // Ett nytt ark får ett eget ark-tillstånd (steg, svep).
-        key(sheet) { ScreeningSheetView(sheet, symptomOptions, viewModel::onEvent) }
+        key(sheet) { ScreeningSheetView(sheet, symptomOptions, viewModel::onEvent, symptomLastUse) }
     }
     val close = { viewModel.onEvent(LogEvent.ClosePick) }
     val open = { target: LogTarget ->

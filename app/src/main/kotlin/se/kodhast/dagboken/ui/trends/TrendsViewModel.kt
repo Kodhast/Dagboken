@@ -70,7 +70,6 @@ import se.kodhast.dagboken.core.model.Profile
 import se.kodhast.dagboken.core.model.Screening
 import se.kodhast.dagboken.core.model.Settings
 import se.kodhast.dagboken.core.time.recentDays
-import se.kodhast.dagboken.data.common.combineByKey
 import se.kodhast.dagboken.data.common.withFallback
 import se.kodhast.dagboken.data.health.HealthPermissions
 import se.kodhast.dagboken.data.health.HealthRepository
@@ -82,6 +81,7 @@ import se.kodhast.dagboken.data.repository.IllnessRepository
 import se.kodhast.dagboken.data.repository.OptionsRepository
 import se.kodhast.dagboken.data.repository.ScreeningRepository
 import se.kodhast.dagboken.data.repository.SettingsRepository
+import se.kodhast.dagboken.data.repository.observeAllCheckins
 import se.kodhast.dagboken.ui.common.days
 import se.kodhast.dagboken.ui.common.names
 import se.kodhast.ui.common.screenSharing
@@ -361,10 +361,7 @@ class TrendsViewModel @Inject constructor(
      * periodbyte och utfällning.
      */
     private fun illness(to: LocalDate): Flow<Illness> = shared("illness", TrendRange.ALL_FROM..to, Illness(emptyList(), emptyMap())) {
-        illnesses.observeEpisodes().combineByKey(
-            { episodes -> episodes.map { it.id } },
-            { ids -> if (ids.isEmpty()) flowOf(emptyMap()) else combine(ids.map { id -> illnesses.observeCheckins(id).map { id to it } }) { it.toMap() } }
-        ) { episodes, checkins -> Illness(episodes, checkins) }
+        illnesses.observeAllCheckins(::Illness)
     }
 
     private data class Illness(val episodes: List<IllnessEpisode>, val checkins: Map<String, List<Checkin>>)

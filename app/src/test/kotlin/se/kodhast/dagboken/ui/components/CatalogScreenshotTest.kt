@@ -22,6 +22,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import se.kodhast.dagboken.R
 import se.kodhast.dagboken.core.engine.TypeChoices
+import se.kodhast.dagboken.core.engine.symptomChoices
 import se.kodhast.dagboken.core.model.Option
 import se.kodhast.dagboken.core.model.OptionKind
 import se.kodhast.dagboken.core.model.SymptomScore
@@ -531,6 +532,14 @@ class CatalogScreenshotTest {
             Sheet {
                 SymptomLogCard(GALLERY_SYMPTOMS, listOf(SymptomScore("huvudvark", 4), SymptomScore("trotthet", 6), SymptomScore("yrsel", 2), SymptomScore("ovrigt", 7, "Ont i knät")), {}, otherOptionId = "ovrigt")
                 SymptomLogCard(GALLERY_SYMPTOMS, emptyList(), {})
+            }
+        }
+        // AKT-6: stjärnmärkt och valt som chips, övriga under "Fler symptom (2)".
+        captureLightAndDark("SymptomLogCard_fler_symptom") {
+            Sheet {
+                val chosen = listOf(SymptomScore("trotthet", 5))
+                val choices = symptomChoices(GALLERY_SYMPTOMS, chosen)
+                SymptomLogCard(choices.chips, chosen, {}, otherOptionId = "ovrigt", more = choices.more)
             }
         }
         captureLightAndDark("NoteCard_lagen") {

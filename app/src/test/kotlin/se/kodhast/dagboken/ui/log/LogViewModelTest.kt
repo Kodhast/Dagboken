@@ -31,6 +31,7 @@ import se.kodhast.dagboken.core.model.Settings
 import se.kodhast.dagboken.data.FakeCollectionFactory
 import se.kodhast.dagboken.data.FixedClock
 import se.kodhast.dagboken.data.TestUserScope
+import se.kodhast.dagboken.data.repository.DefaultActivityRepository
 import se.kodhast.dagboken.data.repository.DefaultIllnessRepository
 import se.kodhast.dagboken.data.repository.DefaultOptionsRepository
 import se.kodhast.dagboken.data.repository.DefaultPrnMedicineRepository
@@ -38,6 +39,7 @@ import se.kodhast.dagboken.data.repository.DefaultScreeningRepository
 import se.kodhast.dagboken.data.repository.DefaultSettingsRepository
 import se.kodhast.dagboken.testing.MainDispatcherRule
 import se.kodhast.dagboken.ui.common.SelectedDay
+import se.kodhast.dagboken.ui.common.SymptomUse
 
 /**
  * Plusknappens Mående (HEM-8b, NAV-10, SCR-1, SCR-3, SCR-6) och Dagbokens måendepost (HIST-3) mot `FakeCollection`
@@ -66,7 +68,9 @@ class LogViewModelTest {
     }
 
     private fun TestScope.started(): LogViewModel {
-        val vm = LogViewModel(screenings, DefaultSettingsRepository(factory), DefaultOptionsRepository(factory), DefaultPrnMedicineRepository(factory), DefaultIllnessRepository(factory, clock), selectedDay, clock) { zone }
+        val illnesses = DefaultIllnessRepository(factory, clock)
+        val symptomUse = SymptomUse(screenings, DefaultActivityRepository(factory, clock), illnesses)
+        val vm = LogViewModel(screenings, DefaultSettingsRepository(factory), DefaultOptionsRepository(factory), DefaultPrnMedicineRepository(factory), illnesses, symptomUse, selectedDay, clock) { zone }
         backgroundScope.launch { vm.picker.collect {} }
         backgroundScope.launch { vm.screening.collect {} }
         backgroundScope.launch { vm.dosePicker.collect {} }

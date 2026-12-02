@@ -29,6 +29,7 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTouchHeightIsEqualTo
 import androidx.compose.ui.test.assertTouchWidthIsEqualTo
@@ -58,10 +59,12 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import se.kodhast.dagboken.core.engine.symptomChoices
 import se.kodhast.dagboken.core.model.Feeling
 import se.kodhast.dagboken.core.model.Option
 import se.kodhast.dagboken.core.model.OptionKind
 import se.kodhast.dagboken.core.model.SymptomScore
+import se.kodhast.dagboken.ui.common.rememberSymptomChoices
 import se.kodhast.dagboken.ui.theme.AppColors
 import se.kodhast.dagboken.ui.theme.DagbokenTheme
 import se.kodhast.dagboken.ui.theme.Warning
@@ -423,6 +426,37 @@ class DiaryComponentsTest {
         assertEquals(emptyList(), scores)
         rule.onNodeWithContentDescription("Yrsel").assertDoesNotExist()
         rule.onNodeWithText("Välj de symptom du har – inga valda räknas som 0.").assertIsDisplayed()
+    }
+
+    @Test
+    fun `symptomkortet - Fler symptom öppnar menyn och ett val blir valt aktivt chip med 1 (AKT-6)`() {
+        var scores by mutableStateOf(listOf(SymptomScore("huvudvark", 3)))
+        show {
+            // Som formulären: valda (och stjärnmärkta, nyss angivna) som chips, övriga i menyn.
+            val choices = rememberSymptomChoices(symptoms, emptyList(), scores, emptyMap(), null)
+            SymptomLogCard(choices.chips, scores, { scores = it }, otherOptionId = "ovrigt", initiallyExpanded = true, more = choices.more)
+        }
+        rule.onNodeWithText("Yrsel").assertDoesNotExist()
+        // TalkBack läser chipet med antalet.
+        rule.onNodeWithText("Fler symptom (2)").assertHasClickAction().performClick()
+        rule.onNodeWithText("Övrigt").assertIsDisplayed()
+        rule.onNodeWithText("Yrsel").performClick()
+        assertEquals(listOf(SymptomScore("huvudvark", 3), SymptomScore("yrsel", 1)), scores)
+        rule.onNode(hasText("Yrsel") and hasText("1")).assertIsSelected()
+        rule.onNodeWithContentDescription("Yrsel").assert(state("1, Lätt"))
+        rule.onNodeWithText("Fler symptom (1)").assertIsDisplayed()
+        // Avmarkerat i samma redigering står det kvar som chip och hoppar inte tillbaka till menyn.
+        rule.onNodeWithText("Yrsel").performClick()
+        assertEquals(listOf(SymptomScore("huvudvark", 3)), scores)
+        rule.onNodeWithText("Yrsel").assertIsDisplayed().assertIsNotSelected()
+        rule.onNodeWithText("Fler symptom (1)").assertIsDisplayed()
+    }
+
+    @Test
+    fun `symptomkortet - utan övriga symptom finns inget Fler symptom-chip (AKT-6)`() {
+        show { SymptomLogCard(symptoms, emptyList(), {}, initiallyExpanded = true) }
+        rule.onNodeWithText("Huvudvärk").assertIsDisplayed()
+        rule.onNode(hasText("Fler symptom", substring = true)).assertDoesNotExist()
     }
 
     @Test

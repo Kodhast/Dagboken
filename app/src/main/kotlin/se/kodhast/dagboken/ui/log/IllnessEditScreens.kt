@@ -15,6 +15,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Provider
 import kotlin.time.Clock
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
@@ -23,7 +24,6 @@ import se.kodhast.dagboken.R
 import se.kodhast.dagboken.core.engine.OTHER_SYMPTOM_ID
 import se.kodhast.dagboken.core.engine.endDateError
 import se.kodhast.dagboken.core.engine.illnessDay
-import se.kodhast.dagboken.core.engine.symptomChoices
 import se.kodhast.dagboken.core.model.Checkin
 import se.kodhast.dagboken.core.model.IllnessEpisode
 import se.kodhast.dagboken.core.model.Option
@@ -44,6 +44,7 @@ import se.kodhast.dagboken.ui.common.EntryDateTimeRow
 import se.kodhast.dagboken.ui.common.EntryEditScreen
 import se.kodhast.dagboken.ui.common.EntryEditor
 import se.kodhast.dagboken.ui.common.EntryForm
+import se.kodhast.dagboken.ui.common.SymptomUse
 import se.kodhast.dagboken.ui.common.choices
 import se.kodhast.dagboken.ui.common.dayAndTime
 import se.kodhast.dagboken.ui.common.entryDeleteAction
@@ -51,6 +52,7 @@ import se.kodhast.dagboken.ui.common.illnessDayText
 import se.kodhast.dagboken.ui.common.message
 import se.kodhast.dagboken.ui.common.nonBlank
 import se.kodhast.dagboken.ui.common.rememberEntryForm
+import se.kodhast.dagboken.ui.common.rememberSymptomChoices
 import se.kodhast.dagboken.ui.common.rulesValidator
 import se.kodhast.dagboken.ui.common.title
 import se.kodhast.dagboken.ui.components.SymptomLogCard
@@ -119,6 +121,7 @@ private val SHOWN_ERRORS = setOf(IllnessField.TYPE, IllnessField.START, IllnessF
 class EpisodeNewViewModel @AssistedInject constructor(
     illnesses: IllnessRepository,
     options: OptionsRepository,
+    symptomUse: SymptomUse,
     clock: Clock,
     zone: Provider<TimeZone>,
     @Assisted date: LocalDate?
@@ -140,6 +143,9 @@ class EpisodeNewViewModel @AssistedInject constructor(
     /** Symptomen ur Listor (SJ-3) – följer listan medan formuläret är öppet. */
     val symptomOptions: StateFlow<List<Option>> = options.choices(OptionKind.SYMPTOM, viewModelScope)
 
+    /** Senast angivna symptom kring startdagen (AKT-6, SJ-3) – räknas om när dagen byts. */
+    val symptomLastUse: StateFlow<Map<String, LocalDate>> = symptomUse.lastUse(form.editor.state.map { it.value.checkin.date }, viewModelScope)
+
     @AssistedFactory
     interface Factory {
         fun create(date: LocalDate?): EpisodeNewViewModel
@@ -150,12 +156,13 @@ class EpisodeNewViewModel @AssistedInject constructor(
 fun EpisodeNewRoute(date: LocalDate?, onClose: () -> Unit) {
     val viewModel = hiltViewModel<EpisodeNewViewModel, EpisodeNewViewModel.Factory> { it.create(date) }
     val symptomOptions by viewModel.symptomOptions.collectAsStateWithLifecycle()
-    EpisodeNewScreen(rememberEntryForm(viewModel.form), onClose, symptomOptions)
+    val symptomLastUse by viewModel.symptomLastUse.collectAsStateWithLifecycle()
+    EpisodeNewScreen(rememberEntryForm(viewModel.form), onClose, symptomOptions, symptomLastUse)
 }
 
 /** "Ny sjukdomsepisod" på `EntityEditScreen` (SJ-1, SJ-2, SJ-3, SJ-8, NFR-10–12). */
 @Composable
-fun EpisodeNewScreen(form: EntryForm<EpisodeStart>, onClose: () -> Unit, symptomOptions: List<Option> = emptyList()) {
+fun EpisodeNewScreen(form: EntryForm<EpisodeStart>, onClose: () -> Unit, symptomOptions: List<Option> = emptyList(), symptomLastUse: Map<String, LocalDate> = emptyMap()) {
     val start = form.value
     EntryEditScreen(form, title = stringResource(R.string.illness_new), onClose = onClose, shownErrors = SHOWN_ERRORS) { error ->
         // Den första incheckningen gäller startdagen (som 3.x).
@@ -165,7 +172,7 @@ fun EpisodeNewScreen(form: EntryForm<EpisodeStart>, onClose: () -> Unit, symptom
             change = { field, change -> form.change(field) { it.copy(episode = change(it.episode)) } },
             onStart = { date -> form.change(IllnessField.START) { it.copy(episode = it.episode.copy(start = date), checkin = it.checkin.copy(date = date)) } }
         ) {
-            CheckinValues(start.checkin, symptomOptions, stored = emptyList()) { change -> form.change { it.copy(checkin = change(it.checkin)) } }
+            CheckinValues(start.checkin, symptomOptions, stored = emptyList(), symptomLastUse) { change -> form.change { it.copy(checkin = change(it.checkin)) } }
         }
     }
 }
@@ -260,6 +267,7 @@ fun EpisodeEditScreen(form: EntryForm<IllnessEpisode>, onClose: () -> Unit) {
 class CheckinEditViewModel @AssistedInject constructor(
     illnesses: IllnessRepository,
     options: OptionsRepository,
+    symptomUse: SymptomUse,
     clock: Clock,
     zone: Provider<TimeZone>,
     @Assisted("episodeId") episodeId: String,
@@ -287,6 +295,9 @@ class CheckinEditViewModel @AssistedInject constructor(
     /** Symptomen ur Listor (SJ-3) – följer listan medan formuläret är öppet. */
     val symptomOptions: StateFlow<List<Option>> = options.choices(OptionKind.SYMPTOM, viewModelScope)
 
+    /** Senast angivna symptom kring incheckningens dag (AKT-6, SJ-3) – räknas om när dagen byts. */
+    val symptomLastUse: StateFlow<Map<String, LocalDate>> = symptomUse.lastUse(form.editor.state.map { it.value.date }, viewModelScope)
+
     @AssistedFactory
     interface Factory {
         fun create(@Assisted("episodeId") episodeId: String, @Assisted("id") id: String?, date: LocalDate?): CheckinEditViewModel
@@ -298,7 +309,8 @@ fun CheckinEditRoute(episodeId: String, id: String?, date: LocalDate?, onClose: 
     val viewModel = hiltViewModel<CheckinEditViewModel, CheckinEditViewModel.Factory> { it.create(episodeId, id, date) }
     val episode by viewModel.episode.collectAsStateWithLifecycle()
     val symptomOptions by viewModel.symptomOptions.collectAsStateWithLifecycle()
-    CheckinEditScreen(rememberEntryForm(viewModel.form), onClose, episode, symptomOptions)
+    val symptomLastUse by viewModel.symptomLastUse.collectAsStateWithLifecycle()
+    CheckinEditScreen(rememberEntryForm(viewModel.form), onClose, episode, symptomOptions, symptomLastUse)
 }
 
 /**
@@ -307,7 +319,13 @@ fun CheckinEditRoute(episodeId: String, id: String?, date: LocalDate?, onClose: 
  * raderas i menyn, efter bekräftelse som namnger den lagrade posten (HIST-5).
  */
 @Composable
-fun CheckinEditScreen(form: EntryForm<Checkin>, onClose: () -> Unit, episode: IllnessEpisode?, symptomOptions: List<Option> = emptyList()) {
+fun CheckinEditScreen(
+    form: EntryForm<Checkin>,
+    onClose: () -> Unit,
+    episode: IllnessEpisode?,
+    symptomOptions: List<Option> = emptyList(),
+    symptomLastUse: Map<String, LocalDate> = emptyMap()
+) {
     val c = form.value
     val episodeTitle = episode?.title() ?: stringResource(R.string.log_illness)
     EntryEditScreen(
@@ -326,14 +344,23 @@ fun CheckinEditScreen(form: EntryForm<Checkin>, onClose: () -> Unit, episode: Il
             )
         }
         EntryDateTimeRow(form, c.date, c.time, { copy(date = it) }, { copy(time = it) })
-        CheckinValues(c, symptomOptions, form.stored?.symptoms.orEmpty()) { change -> form.change(transform = change) }
+        CheckinValues(c, symptomOptions, form.stored?.symptoms.orEmpty(), symptomLastUse) { change -> form.change(transform = change) }
         NoteCard(c.note, { note -> form.change(IllnessField.NOTE) { it.copy(note = note) } }, error = error(IllnessField.NOTE), maxLength = TextLimits.LONG)
     }
 }
 
-/** Svårighetsgraden 0–10 (högre är värre) och symptomen (SJ-2, SJ-3) – en incheckning, ny eller den första i en episod. */
+/**
+ * Svårighetsgraden 0–10 (högre är värre) och symptomen (SJ-2, SJ-3) – en incheckning, ny eller den första i en episod.
+ * Vilka symptom som står som chips avgör `symptomChoices` med [lastUse] (AKT-6).
+ */
 @Composable
-private fun CheckinValues(checkin: Checkin, symptomOptions: List<Option>, stored: List<SymptomScore>, change: ((Checkin) -> Checkin) -> Unit) {
+private fun CheckinValues(
+    checkin: Checkin,
+    symptomOptions: List<Option>,
+    stored: List<SymptomScore>,
+    lastUse: Map<String, LocalDate>,
+    change: ((Checkin) -> Checkin) -> Unit
+) {
     AppCard {
         ValueSlider(
             stringResource(R.string.event_severity),
@@ -343,6 +370,6 @@ private fun CheckinValues(checkin: Checkin, symptomOptions: List<Option>, stored
             higherIsBetter = false
         )
     }
-    val symptoms = remember(symptomOptions, stored) { symptomChoices(symptomOptions, stored) }
-    SymptomLogCard(symptoms, checkin.symptoms, { scores -> change { it.withSymptoms(scores) } }, otherOptionId = OTHER_SYMPTOM_ID, somatic = checkin.somatic)
+    val symptoms = rememberSymptomChoices(symptomOptions, stored, checkin.symptoms, lastUse, checkin.date)
+    SymptomLogCard(symptoms.chips, checkin.symptoms, { scores -> change { it.withSymptoms(scores) } }, otherOptionId = OTHER_SYMPTOM_ID, somatic = checkin.somatic, more = symptoms.more)
 }
