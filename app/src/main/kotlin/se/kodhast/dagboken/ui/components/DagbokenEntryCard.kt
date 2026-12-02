@@ -158,19 +158,16 @@ private fun EntryCardBody(
     favorite: Boolean,
     favoriteStar: EntryFavorite?
 ) {
-    Box(
-        modifier
-            .clip(AppTheme.shapes.card)
-            .combinedClickable(
-                onClickLabel = stringResource(R.string.open),
-                onLongClickLabel = stringResource(R.string.more_options).takeIf { menu.isNotEmpty() },
-                onLongClick = if (menu.isEmpty()) null else ({ onMenuOpenChange(true) }),
-                onClick = onClick
-            )
-    ) {
+    Box(modifier) {
         var expanded by rememberSaveable { mutableStateOf(false) }
         // Ikoner utan egen färg (⋮, chevronen) tar kortets innehållsfärg, även utanför en skärmram.
-        AppCard(contentColor = MaterialTheme.colorScheme.onSurface) {
+        AppCard(
+            onClick = onClick,
+            onClickLabel = stringResource(R.string.open),
+            onLongClick = if (menu.isEmpty()) null else ({ onMenuOpenChange(true) }),
+            onLongClickLabel = stringResource(R.string.more_options).takeIf { menu.isNotEmpty() },
+            contentColor = MaterialTheme.colorScheme.onSurface
+        ) {
             // Med reglage blir trailing-delen bred (reglage, anteckning, chevron, ⋮): titeln får då hela
             // bredden ovanför, och undertexten står bredvid kontrollerna – titeln trycks aldrig ihop.
             if (toggle != null) {
