@@ -13,7 +13,6 @@ import se.kodhast.ui.components.AppBrandStyle
 import se.kodhast.ui.components.AppIdentity
 import se.kodhast.ui.components.LocalAppBrandStyle
 import se.kodhast.ui.components.LocalAppIdentity
-import se.kodhast.ui.components.LocalDetailSectionGap
 import se.kodhast.ui.components.LocalEditScreenMargin
 import se.kodhast.ui.components.LocalItemRowTextGap
 import se.kodhast.ui.components.LocalQuantityStepperButtonSize
@@ -27,8 +26,7 @@ import se.kodhast.ui.theme.Spacing
  * och [AppTypography] (skill `ui-style`, TP-2, DSN-1–5) – färger och typsnitt är appens, biblioteket har inga egna.
  * Formerna är bibliotekets, samma i alla appar (22 dp-kort, `AppTheme.shapes`); bara känsloväljarens former
  * ([AppShapes]) är appens. Listradernas avstånd mellan titel och undertext är `Spacing.xs` (NFR-17). Ramarnas mått
- * sätts här en gång: sidmarginalen i formulär (`LocalEditScreenMargin`) och avståndet mellan sektionerna i
- * detaljskärmar (`LocalDetailSectionGap`) är båda `Spacing.l`, och stegarens knappar är 48 dp
+ * sätts här en gång: sidmarginalen i formulär (`LocalEditScreenMargin`) och stegarens knappar är 48 dp
  * (`LocalQuantityStepperButtonSize`, NFR-14). Ingen dynamic color. [darkTheme] kommer från temavalet i inställningsarket – ljust, mörkt eller auto på klockslag
  * (SET-1, `AppThemeViewModel` i `MainActivity`); utan val (utloggad) följer appen systemet. Kodhäst-igenkänningen
  * (DSN-8) slås på här och bara här: prickar framför sektionsrubriker utan ikonruta, prickarna som laddning och
@@ -48,7 +46,6 @@ fun DagbokenTheme(
         LocalExtendedColors provides if (darkTheme) AppColors.darkExtended else AppColors.lightExtended,
         LocalItemRowTextGap provides Spacing.xs,
         LocalEditScreenMargin provides Spacing.l,
-        LocalDetailSectionGap provides Spacing.l,
         LocalQuantityStepperButtonSize provides QuantityStepperDefaults.TouchTargetButtonSize,
         LocalAppBrandStyle provides BrandStyle,
         LocalAppIdentity provides AppIdentity(R.drawable.ic_app_header, stringResource(R.string.app_name), appVersion)

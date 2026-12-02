@@ -95,8 +95,7 @@ class UiConsistencyTest {
         val theme = checkNotNull(production.files.firstOrNull { it.name == "Theme" && it.packagee?.name?.endsWith("ui.theme") == true }) { "Theme.kt saknas i ui/theme" }
         val provided = listOf(
             "LocalQuantityStepperButtonSize provides QuantityStepperDefaults.TouchTargetButtonSize", // 48 dp (NFR-14)
-            "LocalEditScreenMargin provides Spacing.l",
-            "LocalDetailSectionGap provides Spacing.l"
+            "LocalEditScreenMargin provides Spacing.l"
         )
         val themeText = stripComments(theme.text)
         assertEquals(emptyList(), provided.filterNot { it in themeText }, "DagbokenTheme ska ge måtten")
