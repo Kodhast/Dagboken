@@ -1,6 +1,6 @@
 ---
 name: android-projekt
-description: "Dagbokens anpassningar av pluginens android:-skills; ladda alltid tillsammans med en android:-skill, den går före pluginens råd. Täcker 4.0-ombyggnaden, klasser och mönster, avvikelser från pluginen, Gradle, inloggning med users/{uid}, a11y, mockupens mall, issue till PR (byggare/arkitekt, etapper, legacy, OMB-6, commit-områden) och releasens repodelar. Trigger-ord: Compose, ViewModel, Hilt, Gradle, Health Connect, påminnelser, UserSession, google-services, manifest, mockup, ny skärm, issue, kör #N, etapp, PR, commit, granskning, release, ny version, bygg APK."
+description: "Dagbokens anpassningar av pluginens android:-skills. Ladda alltid när kod, en skärm, en flik eller en komponent i Dagboken planeras eller ändras, tillsammans med andra skills – den går före pluginens råd. Täcker 4.0-ombyggnaden, klasser och mönster, Gradle, inloggning, a11y, mockupen, issue till PR (byggare/arkitekt, etapper, legacy, OMB-6) och releasens repodelar. Trigger-ord: Idag, Dagbok, Trender, Mediciner, flik, knapp, ny skärm, ny komponent, navigering, Compose, ViewModel, Health Connect, påminnelser, mockup, issue, kör #N, PR, release, bygg APK."
 ---
 
 # Android i Dagboken
