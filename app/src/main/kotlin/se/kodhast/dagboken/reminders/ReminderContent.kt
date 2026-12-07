@@ -36,7 +36,7 @@ data class MoodNotice(val moment: MomentLaunch? = null)
  * Vad en påminnelse visar när den utlöses, och "Markera tagen" (NOT-3, NOT-10, NOT-12, NOT-17, NOT-19, NOT-20) – läst ur
  * Firestore-cachen via **samma repositories som UI:t**, offline först; ingen egen Firestore-kod. Beräkningen ligger
  * i `:core` (`slotDoses`, `moodReminderDue`, `endingOn`). En läsning som inte svarar i tid räknas som tom – då
- * postas ingen notis hellre än en felaktig.
+ * postas ingen notis hellre än en felaktig – utom måendepåminnelsen, som hellre påminner en gång för mycket (NOT-19).
  */
 class ReminderContent @Inject constructor(
     private val settings: SettingsRepository,
@@ -56,16 +56,22 @@ class ReminderContent @Inject constructor(
     }
 
     /**
-     * NOT-4, NOT-19, NOT-20: måendepåminnelsen för [occasion] – `null` när den inte ska visas (avslagen eller redan
-     * loggad idag), annars med
+     * NOT-4, NOT-19, NOT-20: måendepåminnelsen för [occasion] – `null` när den inte ska visas (avslagen, redan loggad
+     * idag, utloggad eller ett läsfel), annars med
      * Stunden när den är på för tillfället ([isMoment]): tillfällets klockslag, längden och hjälpfrågan, och om den tar
      * över skärmen. Gick inställningarna inte att läsa blir det en vanlig måendepåminnelse. Inga hälsodata.
      */
     suspend fun moodNotice(occasion: Occasion): MoodNotice? {
-        val reminders = reminders()
+        val read = withTimeoutOrNull(SETTINGS_WAIT) { settings.get() }
+        if (read?.exceptionOrNull() == DataError.NotSignedIn) return null
+        val reminders = read?.getOrNull()?.reminders
         if (reminders?.let { r -> r.screeningOccasions.none { it.occasion == occasion && it.enabled } } == true) return null
-        val logged = screenings.observeDay(today()).current() ?: return null
-        if (!moodReminderDue(occasion, logged)) return null
+        // NOT-19: bara ett tillfälle som bevisligen är loggat tystar påminnelsen. Svarar läsningen inte i tid (kallstart utan
+        // varm cache) påminns hellre än tiger; ett läsfel (flödet slutar utan värde) eller utloggad ger ingen notis.
+        var answered = false
+        val logged = withTimeoutOrNull(READ_WAIT) { screenings.observeDay(today()).firstValue().also { answered = true } }
+        if (logged == null && answered) return null
+        if (logged != null && !moodReminderDue(occasion, logged)) return null
         val moment = reminders?.takeIf { it.isMoment(occasion) }?.let { r ->
             val time = r.enabledOccasionRows.first { it.occasion == occasion }.time
             MomentLaunch(occasion, time, r.moment.seconds, r.moment.question, r.moment.takeover)

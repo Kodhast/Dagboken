@@ -5,6 +5,9 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
@@ -21,10 +24,13 @@ import se.kodhast.dagboken.core.model.Period
 import se.kodhast.dagboken.core.model.Prescription
 import se.kodhast.dagboken.core.model.ReminderSettings
 import se.kodhast.dagboken.core.model.Schedule
+import se.kodhast.dagboken.core.model.Screening
 import se.kodhast.dagboken.core.model.Slot
 import se.kodhast.dagboken.core.schema.DoseCodec
 import se.kodhast.dagboken.core.schema.PrescriptionCodec
+import se.kodhast.dagboken.data.common.DataError
 import se.kodhast.dagboken.data.firestore.Paths
+import se.kodhast.dagboken.data.repository.ScreeningRepository
 
 /**
  * Vad påminnelserna visar och "Markera tagen", mot `FakeCollection` via samma repositories som UI:t (NOT-3, NOT-10,
@@ -143,6 +149,22 @@ class ReminderContentTest {
 
         assertNotNull(f.content.moodNotice(Occasion.LUNCH))
     }
+
+    @Test
+    fun `svarar dagens loggar inte i tid påminns hellre än tiger, men ett läsfel ger ingen notis (NOT-19)`() = runTest {
+        f.enable(occasions = setOf(Occasion.LUNCH))
+        val slow = object : ScreeningRepository by f.screenings {
+            override fun observeDay(date: LocalDate): Flow<List<Screening>> = flow { awaitCancellation() }
+        }
+        val failing = object : ScreeningRepository by f.screenings {
+            override fun observeDay(date: LocalDate): Flow<List<Screening>> = flow { throw DataError.Offline }
+        }
+
+        assertNotNull(content(slow).moodNotice(Occasion.LUNCH), "kallstart: läsningen hinner inte")
+        assertNull(content(failing).moodNotice(Occasion.LUNCH), "läsfel")
+    }
+
+    private fun content(screenings: ScreeningRepository) = ReminderContent(f.settings, f.prescriptions, f.doses, screenings, f.clock) { f.zone }
 
     @Test
     fun `periodslut i morgon samlas, inget slut ger ingen notis (NOT-12)`() = runTest {

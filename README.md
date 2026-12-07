@@ -264,6 +264,7 @@ Versionen och raden nedan höjs och skrivs i funktions-PR:en; releasen görs via
 
 | Version | Innehåll |
 |---|---|
+| 4.28.1 | **Måendepåminnelsen tiger inte vid kallstart**: hinner dagens måendeloggar inte läsas när påminnelsen går (appen startar kallt, t.ex. till lunch och kvällsmat utan medicinlarm strax före) visas påminnelsen ändå; bara ett tillfälle som bevisligen är loggat tystar den (NOT-19). |
 | 4.28.0 | **Senast tagna vid behov som chips** (#487): på Idag står en vid behov-medicin som inte är stjärnmärkt, eller ett recept med extrados, som chip i 3 dagar efter senaste intaget och flyttar sedan till "Fler" – samma fönster som symptomen (FAV-2, FAV-11, FAV-12). |
 | 4.27.0 | **Fler symptom** (#483): i symptomkortet står bara valda, stjärnmärkta och de symptom som angetts de senaste 3 dagarna som chips; övriga ligger under "Fler symptom (N)" – i måendearket, aktiviteten och incheckningen (AKT-6, SCR-2, SJ-3). "Fler" bland vid behov-medicinerna på Idag använder samma delade `MoreChip` (FAV-2). android-ui 5.7.0 → 5.8.1 (`MoreChip`). |
 | 4.26.0 | **Kort lika i alla appar** (android-ui #145, android-ui 5.6.0 → 5.7.0): postkorten krymper vid tryck som andra klickbara kort (NFR-15), avståndet mellan listgrupperna är 16 dp och radernas hörn inuti kort är 10 dp (kortets 22 minus luften 12). |
