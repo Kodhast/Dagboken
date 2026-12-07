@@ -1,6 +1,6 @@
 ---
 name: testing-strategy
-description: "Dagbokens testregel (regel 2, NFR-6) — ingen beteendeändring utan tester på rätt nivå(er), och flaky tester är buggar. Ladda denna ALLTID när du lägger till, ändrar eller fixar funktionalitet, en ViewModel, ett use case, en codec, konverteraren, en motor i :core (doser, kylperiod, periodslut, diagrammatematik), ett repository, en composable, en skärmram, larm, en hook eller en bugg. Trigger-ord: test, tester, testa, JUnit, MockK, Turbine, Robolectric, Roborazzi, skärmdump, screenshot, Konsist, UiConsistencyTest, cpdCheck, kontraktstest, FakeCollection, fixtur, emulator, rules-test, rundtur, instrument, androidTest, regression, flaky, instabil, täckning, TDD."
+description: "Dagbokens testregel (regel 2, NFR-6): ingen beteendeändring utan tester på rätt nivå, och flaky tester är buggar. Ladda alltid när funktionalitet läggs till, ändras eller rättas – ViewModel, use case, codec, konverteraren, motorer i :core, repository, composable, skärmram, larm, hook eller bugg. Trigger-ord: test, JUnit, Turbine, Robolectric, Roborazzi, skärmdump, Konsist, FakeCollection, fixtur, emulator, rules-test, rundtur, androidTest, regression, flaky, TDD."
 ---
 
 # Teststrategi i Dagboken

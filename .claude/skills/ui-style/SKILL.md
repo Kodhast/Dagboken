@@ -1,6 +1,6 @@
 ---
 name: ui-style
-description: "Dagbokens designspråk i 4.0 – känslan \"Dimma och teal\" (Material 3 Expressive): lugn dagbokskänsla med luft, en tydlig gör-något-färg och belöning när dagen är klar. Ladda denna när du bygger eller ändrar tema, färger, typografi, former, rörelse, texter, ikoner, tomma tillstånd, belöningsläget eller en komponents utseende, och tillsammans med skill android:mockup och android-projekt. Trigger-ord: design, stil, utseende, färg, palett, tema, mörkt läge, ljust läge, dimma, papper, teal, solgul, terrakotta, typsnitt, font, Fraunces, Figtree, serif, rundad, hörn, kort, animation, rörelse, fjädrande, Expressive, konfetti, belöning, allt klart, framstegsrad, ikon, emoji, text, formulering, tomt tillstånd, kontrast, snyggt."
+description: "Dagbokens designspråk i 4.0, \"Dimma och teal\" (Material 3 Expressive): lugn dagbokskänsla med luft, en tydlig gör-något-färg och belöning när dagen är klar. Ladda när tema, färger, typografi, former, rörelse, texter, ikoner, tomma tillstånd, belöningsläget eller en komponents utseende byggs eller ändras, tillsammans med android:mockup och android-projekt. Trigger-ord: design, palett, mörkt läge, teal, Fraunces, Figtree, animation, konfetti, belöning, formulering, kontrast, snyggt."
 ---
 
 # Designspråket · "Dimma och teal"
