@@ -255,7 +255,7 @@ class UiConsistencyTest {
      * tyst sluta kontrolleras.
      */
     private fun tableRows(): List<String> {
-        val skill = File(repoRoot, ".claude/skills/shared-ui-components/SKILL.md").readText()
+        val skill = File(repoRoot, ".claude/skills/shared-ui-components/komponenter.md").readText()
         val hasTables = Regex("""^## (Utseende|Beteende)""", RegexOption.MULTILINE).findAll(skill).count() == 2
         check(hasTables) { "Dokumentdrift: shared-ui-components saknar tabellerna \"Utseende\" och \"Beteende\"" }
         val tables = Regex("""## (Utseende|Beteende)[^\n]*\n(.*?)(?=\n## )""", RegexOption.DOT_MATCHES_ALL)
