@@ -17,6 +17,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import se.kodhast.dagboken.MainActivity
+import se.kodhast.dagboken.R
 import se.kodhast.dagboken.core.engine.PeriodEnding
 import se.kodhast.dagboken.core.model.Dose
 import se.kodhast.dagboken.core.model.Occasion
@@ -174,6 +175,22 @@ class NotificationHelperTest {
         assertEquals("2 medicinperioder tar slut i morgon", notification.extras.getCharSequence(NotificationCompat.EXTRA_TITLE).toString())
         assertEquals("Amoxicillin, Levaxin", notification.extras.getCharSequence(NotificationCompat.EXTRA_TEXT).toString())
         assertFalse("Amoxicillin" in checkNotNull(notification.publicVersion).text())
+    }
+
+    @Test
+    fun `alla notiser har ikonen Bladet i notisfärgen, också på låsskärmen (NOT-1)`() {
+        helper.postMedReminder(Slot.MORNING, today, doses)
+        helper.postMoodReminder(Occasion.LUNCH)
+        helper.postMoodReminder(Occasion.DINNER, MomentLaunch(Occasion.DINNER, LocalTime(18, 0), 30, question = true, takeover = false))
+        helper.postPeriodReminder(listOf(PeriodEnding.PrescriptionEnds("p", "Levaxin", today)))
+
+        val notifications = posted()
+        assertEquals(4, notifications.size)
+        for (notification in notifications) {
+            assertEquals(R.drawable.ic_notification, notification.smallIcon.resId)
+            assertEquals(R.drawable.ic_notification, checkNotNull(notification.publicVersion).smallIcon.resId)
+            assertEquals(context.getColor(R.color.notification_accent), notification.color)
+        }
     }
 
     @Test

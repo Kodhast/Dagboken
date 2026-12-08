@@ -11,6 +11,11 @@
     <color name="ic_launcher_sun">#F5B631</color>
     <color name="ic_launcher_lines">#C3CBC9</color>
 
+    <!-- Notisfärgen (NOT-1): färgar notisikonen "Bladet" i notisfältet och, med One UI:s färgade notisikoner,
+         i statusraden. Ljust läge: temats primary (teal). values-night: solgul, som syns mot mörk bakgrund.
+         AppIconTest håller dem lika med temat. -->
+    <color name="notification_accent">#0B6E66</color>
+
     <!-- Kodhästs ordmärke på startskärmen (NFR-5, android-ui:s kodhast_branding): ersätter bibliotekets
          färger med temats onSurfaceVariant (texten) och primary (prickarna). AppIconTest håller dem lika. -->
     <color name="kodhast_branding_text">#5E6866</color>

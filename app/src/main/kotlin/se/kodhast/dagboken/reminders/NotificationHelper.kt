@@ -7,7 +7,6 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import androidx.annotation.DrawableRes
 import androidx.annotation.VisibleForTesting
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -80,7 +79,7 @@ class NotificationHelper @Inject constructor(@ApplicationContext private val con
             .setAction(ReminderIntents.ACTION_MARK_TAKEN)
             .putExtra(ReminderIntents.EXTRA_SLOT, slot.wire)
             .putExtra(ReminderIntents.EXTRA_DATE, date.toString())
-        val notification = builder(CHANNEL_MEDS, UiR.drawable.ic_pill, R.string.notification_med_public_title)
+        val notification = builder(CHANNEL_MEDS, R.string.notification_med_public_title)
             .setContentTitle(context.getString(R.string.notification_med_title, context.getString(slot.label())))
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
@@ -106,7 +105,7 @@ class NotificationHelper @Inject constructor(@ApplicationContext private val con
     fun postMoodReminder(occasion: Occasion, moment: MomentLaunch? = null) {
         val logNow = openApp(ReminderLaunch.MOOD, REQUEST_LOG_MOOD_BASE + occasion.ordinal) { putExtra(ReminderIntents.EXTRA_OCCASION, occasion.wire) }
         val notification = if (moment == null) {
-            builder(CHANNEL_SCREENING, UiR.drawable.ic_mood, R.string.notification_mood_public_title)
+            builder(CHANNEL_SCREENING, R.string.notification_mood_public_title)
                 .setContentTitle(context.getString(R.string.notification_mood_title, context.getString(occasion.label())))
                 .setContentText(context.getString(R.string.notification_mood_text))
                 .setContentIntent(openApp(ReminderLaunch.TODAY, REQUEST_OPEN_MOOD_BASE + occasion.ordinal))
@@ -114,7 +113,7 @@ class NotificationHelper @Inject constructor(@ApplicationContext private val con
         } else {
             val fullScreen = moment.takeover && canUseFullScreen()
             val start = openMoment(moment)
-            builder(if (fullScreen) CHANNEL_MOMENT else CHANNEL_SCREENING, UiR.drawable.ic_mood, R.string.notification_moment_public_title)
+            builder(if (fullScreen) CHANNEL_MOMENT else CHANNEL_SCREENING, R.string.notification_moment_public_title)
                 .setContentTitle(context.getString(R.string.notification_moment_title, context.getString(occasion.label())))
                 .setContentText(context.getString(R.string.notification_moment_text))
                 .setContentIntent(start)
@@ -147,7 +146,7 @@ class NotificationHelper @Inject constructor(@ApplicationContext private val con
             else -> context.resources.getQuantityString(R.plurals.notification_period_multi_title, endings.size, endings.size) to
                 endings.joinToString(", ") { it.name }
         }
-        val notification = builder(CHANNEL_MEDS, UiR.drawable.ic_pill, R.string.notification_period_public_title)
+        val notification = builder(CHANNEL_MEDS, R.string.notification_period_public_title)
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
@@ -190,16 +189,19 @@ class NotificationHelper @Inject constructor(@ApplicationContext private val con
     /** AUTH-6: utloggad – inga notiser med den förra användarens innehåll står kvar. */
     fun cancelAll() = manager.cancelAll()
 
-    /** Gemensamt för alla notiser: kanal, ikon, privat på låsskärmen med en offentlig version utan innehåll. */
-    private fun builder(channel: String, @DrawableRes icon: Int, publicTitle: Int): NotificationCompat.Builder {
+    /**
+     * Gemensamt för alla notiser: kanal, privat på låsskärmen med en offentlig version utan innehåll, och samma ikon –
+     * "Bladet" ([R.drawable.ic_notification]) – i notisfärgen: teal i ljust läge, solgul i mörkt (NOT-1).
+     */
+    private fun builder(channel: String, publicTitle: Int): NotificationCompat.Builder {
         val public = NotificationCompat.Builder(context, channel)
-            .setSmallIcon(icon)
+            .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(context.getString(publicTitle))
             .setContentText(context.getString(R.string.notification_public_text))
             .build()
         return NotificationCompat.Builder(context, channel)
-            .setSmallIcon(icon)
-            .setColor(ContextCompat.getColor(context, R.color.ic_launcher_background))
+            .setSmallIcon(R.drawable.ic_notification)
+            .setColor(ContextCompat.getColor(context, R.color.notification_accent))
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
             .setPublicVersion(public)
