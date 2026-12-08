@@ -53,6 +53,17 @@ class AppIconTest {
     }
 
     @Test
+    fun `notisfärgen är temats teal i ljust läge – en källa (NOT-1)`() {
+        assertEquals(AppColors.light.primary.toArgb(), context.getColor(R.color.notification_accent))
+    }
+
+    @Test
+    @Config(qualifiers = "night")
+    fun `notisfärgen är temats solgula i mörkt läge (NOT-1)`() {
+        assertEquals(AppColors.dark.secondary.toArgb(), context.getColor(R.color.notification_accent))
+    }
+
+    @Test
     fun `fönstrets och startskärmens bakgrund är temats – en källa (NFR-5)`() {
         assertEquals(AppColors.light.background.toArgb(), context.getColor(R.color.window_background))
     }
