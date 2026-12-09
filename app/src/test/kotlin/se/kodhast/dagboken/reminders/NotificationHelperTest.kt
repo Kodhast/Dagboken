@@ -6,6 +6,7 @@ import android.app.NotificationManager
 import androidx.core.app.NotificationCompat
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.datetime.LocalDate
@@ -47,7 +48,12 @@ class NotificationHelperTest {
     @Before
     fun grant() = shadowOf(context).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
 
-    private fun posted(): List<Notification> = shadowOf(manager).allNotifications
+    private fun Notification.isSummary() = flags and Notification.FLAG_GROUP_SUMMARY != 0
+
+    /** Påminnelserna, utan gruppnotisen (NOT-22). */
+    private fun posted(): List<Notification> = shadowOf(manager).allNotifications.filterNot { it.isSummary() }
+
+    private fun summary(): Notification? = shadowOf(manager).allNotifications.singleOrNull { it.isSummary() }
 
     private fun Notification.text(): String = listOfNotNull(
         extras.getCharSequence(NotificationCompat.EXTRA_TITLE),
@@ -191,6 +197,50 @@ class NotificationHelperTest {
             assertEquals(R.drawable.ic_notification, checkNotNull(notification.publicVersion).smallIcon.resId)
             assertEquals(context.getColor(R.color.notification_accent), notification.color)
         }
+    }
+
+    @Test
+    fun `en notis - ingen gruppnotis, två - en gruppnotis som inte larmar och inte visar hälsodata (NOT-22)`() {
+        helper.postMedReminder(Slot.MORNING, today, doses)
+        assertEquals(null, summary())
+        assertTrue(!posted().single().group.isNullOrEmpty())
+
+        helper.postMoodReminder(Occasion.BREAKFAST)
+        val summary = checkNotNull(summary())
+        assertEquals(1, posted().map { it.group }.distinct().size)
+        assertEquals(posted().first().group, summary.group)
+        assertEquals(NotificationCompat.GROUP_ALERT_CHILDREN, NotificationCompat.getGroupAlertBehavior(summary))
+        assertEquals(R.drawable.ic_notification, summary.smallIcon.resId)
+        assertFalse("Levaxin" in summary.text() || "Levaxin" in checkNotNull(summary.publicVersion).text())
+        assertEquals(ReminderLaunch.Today, ReminderLaunch.from(shadowOf(summary.contentIntent).savedIntent))
+    }
+
+    @Test
+    fun `gruppnotisen försvinner när bara en påminnelse är kvar (NOT-22)`() {
+        helper.postMedReminder(Slot.MORNING, today, doses)
+        helper.postMoodReminder(Occasion.BREAKFAST)
+        helper.postMoodReminder(Occasion.LUNCH)
+        assertNotNull(summary())
+
+        helper.cancelMed(Slot.MORNING)
+        assertNotNull(summary())
+
+        helper.dismiss(ReminderLaunch.LogMood(Occasion.LUNCH))
+        assertEquals(null, summary())
+        assertEquals(1, posted().size)
+    }
+
+    @Test
+    fun `markera tagen misslyckades och utloggning håller gruppen rätt (NOT-10, NOT-22, AUTH-6)`() {
+        helper.postMedReminder(Slot.MORNING, today, doses)
+        helper.postMoodReminder(Occasion.BREAKFAST)
+        helper.markTakenFailed(Slot.MORNING)
+        assertEquals(2, posted().size)
+        assertTrue(posted().all { it.group == checkNotNull(summary()).group })
+
+        helper.cancelAll()
+        assertEquals(null, summary())
+        assertEquals(0, posted().size)
     }
 
     @Test

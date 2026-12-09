@@ -264,6 +264,7 @@ Versionen och raden nedan höjs och skrivs i funktions-PR:en; releasen görs via
 
 | Version | Innehåll |
 |---|---|
+| 4.30.0 | **En ikon i statusraden**: Dagbokens notiser samlas i en grupp – en ikon i statusraden och en Dagboken-grupp med varje påminnelse när du drar ner (NOT-22). |
 | 4.29.1 | **Notisikonen i färg i statusraden**: ikonen Bladet är nu själv ritad i notisfärgen (teal ljust, solgul mörkt), eftersom One UI:s färgade notisikoner visar ikonens egna färger och inte notisens färg (NOT-1). |
 | 4.29.0 | **Notisikonen Bladet**: alla notiser har samma ikon, appikonen "Bladet" som siluett, i teal i ljust läge och solgult i mörkt – syns också i statusraden med One UI:s färgade notisikoner (NOT-1). |
 | 4.28.2 | **Måendepåminnelserna visas igen**: sedan 4.24.2 visades ingen måendenotis alls, eftersom notisens ikon (android-ui:s `ic_mood`) inte gick att rita för Android – systemet släppte notisen. android-ui 5.8.1 → 5.9.1, som rättar ikonen; nytt test ritar varje notisikon med plattformens egen tolk (NOT-4). |

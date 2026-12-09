@@ -374,6 +374,8 @@
     <string name="notification_period_prescription_text">I morgon tas den sista dosen i perioden.</string>
     <string name="notification_period_boost_title">Doshöjningen för %1$s slutar i morgon</string>
     <string name="notification_period_boost_text">Från och med dagen efter gäller %1$s.</string>
+    <string name="notification_summary_title">Påminnelser</string>
+    <string name="notification_summary_text">Dra ner för att se varje påminnelse.</string>
     <plurals name="notification_period_multi_title">
         <item quantity="one">%1$d medicinperiod tar slut i morgon</item>
         <item quantity="other">%1$d medicinperioder tar slut i morgon</item>
