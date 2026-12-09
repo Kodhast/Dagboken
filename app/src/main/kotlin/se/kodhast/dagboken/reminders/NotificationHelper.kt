@@ -218,10 +218,11 @@ class NotificationHelper @Inject constructor(@ApplicationContext private val con
      * ett antal kunde bli fel), och tryck öppnar Idag. Den synkas när appen postar eller stänger en notis.
      */
     @SuppressLint("MissingPermission") // anropas efter canPost() eller för att stänga
-    private fun syncSummary() {
+    private fun syncSummary(posted: Int? = null, cancelled: Int? = null) {
         val system = context.getSystemService(NotificationManager::class.java) ?: return
         val shown = runCatching { system.activeNotifications }.getOrNull() ?: return
-        val count = shown.count { it.id != NOTIFICATION_SUMMARY && it.notification.group == GROUP }
+        val inGroup = shown.filter { it.notification.group == GROUP }.map { it.id }.toSet()
+        val count = groupCount(inGroup, posted, cancelled)
         if (count < 2 || !canPost()) {
             manager.cancel(NOTIFICATION_SUMMARY)
             return
@@ -238,7 +239,7 @@ class NotificationHelper @Inject constructor(@ApplicationContext private val con
 
     private fun cancel(id: Int) {
         manager.cancel(id)
-        syncSummary()
+        syncSummary(cancelled = id)
     }
 
     /** [openAppIntent] med [open] – Idag, måendearket eller Mediciner ([ReminderLaunch]) – som notisens PendingIntent. */
@@ -261,8 +262,7 @@ class NotificationHelper @Inject constructor(@ApplicationContext private val con
         createChannels()
         if (!canPost()) return
         // canPost() har prövat POST_NOTIFICATIONS; SecurityException kan ändå komma om den dras in just nu.
-        runCatching { manager.notify(id, notification) }
-        syncSummary()
+        if (runCatching { manager.notify(id, notification) }.isSuccess) syncSummary(posted = id)
     }
 
     private fun medId(slot: Slot) = NOTIFICATION_MED_BASE + slot.ordinal
@@ -270,6 +270,15 @@ class NotificationHelper @Inject constructor(@ApplicationContext private val con
     private fun moodId(occasion: Occasion) = NOTIFICATION_MOOD_BASE + occasion.ordinal
 
     companion object {
+        /**
+         * NOT-22: antalet påminnelser i gruppen. `notify` och `cancel` är asynkrona i systemet, så [shown] (systemets
+         * aktiva notiser i gruppen) saknar ofta den nyss postade och har kvar den nyss stängda – därför räknas de in
+         * respektive bort här. Gruppnotisen själv räknas aldrig. (4.30.0 räknade bara [shown] och postade därför
+         * aldrig gruppnotisen på telefonen.)
+         */
+        @VisibleForTesting
+        internal fun groupCount(shown: Set<Int>, posted: Int?, cancelled: Int?): Int = (shown + setOfNotNull(posted) - setOfNotNull(cancelled, NOTIFICATION_SUMMARY)).size
+
         const val CHANNEL_MEDS = "meds"
         const val CHANNEL_SCREENING = "screening"
         const val CHANNEL_MOMENT = "moment"

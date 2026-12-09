@@ -244,6 +244,15 @@ class NotificationHelperTest {
     }
 
     @Test
+    fun `gruppens antal räknar in den nyss postade och bort den nyss stängda – systemet är asynkront (NOT-22)`() {
+        // På telefonen syns den nyss postade notisen ännu inte bland de aktiva (4.30.0 postade därför aldrig gruppnotisen).
+        assertEquals(2, NotificationHelper.groupCount(shown = setOf(119), posted = 211, cancelled = null))
+        assertEquals(2, NotificationHelper.groupCount(shown = setOf(119, 211), posted = 211, cancelled = null))
+        assertEquals(1, NotificationHelper.groupCount(shown = setOf(119, 211, 400), posted = null, cancelled = 211))
+        assertEquals(0, NotificationHelper.groupCount(shown = setOf(400), posted = null, cancelled = null))
+    }
+
+    @Test
     fun `utan notisbehörighet postas ingenting och inget kraschar (NOT-16)`() {
         shadowOf(context).denyPermissions(Manifest.permission.POST_NOTIFICATIONS)
 
