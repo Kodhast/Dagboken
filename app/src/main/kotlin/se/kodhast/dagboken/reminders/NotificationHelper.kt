@@ -33,6 +33,8 @@ import se.kodhast.ui.components.R as UiR
  * hälsoinnehåll (skill data-privacy-security). Varje tidpunkt och tillfälle har sin egen notis, så att
  * morgonens "Markera tagen" finns kvar när lunchens påminnelse kommer. Alla PendingIntents är explicita och
  * `FLAG_IMMUTABLE`. Saknas behörigheten att visa notiser postas ingenting (NOT-16 visar det på Påminnelser).
+ * Alla notiser ligger i en grupp: med två eller fler finns en gruppnotis, så att statusraden visar en ikon och
+ * panelen en Dagboken-grupp med varje notis för sig (NOT-22).
  */
 @Singleton
 class NotificationHelper @Inject constructor(@ApplicationContext private val context: Context) {
@@ -172,7 +174,7 @@ class NotificationHelper @Inject constructor(@ApplicationContext private val con
             .setStyle(Notification.BigTextStyle().bigText(text))
             .setOnlyAlertOnce(true)
             .build()
-        if (canPost()) runCatching { manager.notify(medId(slot), updated) }
+        notify(medId(slot), updated)
     }
 
     /**
@@ -180,11 +182,11 @@ class NotificationHelper @Inject constructor(@ApplicationContext private val con
      * notisåtgärd som öppnar appen stänger den inte själv).
      */
     fun dismiss(launch: ReminderLaunch) {
-        if (launch is ReminderLaunch.LogMood) manager.cancel(moodId(launch.occasion))
+        if (launch is ReminderLaunch.LogMood) cancel(moodId(launch.occasion))
     }
 
     /** NOT-10: stänger medicinpåminnelsen för [slot] efter "Markera tagen". */
-    fun cancelMed(slot: Slot) = manager.cancel(medId(slot))
+    fun cancelMed(slot: Slot) = cancel(medId(slot))
 
     /** AUTH-6: utloggad – inga notiser med den förra användarens innehåll står kvar. */
     fun cancelAll() = manager.cancelAll()
@@ -206,6 +208,37 @@ class NotificationHelper @Inject constructor(@ApplicationContext private val con
             .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
             .setPublicVersion(public)
             .setAutoCancel(true)
+            .setGroup(GROUP)
+            .setGroupAlertBehavior(NotificationCompat.GROUP_ALERT_CHILDREN)
+    }
+
+    /**
+     * NOT-22: gruppnotisen – finns när två eller fler av Dagbokens notiser visas, annars inte. Den larmar aldrig själv
+     * (bara notiserna i gruppen), visar inget hälsoinnehåll och inget antal (en bortsvept notis går inte via appen, så
+     * ett antal kunde bli fel), och tryck öppnar Idag. Den synkas när appen postar eller stänger en notis.
+     */
+    @SuppressLint("MissingPermission") // anropas efter canPost() eller för att stänga
+    private fun syncSummary() {
+        val system = context.getSystemService(NotificationManager::class.java) ?: return
+        val shown = runCatching { system.activeNotifications }.getOrNull() ?: return
+        val count = shown.count { it.id != NOTIFICATION_SUMMARY && it.notification.group == GROUP }
+        if (count < 2 || !canPost()) {
+            manager.cancel(NOTIFICATION_SUMMARY)
+            return
+        }
+        val summary = builder(CHANNEL_SCREENING, R.string.notification_summary_title)
+            .setContentTitle(context.getString(R.string.notification_summary_title))
+            .setContentText(context.getString(R.string.notification_summary_text))
+            .setGroupSummary(true)
+            .setOnlyAlertOnce(true)
+            .setContentIntent(openApp(ReminderLaunch.TODAY, REQUEST_OPEN_SUMMARY))
+            .build()
+        runCatching { manager.notify(NOTIFICATION_SUMMARY, summary) }
+    }
+
+    private fun cancel(id: Int) {
+        manager.cancel(id)
+        syncSummary()
     }
 
     /** [openAppIntent] med [open] – Idag, måendearket eller Mediciner ([ReminderLaunch]) – som notisens PendingIntent. */
@@ -229,6 +262,7 @@ class NotificationHelper @Inject constructor(@ApplicationContext private val con
         if (!canPost()) return
         // canPost() har prövat POST_NOTIFICATIONS; SecurityException kan ändå komma om den dras in just nu.
         runCatching { manager.notify(id, notification) }
+        syncSummary()
     }
 
     private fun medId(slot: Slot) = NOTIFICATION_MED_BASE + slot.ordinal
@@ -247,6 +281,10 @@ class NotificationHelper @Inject constructor(@ApplicationContext private val con
         private const val NOTIFICATION_MED_BASE = 100
         private const val NOTIFICATION_MOOD_BASE = 200
         private const val NOTIFICATION_PERIOD = 300
+        private const val NOTIFICATION_SUMMARY = 400
+
+        /** NOT-22: gruppen som samlar Dagbokens notiser under en ikon i statusraden. */
+        private const val GROUP = "se.kodhast.dagboken.REMINDERS"
 
         private const val REQUEST_MARK_TAKEN_BASE = 1_000
         private const val REQUEST_OPEN_MED_BASE = 1_100
@@ -254,5 +292,6 @@ class NotificationHelper @Inject constructor(@ApplicationContext private val con
         private const val REQUEST_LOG_MOOD_BASE = 1_300
         private const val REQUEST_OPEN_PERIOD = 1_400
         private const val REQUEST_MOMENT_BASE = 1_500
+        private const val REQUEST_OPEN_SUMMARY = 1_600
     }
 }

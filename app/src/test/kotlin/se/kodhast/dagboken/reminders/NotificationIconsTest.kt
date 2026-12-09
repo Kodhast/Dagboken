@@ -45,7 +45,7 @@ class NotificationIconsTest {
         helper.postPeriodReminder(listOf(PeriodEnding.PrescriptionEnds("p", "Levaxin", today)))
 
         val posted = shadowOf(manager).allNotifications
-        assertEquals(4, posted.size)
+        assertEquals(5, posted.size, "fyra påminnelser och gruppnotisen (NOT-22)")
         val failed = posted.flatMap { n ->
             val icons = listOf(n.smallIcon) + n.actions.orEmpty().mapNotNull { it.getIcon() }
             icons.mapNotNull { icon ->
