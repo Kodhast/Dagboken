@@ -300,6 +300,8 @@ service cloud.firestore {
         && (!('minHoursBetween' in w) || nullOrMin(d.get('minHoursBetween', null), 0))
         && (!('dispensingTime' in w) || nullOrShort(d.get('dispensingTime', null)))
         && (!('maxPerDay' in w) || nullOrMin(d.get('maxPerDay', null), 0))
+        && (!('maxDaysInRow' in w) || nullOrMin(d.get('maxDaysInRow', null), 0))
+        && (!('pauseDays' in w) || nullOrMin(d.get('pauseDays', null), 0))
         && (!('favorite' in w) || nullOrBool(d.get('favorite', null)));
     }
 

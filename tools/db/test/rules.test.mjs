@@ -360,6 +360,8 @@ const invalid = {
     ['slot', 'brunch', 'okänd tidpunkt'],
     ['minHoursBetween', -1, 'negativ kylperiod'],
     ['maxPerDay', 'fyra', 'tal som text'],
+    ['maxDaysInRow', -1, 'negativt antal dagar i rad'],
+    ['pauseDays', '10', 'paus som text'],
     ['dispensingTime', 30, 'fritext som tal'],
     ['favorite', 'ja', 'bool som text'],
     ['dose', 500, 'dosen är text'],

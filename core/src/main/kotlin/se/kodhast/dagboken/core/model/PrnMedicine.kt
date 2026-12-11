@@ -18,6 +18,10 @@ data class PrnMedicine(
     val dispensingTime: String? = null,
     /** Högst antal doser per dag (FAV-5); 0 = obegränsat. */
     val maxPerDay: Int = 0,
+    /** Högst antal dagar i rad med dos (FAV-14); 0 = ingen gräns. Över gränsen varnas man, men dosen går att ta. */
+    val maxDaysInRow: Int = 0,
+    /** Dagar utan dos efter en följd på [maxDaysInRow] dagar (FAV-14); 0 = ingen paus. Gäller bara när [maxDaysInRow] är satt. */
+    val pauseDays: Int = 0,
     /** Stjärnmärkt: snabbval på Idag (FAV-2). */
     val favorite: Boolean = false,
     /** Anteckningen (DAT-7). */

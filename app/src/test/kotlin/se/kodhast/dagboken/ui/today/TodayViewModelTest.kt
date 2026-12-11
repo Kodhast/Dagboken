@@ -21,10 +21,12 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
+import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.minus
 import kotlinx.datetime.toInstant
 import org.junit.Rule
 import org.junit.Test
@@ -35,6 +37,7 @@ import se.kodhast.dagboken.core.engine.EnergyTrend
 import se.kodhast.dagboken.core.engine.FeelingRole
 import se.kodhast.dagboken.core.engine.OccasionStatus
 import se.kodhast.dagboken.core.engine.PrnAvailability
+import se.kodhast.dagboken.core.engine.PrnCheck
 import se.kodhast.dagboken.core.engine.WeekSummary
 import se.kodhast.dagboken.core.engine.computeDailyEnergyStats
 import se.kodhast.dagboken.core.model.Checkin
@@ -547,6 +550,29 @@ class TodayViewModelTest {
         assertEquals(2, logged.size)
         assertEquals(R.string.today_logged_format, vm.undo.value?.format)
         assertEquals("Alvedon 500 mg", vm.undo.value?.name)
+    }
+
+    @Test
+    fun `över max dagar i rad markeras, frågar och Ta ändå loggar (FAV-14)`() = runTest(main.dispatcher) {
+        val nezeril = PrnMedicine("nezeril", "Nezeril", "1", "sprut", minHoursBetween = 0, maxDaysInRow = 3, pauseDays = 3)
+        seed()
+        factory.prnMedicines().upsert(nezeril).getOrThrow()
+        for (back in 1..3) {
+            val day = today.minus(back, DateTimeUnit.DAY)
+            factory.doses().upsert(Dose("n$back", day, Slot.AS_NEEDED, "Nezeril", "1", "sprut", DoseStatus.TAKEN, takenAt = at(day, 8, 0), prnId = nezeril.id)).getOrThrow()
+        }
+        val vm = started(viewModel())
+        assertEquals(PrnAvailability.DaysInRow(day = 4, limit = 3), vm.content.unavailable[nezeril.id])
+
+        vm.onEvent(TodayEvent.LogAsNeeded(nezeril))
+        runCurrent()
+        assertEquals(CooldownPrompt(nezeril, PrnCheck.DaysInRow(4, 3)), vm.cooldown.value)
+        assertEquals(3, factory.doses().getAll().getOrThrow().count { it.prnId == nezeril.id }, "inget loggat än")
+
+        vm.onEvent(TodayEvent.ConfirmCooldown)
+        runCurrent()
+        assertNull(vm.cooldown.value)
+        assertEquals(4, factory.doses().getAll().getOrThrow().count { it.prnId == nezeril.id })
     }
 
     @Test

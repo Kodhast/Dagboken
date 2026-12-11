@@ -688,8 +688,8 @@ class TodayViewModel @Inject constructor(
     }
 
     /**
-     * FAV-2, FAV-4, FAV-5, FAV-6: nu (bara när idag visas); loggad → "Alvedon 500 mg loggad" med Ångra, som tar
-     * bort dosen igen. Kylperioden frågar ("För tidigt"), dagsgränsen stoppar med ett meddelande.
+     * FAV-2, FAV-4, FAV-5, FAV-6, FAV-14: nu (bara när idag visas); loggad → "Alvedon 500 mg loggad" med Ångra, som tar
+     * bort dosen igen. Kylperioden och dagar i rad frågar ("För tidigt", "Många dagar i rad"), dagsgränsen stoppar med ett meddelande.
      */
     private fun logAsNeeded(medicine: PrnMedicine, force: Boolean) {
         viewModelScope.launch {
@@ -699,7 +699,7 @@ class TodayViewModel @Inject constructor(
             val log = result.getOrThrow()
             when (val check = log.check) {
                 PrnCheck.Allowed -> log.dose?.let { dose -> offerUndo(dose, title, R.string.today_logged_format) { doses.remove(dose) } }
-                is PrnCheck.Cooldown -> _cooldown.value = CooldownPrompt(medicine, check.remaining)
+                is PrnCheck.Confirmable -> _cooldown.value = CooldownPrompt(medicine, check)
                 PrnCheck.DailyLimitReached -> _notice.value = TodayNotice(R.string.today_limit_reached_format, medicine.maxPerDay, medicine.displayName)
             }
         }

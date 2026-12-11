@@ -1,5 +1,8 @@
 package se.kodhast.dagboken.ui.medicines
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
@@ -14,8 +17,10 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTouchInput
 import kotlin.test.assertEquals
+import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.datetime.LocalDate
 import org.junit.Rule
@@ -244,6 +249,28 @@ class MedicinesScreensTest {
         rule.onNodeWithText("sprut").performClick()
         val change = events.single() as EntryEditEvent.Changed
         assertEquals("sprut", change.change(alvedon).unit)
+    }
+
+    @Test
+    fun `max dagar i rad står i undertexten, och pausen visas först när gränsen är satt (FAV-14, MEDF-3)`() {
+        val nezeril = PrnMedicine("n", "Nezeril", "1", "sprut", minHoursBetween = 0, maxDaysInRow = 10)
+        rule.setContent { DagbokenTheme { MedicinesScreen(ListUiState.Content(persistentListOf(MedicineItem.AsNeeded(nezeril))), emptyList(), today, null, {}, {}, {}, {}) } }
+        rule.onNodeWithText("Högst 10 dagar i rad").assertIsDisplayed()
+    }
+
+    @Test
+    fun `vid behov-formuläret har högst dagar i rad och paus efter gränsen (FAV-14)`() {
+        val events = mutableListOf<EntryEditEvent<PrnMedicine>>()
+        var medicine by mutableStateOf(alvedon.copy(maxDaysInRow = 0, pauseDays = 0))
+        rule.setContent { DagbokenTheme { PrnMedicineEditScreen(prnForm(medicine, isNew = false) { events += it }, {}) } }
+        rule.onNodeWithText("Högst dagar i rad", ignoreCase = true).performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("Paus efter gränsen", ignoreCase = true).assertDoesNotExist()
+        rule.onNodeWithContentDescription("Öka högst dagar i rad", substring = true).performScrollTo().performClick()
+        assertEquals(1, (events.last() as EntryEditEvent.Changed).change(medicine).maxDaysInRow)
+        medicine = medicine.copy(maxDaysInRow = 10, pauseDays = 0)
+        rule.onNodeWithText("10 d").performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("Paus efter gränsen", ignoreCase = true).performScrollTo().assertIsDisplayed()
+        rule.onNodeWithText("Ingen paus").performScrollTo().assertIsDisplayed()
     }
 
     @Test

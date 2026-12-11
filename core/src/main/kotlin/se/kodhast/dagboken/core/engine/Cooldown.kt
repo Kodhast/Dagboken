@@ -8,6 +8,7 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.minus
+import kotlinx.datetime.plus
 import kotlinx.datetime.toLocalDateTime
 import se.kodhast.dagboken.core.model.Dose
 import se.kodhast.dagboken.core.model.DoseStatus
@@ -15,7 +16,7 @@ import se.kodhast.dagboken.core.model.Prescription
 import se.kodhast.dagboken.core.model.PrnMedicine
 import se.kodhast.dagboken.core.model.Slot
 
-// Vid behov-doser (FAV-4, FAV-5, FAV-11, FAV-13, MED-11, MED-16) – port av 3.x `CheckCooldownUseCase`,
+// Vid behov-doser (FAV-4, FAV-5, FAV-11, FAV-13, FAV-14, MED-11, MED-16) – port av 3.x `CheckCooldownUseCase`,
 // `CheckDailyLimitUseCase` och beräkningsdelen av `LogVidBehovDosUseCase`. Samma regler för
 // snabbvalet på Idag och för loggning i efterhand: allt utvärderas mot ögonblicket [at] dosen gäller.
 
@@ -23,11 +24,20 @@ import se.kodhast.dagboken.core.model.Slot
 sealed interface PrnCheck {
     data object Allowed : PrnCheck
 
+    /** Ett utfall som användaren kan bekräfta bort ("Ta ändå"): kylperioden (FAV-4) och dagar i rad (FAV-14). */
+    sealed interface Confirmable : PrnCheck
+
     /** FAV-4: kylperioden pågår; [remaining] kvar till nästa dos. Användaren kan välja att ta dosen ändå. */
-    data class Cooldown(val remaining: Duration) : PrnCheck
+    data class Cooldown(val remaining: Duration) : Confirmable
 
     /** FAV-5: dagens gräns är nådd – blockerar alltid. */
     data object DailyLimitReached : PrnCheck
+
+    /** FAV-14: dosen blir dag [day] i rad, över gränsen [limit]. Användaren kan välja att ta dosen ändå. */
+    data class DaysInRow(val day: Int, val limit: Int) : Confirmable
+
+    /** FAV-14: pausen efter en hel följd pågår till [until] (första dagen utan paus). Användaren kan välja att ta dosen ändå. */
+    data class Pause(val until: LocalDate) : Confirmable
 }
 
 /**
@@ -56,6 +66,36 @@ fun PrnMedicine.cooldownRemaining(doses: Iterable<Dose>, at: Instant): Duration?
 /** FAV-5: antalet tagna doser av den här medicinen ([isTakenDoseOf]) på [date]. */
 fun PrnMedicine.takenOn(doses: Iterable<Dose>, date: LocalDate): Int = doses.count { it.date == date && isTakenDoseOf(it) }
 
+/** FAV-14: dagarna med minst en tagen dos av den här medicinen ([isTakenDoseOf]). */
+private fun PrnMedicine.doseDays(doses: Iterable<Dose>): Set<LocalDate> = doses.filter(::isTakenDoseOf).mapNotNullTo(HashSet()) { it.date }
+
+/** FAV-14: antal dagar i följd med dos som slutar på [last] (0 om [last] saknar dos). */
+private fun Set<LocalDate>.runEndingOn(last: LocalDate): Int {
+    var n = 0
+    while (last.minus(n, DateTimeUnit.DAY) in this) n++
+    return n
+}
+
+/**
+ * FAV-14: gränsen för dagar i rad på [date] – `null` när ingen gräns är satt eller den inte är passerad. Dagarna räknas
+ * i kalenderdagar (dosens dag, som dagsgränsen). Är dagarna i rad före [date] redan [PrnMedicine.maxDaysInRow] blir en
+ * dos dag max + 1 ([PrnCheck.DaysInRow]). Annars: slutade en följd på minst max dagar för färre än
+ * [PrnMedicine.pauseDays] dagar sedan pågår pausen ([PrnCheck.Pause]); en dos under pausen förlänger den inte.
+ */
+fun PrnMedicine.daysInRowCheck(doses: Iterable<Dose>, date: LocalDate): PrnCheck? {
+    if (maxDaysInRow <= 0) return null
+    val days = doseDays(doses)
+    val before = days.runEndingOn(date.minus(1, DateTimeUnit.DAY))
+    if (before >= maxDaysInRow) return PrnCheck.DaysInRow(before + 1, maxDaysInRow)
+    // Senaste möjliga slutdag först: en följd som slutade på `end` ger paus till och med end + pauseDays.
+    for (back in 1..pauseDays) {
+        val end = date.minus(back, DateTimeUnit.DAY)
+        val ended = end in days && end.plus(1, DateTimeUnit.DAY) !in days && end.plus(1, DateTimeUnit.DAY) < date
+        if (ended && days.runEndingOn(end) >= maxDaysInRow) return PrnCheck.Pause(end.plus(pauseDays + 1, DateTimeUnit.DAY))
+    }
+    return null
+}
+
 /** FAV-5: om dagens gräns är nådd på [date] ([PrnMedicine.maxPerDay] 0 = obegränsat). */
 fun PrnMedicine.dailyLimitReached(doses: Iterable<Dose>, date: LocalDate): Boolean = maxPerDay > 0 && takenOn(doses, date) >= maxPerDay
 
@@ -67,8 +107,11 @@ fun PrnMedicine.dailyLimitReached(doses: Iterable<Dose>, date: LocalDate): Boole
  */
 fun PrnMedicine.checkDays(at: Instant, zone: TimeZone): ClosedRange<LocalDate> {
     val window = maxOf(minHoursBetween, MIN_LOOKBACK_HOURS).hours
+    val date = at.toLocalDateTime(zone).date
     val from = (at - window).toLocalDateTime(zone).date.minus(EXTRA_LOOKBACK_DAYS, DateTimeUnit.DAY)
-    return from..at.toLocalDateTime(zone).date
+    // FAV-14: en följd på max dagar som slutade för upp till pauseDays dagar sedan, och dagen före den.
+    val streakFrom = date.minus(maxDaysInRow + pauseDays + 1, DateTimeUnit.DAY)
+    return (if (maxDaysInRow > 0) minOf(from, streakFrom) else from)..date
 }
 
 /** Dagsgränsen (FAV-5) gäller dagen för dosen, så minst ett dygn bakåt läses. */
@@ -78,13 +121,14 @@ private const val MIN_LOOKBACK_HOURS = 24
 private const val EXTRA_LOOKBACK_DAYS = 7
 
 /**
- * FAV-4, FAV-5, MED-16: får en dos loggas vid [at]? Dagsgränsen (dagen för [at] i [zone]) kontrolleras
- * alltid; kylperioden hoppas över med [force], efter att användaren bekräftat.
+ * FAV-4, FAV-5, FAV-14, MED-16: får en dos loggas vid [at]? Dagsgränsen (dagen för [at] i [zone]) kontrolleras
+ * alltid; kylperioden och därefter dagar i rad hoppas över med [force], efter att användaren bekräftat.
  */
 fun PrnMedicine.checkDose(doses: Iterable<Dose>, at: Instant, zone: TimeZone, force: Boolean = false): PrnCheck {
-    if (dailyLimitReached(doses, at.toLocalDateTime(zone).date)) return PrnCheck.DailyLimitReached
+    val date = at.toLocalDateTime(zone).date
+    if (dailyLimitReached(doses, date)) return PrnCheck.DailyLimitReached
     if (force) return PrnCheck.Allowed
-    return cooldownRemaining(doses, at)?.let(PrnCheck::Cooldown) ?: PrnCheck.Allowed
+    return cooldownRemaining(doses, at)?.let(PrnCheck::Cooldown) ?: daysInRowCheck(doses, date) ?: PrnCheck.Allowed
 }
 
 /**
@@ -100,6 +144,12 @@ sealed interface PrnAvailability {
 
     /** FAV-5: dagens gräns är nådd – [taken] tagna av [limit] på dagen. */
     data class DailyLimit(val taken: Int, val limit: Int) : PrnAvailability
+
+    /** FAV-14: en dos nu blir dag [day] i rad, över gränsen [limit]. */
+    data class DaysInRow(val day: Int, val limit: Int) : PrnAvailability
+
+    /** FAV-14: pausen pågår till [until]. */
+    data class Pause(val until: LocalDate) : PrnAvailability
 }
 
 /**
@@ -110,6 +160,8 @@ fun PrnMedicine.availabilityAt(doses: Iterable<Dose>, now: Instant, zone: TimeZo
     PrnCheck.Allowed -> PrnAvailability.Ok
     is PrnCheck.Cooldown -> PrnAvailability.Cooldown(now + check.remaining)
     PrnCheck.DailyLimitReached -> PrnAvailability.DailyLimit(takenOn(doses, now.toLocalDateTime(zone).date), maxPerDay)
+    is PrnCheck.DaysInRow -> PrnAvailability.DaysInRow(check.day, check.limit)
+    is PrnCheck.Pause -> PrnAvailability.Pause(check.until)
 }
 
 /**

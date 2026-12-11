@@ -125,6 +125,8 @@ object PrnMedicineCodec : DocCodec<PrnMedicine> {
         "minHoursBetween" to value.minHoursBetween,
         "dispensingTime" to value.dispensingTime,
         "maxPerDay" to value.maxPerDay,
+        "maxDaysInRow" to value.maxDaysInRow,
+        "pauseDays" to value.pauseDays,
         FAVORITE to value.favorite,
         NOTE to value.note
     )
@@ -140,6 +142,8 @@ object PrnMedicineCodec : DocCodec<PrnMedicine> {
         minHoursBetween = map.int("minHoursBetween", 4),
         dispensingTime = map.stringOrNull("dispensingTime"),
         maxPerDay = map.int("maxPerDay"),
+        maxDaysInRow = map.int("maxDaysInRow"),
+        pauseDays = map.int("pauseDays"),
         favorite = map.bool(FAVORITE),
         note = map.stringOrNull(NOTE),
         unknownForm = map.unknownWire<MedicineForm>(FORM)

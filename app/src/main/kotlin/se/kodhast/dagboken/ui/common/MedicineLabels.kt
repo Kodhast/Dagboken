@@ -101,16 +101,17 @@ fun prescriptionSubtitle(prescription: Prescription): String {
     return (slots + repeatText(prescription.schedule) + period).joinToString(" · ")
 }
 
-/** "Minst 4 h mellan · högst 8 per dag", "Högst 2 per dag" eller "Ingen gräns" – kylperiod och dagsgräns (FAV-4, FAV-5). */
+/**
+ * "Minst 4 h mellan · högst 8 per dag · högst 10 dagar i rad", "Högst 2 per dag" eller "Ingen gräns" – kylperiod,
+ * dagsgräns och dagar i rad (FAV-4, FAV-5, FAV-14), de som är satta.
+ */
 @Composable
 @ReadOnlyComposable
 fun prnLimits(medicine: PrnMedicine): String {
-    val hours = medicine.minHoursBetween
-    val max = medicine.maxPerDay
-    return when {
-        hours > 0 && max > 0 -> stringResource(R.string.prn_both_limits_format, hours, max)
-        hours > 0 -> stringResource(R.string.prn_min_hours_format, hours)
-        max > 0 -> stringResource(R.string.prn_max_per_day_format, max)
-        else -> stringResource(R.string.prn_no_limit)
-    }
+    val parts = listOfNotNull(
+        medicine.minHoursBetween.takeIf { it > 0 }?.let { stringResource(R.string.prn_min_hours_part, it) },
+        medicine.maxPerDay.takeIf { it > 0 }?.let { stringResource(R.string.prn_max_per_day_part, it) },
+        medicine.maxDaysInRow.takeIf { it > 0 }?.let { stringResource(R.string.prn_max_days_in_row_part, it) }
+    )
+    return if (parts.isEmpty()) stringResource(R.string.prn_no_limit) else parts.joinToString(" · ").replaceFirstChar(Char::uppercaseChar)
 }

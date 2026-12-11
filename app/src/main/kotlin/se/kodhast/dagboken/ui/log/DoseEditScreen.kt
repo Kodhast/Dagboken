@@ -73,6 +73,7 @@ import se.kodhast.dagboken.ui.common.rulesValidator
 import se.kodhast.dagboken.ui.common.title
 import se.kodhast.dagboken.ui.components.UnitChoice
 import se.kodhast.dagboken.ui.theme.Warning
+import se.kodhast.ui.common.DateFormat
 import se.kodhast.ui.common.EditorState
 import se.kodhast.ui.common.Validator
 import se.kodhast.ui.components.AppCard
@@ -254,12 +255,12 @@ class DoseEditViewModel @AssistedInject constructor(
         }
         .distinctUntilChanged()
 
-    /** FAV-4: med en pågående kylperiod frågar "För tidigt" först – "Ta ändå" sparar ([confirmCooldown]). */
+    /** FAV-4, FAV-14: med en pågående kylperiod eller över dagar i rad frågar formuläret först – "Ta ändå" sparar ([confirmCooldown]). */
     private fun mayLog(value: Dose): Boolean {
         val check = _check.value
-        if (mode != DoseMode.AS_NEEDED || isConfirmed(value.takenAt) || check !is PrnCheck.Cooldown || !editor.state.value.isValid) return true
+        if (mode != DoseMode.AS_NEEDED || isConfirmed(value.takenAt) || check !is PrnCheck.Confirmable || !editor.state.value.isValid) return true
         val medicine = _medicine.value ?: return true
-        _cooldown.value = CooldownPrompt(medicine, check.remaining)
+        _cooldown.value = CooldownPrompt(medicine, check)
         return false
     }
 
@@ -271,9 +272,9 @@ class DoseEditViewModel @AssistedInject constructor(
             when (val check = log.check) {
                 PrnCheck.Allowed -> Unit
 
-                is PrnCheck.Cooldown -> {
-                    // Kylperioden hann börja efter kontrollen i formuläret: fråga nu.
-                    _cooldown.value = CooldownPrompt(medicine, check.remaining)
+                is PrnCheck.Confirmable -> {
+                    // Kylperioden eller gränsen hann nås efter kontrollen i formuläret: fråga nu.
+                    _cooldown.value = CooldownPrompt(medicine, check)
                     throw AsNeededBlocked()
                 }
 
@@ -418,13 +419,29 @@ private fun DoseFields(form: EntryForm<Dose>, error: (String) -> String?) {
     }
 }
 
-/** Kylperioden eller dagsgränsen vid den valda tiden (FAV-4, FAV-5, MED-16) – direkt i formuläret. */
+/** Kylperioden, dagsgränsen eller dagar i rad vid den valda tiden (FAV-4, FAV-5, FAV-14, MED-16) – direkt i formuläret. */
 @Composable
 private fun AsNeededNotice(asNeeded: AsNeededState) {
     val medicine = asNeeded.medicine ?: return
     when (val check = asNeeded.check) {
-        is PrnCheck.Cooldown -> NoticeBanner(cooldownText(R.string.dose_cooldown_notice, CooldownPrompt(medicine, check.remaining)), UiR.drawable.ic_clock, onClick = null, tone = Tone.Warning)
+        is PrnCheck.Cooldown -> NoticeBanner(cooldownText(R.string.dose_cooldown_notice, medicine.displayName, check), UiR.drawable.ic_clock, onClick = null, tone = Tone.Warning)
+
+        is PrnCheck.DaysInRow -> NoticeBanner(
+            stringResource(R.string.dose_days_in_row_notice, medicine.displayName, check.day, check.limit),
+            UiR.drawable.ic_warning,
+            onClick = null,
+            tone = Tone.Warning
+        )
+
+        is PrnCheck.Pause -> NoticeBanner(
+            stringResource(R.string.dose_pause_notice, medicine.displayName, DateFormat.short(check.until)),
+            UiR.drawable.ic_warning,
+            onClick = null,
+            tone = Tone.Warning
+        )
+
         PrnCheck.DailyLimitReached -> NoticeBanner(stringResource(R.string.today_limit_reached_format, medicine.maxPerDay, medicine.displayName), UiR.drawable.ic_info, onClick = null, tone = Tone.Warning)
+
         PrnCheck.Allowed, null -> Unit
     }
 }

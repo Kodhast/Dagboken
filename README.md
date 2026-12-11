@@ -264,6 +264,7 @@ Versionen och raden nedan höjs och skrivs i funktions-PR:en; releasen görs via
 
 | Version | Innehåll |
 |---|---|
+| 4.31.0 | **Högst dagar i rad för vid behov-mediciner**: en vid behov-medicin kan ha högst dagar i rad och en paus efter gränsen, t.ex. avsvällande nässpray. Över gränsen och under pausen markeras den med en varning, och dosen går att ta efter en fråga (FAV-14). |
 | 4.30.3 | **Gula prickar i notisikonen**: Kodhästs två prickar i statusikonen är solgula mot det teal arket, och teal mot det solgula i mörkt läge (NOT-1). |
 | 4.30.2 | **Notisikonen som färgad bild**: Bladet skickas som bitmapp i notisfärgen i stället för som vektor, som systemet alltid färgar vit i statusraden – ett försök att få färg i One UI:s statusrad som ICA (NOT-1). |
 | 4.30.1 | **Grupperingen fungerar på telefonen**: i 4.30.0 postades gruppnotisen aldrig, eftersom systemet ännu inte visade den nyss postade notisen när appen räknade; nu räknas den in (NOT-22). |

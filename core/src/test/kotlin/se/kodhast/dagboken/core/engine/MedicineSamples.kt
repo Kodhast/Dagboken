@@ -69,7 +69,9 @@ fun prescription(
 fun prn(
     minHoursBetween: Int = 4,
     maxPerDay: Int = 0,
-    note: String? = null
+    note: String? = null,
+    maxDaysInRow: Int = 0,
+    pauseDays: Int = 0
 ) = PrnMedicine(
     id = "p1",
     name = "Paracetamol",
@@ -77,6 +79,8 @@ fun prn(
     unit = "mg",
     minHoursBetween = minHoursBetween,
     maxPerDay = maxPerDay,
+    maxDaysInRow = maxDaysInRow,
+    pauseDays = pauseDays,
     favorite = true,
     note = note
 )

@@ -7,7 +7,9 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
+import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalTime
+import kotlinx.datetime.plus
 import kotlinx.datetime.toLocalDateTime
 import org.junit.Test
 import se.kodhast.dagboken.core.model.DoseStatus
@@ -181,5 +183,76 @@ class CooldownTest {
         assertNull(blank.cooldownRemaining(listOf(taken("2026-05-06T09:00", name = " "), taken("2026-05-06T09:30", name = "")), now))
         assertEquals(3.hours, blank.cooldownRemaining(listOf(taken("2026-05-06T09:00", name = "", prnId = "p1")), now))
         assertFalse(prn().copy(name = "").dailyLimitReached(listOf(taken("2026-05-06T09:00", name = "")), day("2026-05-06")))
+    }
+
+    // ── Dagar i rad och paus (FAV-14) ─────────────────────────────────────────
+
+    /** En tagen dos kl. 08:00 varje dag från [from] i [count] dagar. */
+    private fun daily(from: String, count: Int) = (0 until count).map { taken("${day(from).plus(it, DateTimeUnit.DAY)}T08:00") }
+
+    private val nezeril = prn(minHoursBetween = 0, maxDaysInRow = 10, pauseDays = 10)
+
+    @Test fun `ingen gräns när max dagar i rad är 0`() {
+        assertNull(prn(minHoursBetween = 0).daysInRowCheck(daily("2026-11-01", 30), day("2026-12-01")))
+    }
+
+    @Test fun `dag max är tillåten och dag max plus ett varnar`() {
+        assertNull(nezeril.daysInRowCheck(daily("2026-12-01", 9), day("2026-12-10")))
+        assertEquals(PrnCheck.DaysInRow(day = 11, limit = 10), nezeril.daysInRowCheck(daily("2026-12-01", 10), day("2026-12-11")))
+        assertEquals(PrnCheck.DaysInRow(day = 13, limit = 10), nezeril.daysInRowCheck(daily("2026-12-01", 12), day("2026-12-13")))
+    }
+
+    @Test fun `en dos tidigare samma dag ändrar inte vilken dag i rad det är`() {
+        val doses = daily("2026-12-01", 11)
+        assertEquals(PrnCheck.DaysInRow(day = 11, limit = 10), nezeril.daysInRowCheck(doses, day("2026-12-11")))
+    }
+
+    @Test fun `en dag utan dos bryter följden`() {
+        val doses = daily("2026-12-01", 5) + daily("2026-12-07", 4)
+        assertNull(nezeril.copy(pauseDays = 0).daysInRowCheck(doses, day("2026-12-11")))
+    }
+
+    @Test fun `paus efter en hel följd, till dagen efter pausen`() {
+        val doses = daily("2026-11-27", 10) // 27 nov – 6 dec
+        assertEquals(PrnCheck.Pause(day("2026-12-17")), nezeril.daysInRowCheck(doses, day("2026-12-08")))
+        assertEquals(PrnCheck.Pause(day("2026-12-17")), nezeril.daysInRowCheck(doses, day("2026-12-16")))
+        assertNull(nezeril.daysInRowCheck(doses, day("2026-12-17")))
+    }
+
+    @Test fun `en dos under pausen förlänger den inte`() {
+        val doses = daily("2026-11-27", 10) + taken("2026-12-09T08:00")
+        assertEquals(PrnCheck.Pause(day("2026-12-17")), nezeril.daysInRowCheck(doses, day("2026-12-11")))
+    }
+
+    @Test fun `ingen paus när följden aldrig nådde max eller pausen är 0`() {
+        assertNull(nezeril.daysInRowCheck(daily("2026-11-30", 7), day("2026-12-09")))
+        assertNull(nezeril.copy(pauseDays = 0).daysInRowCheck(daily("2026-11-27", 10), day("2026-12-08")))
+    }
+
+    @Test fun `bara tagna doser av samma medicin räknas för dagar i rad`() {
+        val others = daily("2026-12-01", 10).map { it.copy(name = "Ipren") }
+        assertNull(nezeril.daysInRowCheck(others, day("2026-12-11")))
+    }
+
+    @Test fun `dagar i rad varnar efter kylperioden, ger sig för force och går aldrig före dagsgränsen`() {
+        val doses = daily("2026-12-01", 10)
+        val now = at("2026-12-11T09:00")
+        assertEquals(PrnCheck.DaysInRow(11, 10), nezeril.checkDose(doses, now, STOCKHOLM))
+        assertEquals(PrnCheck.Allowed, nezeril.checkDose(doses, now, STOCKHOLM, force = true))
+        val early = doses + taken("2026-12-11T08:30")
+        assertIs<PrnCheck.Cooldown>(nezeril.copy(minHoursBetween = 4).checkDose(early, now, STOCKHOLM))
+        assertEquals(PrnCheck.DailyLimitReached, nezeril.copy(maxPerDay = 1).checkDose(early, now, STOCKHOLM))
+    }
+
+    @Test fun `läget innan man trycker visar dagar i rad och paus`() {
+        val now = at("2026-12-11T09:00")
+        assertEquals(PrnAvailability.DaysInRow(11, 10), nezeril.availabilityAt(daily("2026-12-01", 10), now, STOCKHOLM))
+        assertEquals(PrnAvailability.Pause(day("2026-12-17")), nezeril.availabilityAt(daily("2026-11-27", 10), now, STOCKHOLM))
+    }
+
+    @Test fun `kontrollen läser följden och pausen bakåt`() {
+        val now = at("2026-12-11T09:00")
+        assertEquals(day("2026-11-20")..day("2026-12-11"), nezeril.checkDays(now, STOCKHOLM))
+        assertEquals(day("2026-12-03")..day("2026-12-11"), prn(minHoursBetween = 0).checkDays(now, STOCKHOLM))
     }
 }
