@@ -9,4 +9,5 @@
 
     <!-- Notisfärgen i mörkt läge (NOT-1): temats secondary (solgul), som syns mot mörk statusrad och mörk panel. -->
     <color name="notification_accent">#F5B631</color>
+    <color name="notification_dots">#7FD3C8</color>
 </resources>

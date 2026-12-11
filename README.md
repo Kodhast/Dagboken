@@ -264,6 +264,7 @@ Versionen och raden nedan höjs och skrivs i funktions-PR:en; releasen görs via
 
 | Version | Innehåll |
 |---|---|
+| 4.30.3 | **Gula prickar i notisikonen**: Kodhästs två prickar i statusikonen är solgula mot det teal arket, och teal mot det solgula i mörkt läge (NOT-1). |
 | 4.30.2 | **Notisikonen som färgad bild**: Bladet skickas som bitmapp i notisfärgen i stället för som vektor, som systemet alltid färgar vit i statusraden – ett försök att få färg i One UI:s statusrad som ICA (NOT-1). |
 | 4.30.1 | **Grupperingen fungerar på telefonen**: i 4.30.0 postades gruppnotisen aldrig, eftersom systemet ännu inte visade den nyss postade notisen när appen räknade; nu räknas den in (NOT-22). |
 | 4.30.0 | **En ikon i statusraden**: Dagbokens notiser samlas i en grupp – en ikon i statusraden och en Dagboken-grupp med varje påminnelse när du drar ner (NOT-22). |

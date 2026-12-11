@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Notisikonen (NOT-1): appikonen "Bladet" (DSN-7) som siluett – arket med textraderna och trendkurvan
-     urstansade (evenOdd) och Kodhästs två prickar ovanför, ritad i notisfärgen (@color/notification_accent).
+     urstansade (evenOdd) i notisfärgen (@color/notification_accent) och Kodhästs två prickar ovanför
+     (@color/notification_dots).
      NotificationHelper skickar den som bitmapp: en vektorikon antas vara en siluett och färgas vit i statusraden,
-     en färgad bitmapp kan One UI visa i färg (4.30.2, obekräftat på telefon). Bara M, L, C och Z: plattformens vektortolk ritar notisikoner,
+     en färgad bitmapp visar One UI i färg (4.30.2, bekräftat på telefon). Bara M, L, C och Z: plattformens vektortolk ritar notisikoner,
      och NotificationIconsTest läser dem med den (bågflaggor stoppade måendenotiserna i 4.24.2). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
@@ -14,6 +15,6 @@
         android:fillType="evenOdd"
         android:pathData="M8,6.5 L16,6.5 C17.66,6.5 19,7.84 19,9.5 L19,19.5 C19,21.16 17.66,22.5 16,22.5 L8,22.5 C6.34,22.5 5,21.16 5,19.5 L5,9.5 C5,7.84 6.34,6.5 8,6.5 Z M8.5,10.2 L15.5,10.2 C15.94,10.2 16.3,10.56 16.3,11 C16.3,11.44 15.94,11.8 15.5,11.8 L8.5,11.8 C8.06,11.8 7.7,11.44 7.7,11 C7.7,10.56 8.06,10.2 8.5,10.2 Z M8.5,13.2 L12.5,13.2 C12.94,13.2 13.3,13.56 13.3,14 C13.3,14.44 12.94,14.8 12.5,14.8 L8.5,14.8 C8.06,14.8 7.7,14.44 7.7,14 C7.7,13.56 8.06,13.2 8.5,13.2 Z M8.31,19.9 L8.85,19.71 L9.41,19.42 L9.91,19.08 L10.35,18.71 L10.75,18.34 L11.11,17.99 L11.43,17.66 L11.73,17.39 L12,17.17 L12.21,17.04 L12.38,16.97 L12.53,16.95 L12.72,16.97 L12.95,17.02 L13.22,17.09 L13.54,17.18 L13.94,17.26 L14.43,17.26 L14.95,17.12 L15.45,16.85 L15.92,16.46 L16.36,15.95 L16.83,15.29 L17.31,14.49 L17.45,14.02 L17.33,13.54 L16.99,13.19 L16.52,13.05 L16.04,13.17 L15.69,13.51 L15.23,14.26 L14.86,14.78 L14.57,15.12 L14.36,15.3 L14.25,15.36 L14.2,15.37 L14.13,15.37 L13.98,15.33 L13.74,15.27 L13.4,15.17 L12.99,15.09 L12.47,15.05 L11.89,15.13 L11.36,15.34 L10.89,15.62 L10.49,15.95 L10.12,16.29 L9.77,16.64 L9.43,16.97 L9.09,17.29 L8.76,17.56 L8.43,17.79 L8.11,17.96 L7.69,18.1 L7.28,18.38 L7.07,18.82 L7.1,19.31 L7.38,19.72 L7.82,19.93 Z" />
     <path
-        android:fillColor="@color/notification_accent"
+        android:fillColor="@color/notification_dots"
         android:pathData="M5.8,1.5 C6.63,1.5 7.3,2.17 7.3,3 C7.3,3.83 6.63,4.5 5.8,4.5 C4.97,4.5 4.3,3.83 4.3,3 C4.3,2.17 4.97,1.5 5.8,1.5 Z M10,1.5 C10.83,1.5 11.5,2.17 11.5,3 C11.5,3.83 10.83,4.5 10,4.5 C9.17,4.5 8.5,3.83 8.5,3 C8.5,2.17 9.17,1.5 10,1.5 Z" />
 </vector>
