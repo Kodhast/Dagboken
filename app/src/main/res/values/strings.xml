@@ -517,16 +517,16 @@
     <string name="today_prn_days_in_row">dag %d i rad</string>
     <string name="today_prn_days_in_row_supporting">Dagar i rad · %1$d av %2$d</string>
     <string name="today_prn_days_in_row_description">%1$s, dag %2$d i rad, högst %3$d</string>
-    <string name="today_prn_pause">paus till %s</string>
-    <string name="today_prn_pause_supporting">Paus · till %s</string>
-    <string name="today_prn_pause_description">%1$s, paus till %2$s</string>
+    <string name="today_prn_pause">paus t.o.m. %s</string>
+    <string name="today_prn_pause_supporting">Paus · t.o.m. %s</string>
+    <string name="today_prn_pause_description">%1$s, paus till och med %2$s</string>
     <string name="today_cooldown_title">För tidigt</string>
     <string name="today_cooldown_message">Du bör vänta %1$sh %2$sm till för %3$s. Vill du ta ändå?</string>
     <string name="today_take_anyway">Ta ändå</string>
     <string name="today_days_in_row_title">Många dagar i rad</string>
     <string name="today_days_in_row_message">%1$s är tagen %2$d dagar i rad, och högst %3$d är inställt. Vill du ta ändå?</string>
     <string name="today_pause_title">Paus</string>
-    <string name="today_pause_message">Pausen för %1$s pågår till %2$s. Vill du ta ändå?</string>
+    <string name="today_pause_message">Pausen för %1$s pågår till och med %2$s. Vill du ta ändå?</string>
     <string name="today_logged_format">%s loggad</string>
     <string name="today_limit_reached_format">Högst %1$d doser per dag – gränsen är nådd för %2$s.</string>
     <!-- Idag: Mående, Din vecka, pågående sjukdom och 7-dagarstrenden (HEM-5, HEM-7, HEM-12, HEM-13, SCR-1, SCR-6) -->
@@ -660,7 +660,6 @@
     <string name="prn_max_days_in_row_label">högst dagar i rad</string>
     <string name="prn_max_days_in_row_help">0 = ingen gräns. Efter gränsen får du en varning, men dosen går att ta.</string>
     <string name="prn_days_value">%d d</string>
-    <string name="prn_no_days_limit">Ingen gräns</string>
     <string name="prn_pause_days">Paus efter gränsen</string>
     <string name="prn_pause_days_label">paus efter gränsen</string>
     <string name="prn_pause_days_help">Dagar utan dos efter en hel följd. 0 = ingen paus.</string>
@@ -758,7 +757,7 @@
     <string name="dose_slot_taken">Det finns redan en dos för den tidpunkten den dagen.</string>
     <string name="dose_not_saved">Dosen sparades inte – kylperioden eller dagens gräns hindrar den.</string>
     <string name="dose_days_in_row_notice">Dag %2$d i rad för %1$s – högst %3$d är inställt.</string>
-    <string name="dose_pause_notice">Pausen för %1$s pågår till %2$s vid den tiden.</string>
+    <string name="dose_pause_notice">Pausen för %1$s pågår till och med %2$s vid den tiden.</string>
     <string name="dose_cooldown_notice">För tidigt vid den tiden: %1$sh %2$sm kvar av kylperioden för %3$s.</string>
     <!-- Sjukdom från plusknappen och Idag (SJ-1, SJ-2, SJ-11) -->
     <string name="illness_new">Ny sjukdomsepisod</string>

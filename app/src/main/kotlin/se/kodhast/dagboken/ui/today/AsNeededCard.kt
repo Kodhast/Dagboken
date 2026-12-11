@@ -48,7 +48,7 @@ private class PrnMark(@param:DrawableRes val icon: Int, val chipText: String, va
 
 /**
  * FAV-13: markeringen för [availability] – klockikonen med "från 15:40" (kylperioden, "från i morgon 01:10" efter midnatt),
- * spärrikonen med "2 av 2 idag" (dagsgränsen) eller varningsikonen med "dag 11 i rad" eller "paus till 17 dec" (FAV-14) –
+ * spärrikonen med "2 av 2 idag" (dagsgränsen) eller varningsikonen med "dag 11 i rad" eller "paus t.o.m. 16 dec" (FAV-14) –
  * eller `null` när medicinen kan tas. Tiden visas i [zone], mot [today].
  */
 @Composable
@@ -83,7 +83,7 @@ private fun prnMark(availability: PrnAvailability?, today: LocalDate, zone: Time
     )
 
     is PrnAvailability.Pause -> {
-        val until = DateFormat.short(availability.until)
+        val until = DateFormat.short(availability.lastDay)
         PrnMark(
             UiR.drawable.ic_warning,
             stringResource(R.string.today_prn_pause, until),

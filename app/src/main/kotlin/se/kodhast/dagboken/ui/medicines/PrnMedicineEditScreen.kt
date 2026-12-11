@@ -191,7 +191,7 @@ fun PrnMedicineEditScreen(
                 { days -> change(null) { it.copy(maxDaysInRow = days) } },
                 stringResource(R.string.prn_max_days_in_row_label),
                 range = 0..maxOf(MAX_DAYS, m.maxDaysInRow),
-                valueText = { if (it <= 0) stringResource(R.string.prn_no_days_limit) else stringResource(R.string.prn_days_value, it) }
+                valueText = { if (it <= 0) stringResource(R.string.prn_no_limit) else stringResource(R.string.prn_days_value, it) }
             )
         }
         // FAV-14: pausen gäller bara efter en hel följd, så den visas först när gränsen är satt (värdet står kvar).

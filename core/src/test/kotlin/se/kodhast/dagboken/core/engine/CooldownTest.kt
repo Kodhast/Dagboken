@@ -212,16 +212,16 @@ class CooldownTest {
         assertNull(nezeril.copy(pauseDays = 0).daysInRowCheck(doses, day("2026-12-11")))
     }
 
-    @Test fun `paus efter en hel följd, till dagen efter pausen`() {
+    @Test fun `paus efter en hel följd, till och med pausens sista dag`() {
         val doses = daily("2026-11-27", 10) // 27 nov – 6 dec
-        assertEquals(PrnCheck.Pause(day("2026-12-17")), nezeril.daysInRowCheck(doses, day("2026-12-08")))
-        assertEquals(PrnCheck.Pause(day("2026-12-17")), nezeril.daysInRowCheck(doses, day("2026-12-16")))
+        assertEquals(PrnCheck.Pause(day("2026-12-16")), nezeril.daysInRowCheck(doses, day("2026-12-08")))
+        assertEquals(PrnCheck.Pause(day("2026-12-16")), nezeril.daysInRowCheck(doses, day("2026-12-16")))
         assertNull(nezeril.daysInRowCheck(doses, day("2026-12-17")))
     }
 
     @Test fun `en dos under pausen förlänger den inte`() {
         val doses = daily("2026-11-27", 10) + taken("2026-12-09T08:00")
-        assertEquals(PrnCheck.Pause(day("2026-12-17")), nezeril.daysInRowCheck(doses, day("2026-12-11")))
+        assertEquals(PrnCheck.Pause(day("2026-12-16")), nezeril.daysInRowCheck(doses, day("2026-12-11")))
     }
 
     @Test fun `ingen paus när följden aldrig nådde max eller pausen är 0`() {
@@ -247,7 +247,7 @@ class CooldownTest {
     @Test fun `läget innan man trycker visar dagar i rad och paus`() {
         val now = at("2026-12-11T09:00")
         assertEquals(PrnAvailability.DaysInRow(11, 10), nezeril.availabilityAt(daily("2026-12-01", 10), now, STOCKHOLM))
-        assertEquals(PrnAvailability.Pause(day("2026-12-17")), nezeril.availabilityAt(daily("2026-11-27", 10), now, STOCKHOLM))
+        assertEquals(PrnAvailability.Pause(day("2026-12-16")), nezeril.availabilityAt(daily("2026-11-27", 10), now, STOCKHOLM))
     }
 
     @Test fun `kontrollen läser följden och pausen bakåt`() {

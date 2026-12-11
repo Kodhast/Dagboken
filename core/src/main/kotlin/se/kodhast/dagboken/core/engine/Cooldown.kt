@@ -36,8 +36,8 @@ sealed interface PrnCheck {
     /** FAV-14: dosen blir dag [day] i rad, över gränsen [limit]. Användaren kan välja att ta dosen ändå. */
     data class DaysInRow(val day: Int, val limit: Int) : Confirmable
 
-    /** FAV-14: pausen efter en hel följd pågår till [until] (första dagen utan paus). Användaren kan välja att ta dosen ändå. */
-    data class Pause(val until: LocalDate) : Confirmable
+    /** FAV-14: pausen efter en hel följd pågår till och med [lastDay]. Användaren kan välja att ta dosen ändå. */
+    data class Pause(val lastDay: LocalDate) : Confirmable
 }
 
 /**
@@ -80,7 +80,7 @@ private fun Set<LocalDate>.runEndingOn(last: LocalDate): Int {
  * FAV-14: gränsen för dagar i rad på [date] – `null` när ingen gräns är satt eller den inte är passerad. Dagarna räknas
  * i kalenderdagar (dosens dag, som dagsgränsen). Är dagarna i rad före [date] redan [PrnMedicine.maxDaysInRow] blir en
  * dos dag max + 1 ([PrnCheck.DaysInRow]). Annars: slutade en följd på minst max dagar för färre än
- * [PrnMedicine.pauseDays] dagar sedan pågår pausen ([PrnCheck.Pause]); en dos under pausen förlänger den inte.
+ * [PrnMedicine.pauseDays] dagar sedan pågår pausen till och med slutdagen + pauseDays ([PrnCheck.Pause]); en dos under pausen förlänger den inte.
  */
 fun PrnMedicine.daysInRowCheck(doses: Iterable<Dose>, date: LocalDate): PrnCheck? {
     if (maxDaysInRow <= 0) return null
@@ -91,7 +91,7 @@ fun PrnMedicine.daysInRowCheck(doses: Iterable<Dose>, date: LocalDate): PrnCheck
     for (back in 1..pauseDays) {
         val end = date.minus(back, DateTimeUnit.DAY)
         val ended = end in days && end.plus(1, DateTimeUnit.DAY) !in days && end.plus(1, DateTimeUnit.DAY) < date
-        if (ended && days.runEndingOn(end) >= maxDaysInRow) return PrnCheck.Pause(end.plus(pauseDays + 1, DateTimeUnit.DAY))
+        if (ended && days.runEndingOn(end) >= maxDaysInRow) return PrnCheck.Pause(end.plus(pauseDays, DateTimeUnit.DAY))
     }
     return null
 }
@@ -148,8 +148,8 @@ sealed interface PrnAvailability {
     /** FAV-14: en dos nu blir dag [day] i rad, över gränsen [limit]. */
     data class DaysInRow(val day: Int, val limit: Int) : PrnAvailability
 
-    /** FAV-14: pausen pågår till [until]. */
-    data class Pause(val until: LocalDate) : PrnAvailability
+    /** FAV-14: pausen pågår till och med [lastDay]. */
+    data class Pause(val lastDay: LocalDate) : PrnAvailability
 }
 
 /**
@@ -161,7 +161,7 @@ fun PrnMedicine.availabilityAt(doses: Iterable<Dose>, now: Instant, zone: TimeZo
     is PrnCheck.Cooldown -> PrnAvailability.Cooldown(now + check.remaining)
     PrnCheck.DailyLimitReached -> PrnAvailability.DailyLimit(takenOn(doses, now.toLocalDateTime(zone).date), maxPerDay)
     is PrnCheck.DaysInRow -> PrnAvailability.DaysInRow(check.day, check.limit)
-    is PrnCheck.Pause -> PrnAvailability.Pause(check.until)
+    is PrnCheck.Pause -> PrnAvailability.Pause(check.lastDay)
 }
 
 /**

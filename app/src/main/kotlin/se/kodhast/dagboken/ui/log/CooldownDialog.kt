@@ -36,7 +36,7 @@ fun CooldownDialog(prompt: CooldownPrompt, onConfirm: () -> Unit, onDismiss: () 
             stringResource(R.string.today_days_in_row_message, name, check.day - 1, check.limit)
 
         is PrnCheck.Pause -> stringResource(R.string.today_pause_title) to
-            stringResource(R.string.today_pause_message, name, DateFormat.short(check.until))
+            stringResource(R.string.today_pause_message, name, DateFormat.short(check.lastDay))
     }
     ConfirmDialog(title, message, stringResource(R.string.today_take_anyway), onConfirm = onConfirm, onDismiss = onDismiss)
 }

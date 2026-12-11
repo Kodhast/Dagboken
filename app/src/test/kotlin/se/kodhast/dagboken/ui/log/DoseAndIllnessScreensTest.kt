@@ -211,7 +211,7 @@ class DoseAndIllnessScreensTest {
     }
 
     @Test
-    fun `i efterhand visar medicinen, kylperioden och dagsgränsen vid den valda tiden och frågar För tidigt (FAV-4, FAV-5, MED-16)`() {
+    fun `i efterhand visar medicinen, kylperioden, dagsgränsen och dagar i rad vid den valda tiden och frågar (FAV-4, FAV-5, FAV-14, MED-16)`() {
         var asNeeded by mutableStateOf(AsNeededState(alvedon, PrnCheck.Cooldown(80.minutes)))
         var confirmed = 0
         rule.setContent { DagbokenTheme { DoseEditScreen(form(later), {}, DoseMode.AS_NEEDED, zone, asNeeded) } }
@@ -223,6 +223,15 @@ class DoseAndIllnessScreensTest {
 
         asNeeded = AsNeededState(alvedon, PrnCheck.DailyLimitReached)
         rule.onNodeWithText("Högst 3 doser per dag – gränsen är nådd för Alvedon.").assertIsDisplayed()
+
+        asNeeded = AsNeededState(alvedon, PrnCheck.DaysInRow(11, 10))
+        rule.onNodeWithText("Dag 11 i rad för Alvedon – högst 10 är inställt.").assertIsDisplayed()
+
+        asNeeded = AsNeededState(alvedon, PrnCheck.Pause(LocalDate(2026, 10, 10)))
+        rule.onNodeWithText("Pausen för Alvedon pågår till och med 10 okt vid den tiden.").assertIsDisplayed()
+
+        asNeeded = AsNeededState(alvedon, PrnCheck.DaysInRow(11, 10), CooldownPrompt(alvedon, PrnCheck.DaysInRow(11, 10)))
+        rule.onNodeWithText("Alvedon är tagen 10 dagar i rad, och högst 10 är inställt. Vill du ta ändå?").assertIsDisplayed()
 
         asNeeded = AsNeededState(alvedon, PrnCheck.Cooldown(80.minutes), CooldownPrompt(alvedon, 80.minutes), onConfirmCooldown = { confirmed++ })
         rule.onNodeWithText("Du bör vänta 1h 20m till för Alvedon. Vill du ta ändå?").assertIsDisplayed()

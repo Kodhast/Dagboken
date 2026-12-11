@@ -557,7 +557,7 @@ class TodayScreenTest {
     fun `över max dagar i rad och under pausen markeras chipet och raden i Fler (FAV-14)`() {
         show(daysMarked())
         rule.onNodeWithText("Nezeril 0,5 mg/ml").performScrollTo().assertState("Nezeril 0,5 mg/ml, dag 11 i rad, högst 10")
-        rule.onNodeWithText("Otrivin 1 mg/ml").performScrollTo().assertState("Otrivin 1 mg/ml, paus till 10 okt")
+        rule.onNodeWithText("Otrivin 1 mg/ml").performScrollTo().assertState("Otrivin 1 mg/ml, paus till och med 10 okt")
         rule.onNodeWithText("Fler (1)").performScrollTo().performClick()
         rule.onNodeWithText("Dagar i rad · 12 av 10").assertIsDisplayed()
     }
@@ -583,7 +583,7 @@ class TodayScreenTest {
         val nezeril = PrnMedicine("n", "Nezeril", "1", "sprut", maxDaysInRow = 10, pauseDays = 10)
         show(cooldown = CooldownPrompt(nezeril, PrnCheck.Pause(LocalDate(2026, 10, 10))))
         rule.onNodeWithText("Paus").assertIsDisplayed()
-        rule.onNodeWithText("Pausen för Nezeril pågår till 10 okt. Vill du ta ändå?").assertIsDisplayed()
+        rule.onNodeWithText("Pausen för Nezeril pågår till och med 10 okt. Vill du ta ändå?").assertIsDisplayed()
     }
 
     @Test

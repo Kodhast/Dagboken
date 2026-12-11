@@ -423,25 +423,13 @@ private fun DoseFields(form: EntryForm<Dose>, error: (String) -> String?) {
 @Composable
 private fun AsNeededNotice(asNeeded: AsNeededState) {
     val medicine = asNeeded.medicine ?: return
-    when (val check = asNeeded.check) {
-        is PrnCheck.Cooldown -> NoticeBanner(cooldownText(R.string.dose_cooldown_notice, medicine.displayName, check), UiR.drawable.ic_clock, onClick = null, tone = Tone.Warning)
-
-        is PrnCheck.DaysInRow -> NoticeBanner(
-            stringResource(R.string.dose_days_in_row_notice, medicine.displayName, check.day, check.limit),
-            UiR.drawable.ic_warning,
-            onClick = null,
-            tone = Tone.Warning
-        )
-
-        is PrnCheck.Pause -> NoticeBanner(
-            stringResource(R.string.dose_pause_notice, medicine.displayName, DateFormat.short(check.until)),
-            UiR.drawable.ic_warning,
-            onClick = null,
-            tone = Tone.Warning
-        )
-
-        PrnCheck.DailyLimitReached -> NoticeBanner(stringResource(R.string.today_limit_reached_format, medicine.maxPerDay, medicine.displayName), UiR.drawable.ic_info, onClick = null, tone = Tone.Warning)
-
-        PrnCheck.Allowed, null -> Unit
+    val name = medicine.displayName
+    val (text, icon) = when (val check = asNeeded.check) {
+        is PrnCheck.Cooldown -> cooldownText(R.string.dose_cooldown_notice, name, check) to UiR.drawable.ic_clock
+        is PrnCheck.DaysInRow -> stringResource(R.string.dose_days_in_row_notice, name, check.day, check.limit) to UiR.drawable.ic_warning
+        is PrnCheck.Pause -> stringResource(R.string.dose_pause_notice, name, DateFormat.short(check.lastDay)) to UiR.drawable.ic_warning
+        PrnCheck.DailyLimitReached -> stringResource(R.string.today_limit_reached_format, medicine.maxPerDay, name) to UiR.drawable.ic_info
+        PrnCheck.Allowed, null -> return
     }
+    NoticeBanner(text, icon, onClick = null, tone = Tone.Warning)
 }
