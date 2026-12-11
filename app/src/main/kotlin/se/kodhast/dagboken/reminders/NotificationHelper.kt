@@ -11,6 +11,8 @@ import androidx.annotation.VisibleForTesting
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.drawable.IconCompat
+import androidx.core.graphics.drawable.toBitmap
 import androidx.core.os.bundleOf
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
@@ -192,17 +194,29 @@ class NotificationHelper @Inject constructor(@ApplicationContext private val con
     fun cancelAll() = manager.cancelAll()
 
     /**
+     * Bladet som färgad bitmapp, inte som vektor: systemet antar att en vektorikon är en enfärgad siluett och färgar den
+     * alltid vit i statusraden, medan en bitmapp med egna färger kan visas i färg av One UI (som ICA:s ikon). Ritas vid
+     * varje notis, så att färgen följer ljust och mörkt läge (NOT-1).
+     */
+    private fun smallIcon(): IconCompat {
+        val px = (ICON_DP * context.resources.displayMetrics.density).toInt()
+        val drawable = checkNotNull(ContextCompat.getDrawable(context, R.drawable.ic_notification))
+        return IconCompat.createWithBitmap(drawable.toBitmap(px, px))
+    }
+
+    /**
      * Gemensamt för alla notiser: kanal, privat på låsskärmen med en offentlig version utan innehåll, och samma ikon –
      * "Bladet" ([R.drawable.ic_notification]) – i notisfärgen: teal i ljust läge, solgul i mörkt (NOT-1).
      */
     private fun builder(channel: String, publicTitle: Int): NotificationCompat.Builder {
+        val icon = smallIcon()
         val public = NotificationCompat.Builder(context, channel)
-            .setSmallIcon(R.drawable.ic_notification)
+            .setSmallIcon(icon)
             .setContentTitle(context.getString(publicTitle))
             .setContentText(context.getString(R.string.notification_public_text))
             .build()
         return NotificationCompat.Builder(context, channel)
-            .setSmallIcon(R.drawable.ic_notification)
+            .setSmallIcon(icon)
             .setColor(ContextCompat.getColor(context, R.color.notification_accent))
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
@@ -270,6 +284,9 @@ class NotificationHelper @Inject constructor(@ApplicationContext private val con
     private fun moodId(occasion: Occasion) = NOTIFICATION_MOOD_BASE + occasion.ordinal
 
     companion object {
+        /** Statusradens ikonstorlek; bitmappen ritas i den storleken i skärmens täthet. */
+        private const val ICON_DP = 24
+
         /**
          * NOT-22: antalet påminnelser i gruppen. `notify` och `cancel` är asynkrona i systemet, så [shown] (systemets
          * aktiva notiser i gruppen) saknar ofta den nyss postade och har kvar den nyss stängda – därför räknas de in
