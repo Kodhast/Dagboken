@@ -15,6 +15,9 @@
          i statusraden. Ljust läge: temats primary (teal). values-night: solgul, som syns mot mörk bakgrund.
          AppIconTest håller dem lika med temat. -->
     <color name="notification_accent">#0B6E66</color>
+    <!-- Kodhästs två prickar i notisikonen (NOT-1): solgul (temats secondary) mot det teal arket; values-night teal
+         (det mörka temats primary) mot det solgula. AppIconTest håller dem lika med temat. -->
+    <color name="notification_dots">#F5B631</color>
 
     <!-- Kodhästs ordmärke på startskärmen (NFR-5, android-ui:s kodhast_branding): ersätter bibliotekets
          färger med temats onSurfaceVariant (texten) och primary (prickarna). AppIconTest håller dem lika. -->

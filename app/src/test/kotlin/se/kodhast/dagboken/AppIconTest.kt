@@ -64,6 +64,17 @@ class AppIconTest {
     }
 
     @Test
+    fun `notisikonens prickar är temats solgula i ljust läge (NOT-1)`() {
+        assertEquals(AppColors.light.secondary.toArgb(), context.getColor(R.color.notification_dots))
+    }
+
+    @Test
+    @Config(qualifiers = "night")
+    fun `notisikonens prickar är det mörka temats teal i mörkt läge (NOT-1)`() {
+        assertEquals(AppColors.dark.primary.toArgb(), context.getColor(R.color.notification_dots))
+    }
+
+    @Test
     fun `fönstrets och startskärmens bakgrund är temats – en källa (NFR-5)`() {
         assertEquals(AppColors.light.background.toArgb(), context.getColor(R.color.window_background))
     }

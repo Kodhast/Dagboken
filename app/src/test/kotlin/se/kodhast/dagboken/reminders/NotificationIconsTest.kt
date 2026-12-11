@@ -58,9 +58,9 @@ class NotificationIconsTest {
 
     /**
      * Postar en notis och läser dess ikon: den ska vara en bitmapp (en vektorikon antas vara en siluett och färgas
-     * alltid vit i statusraden). Svaret är den vanligaste helt täckande färgen (kanterna är kantutjämnade).
+     * alltid vit i statusraden). Svaret är de helt täckande färgerna, den vanligaste först (kanterna är kantutjämnade).
      */
-    private fun iconColor(): Int {
+    private fun iconColors(): List<Int> {
         shadowOf(context).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
         helper.createChannels()
         helper.postMoodReminder(Occasion.LUNCH)
@@ -69,17 +69,20 @@ class NotificationIconsTest {
         val bitmap = drawable.bitmap
         val pixels = IntArray(bitmap.width * bitmap.height)
         bitmap.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
-        return pixels.filter { it ushr 24 == 0xFF }.groupingBy { it }.eachCount().maxBy { it.value }.key
+        return pixels.filter { it ushr 24 == 0xFF }.groupingBy { it }.eachCount().entries.sortedByDescending { it.value }.map { it.key }
+    }
+
+    /** Arket i notisfärgen och Kodhästs prickar i sin egen färg – samma kontroll i ljust och mörkt läge. */
+    private fun assertSheetAndDots() {
+        val colors = iconColors()
+        assertEquals(context.getColor(R.color.notification_accent), colors.first())
+        assertTrue(context.getColor(R.color.notification_dots) in colors, "prickarna ska ha sin egen färg")
     }
 
     @Test
-    fun `notisikonen är en bitmapp i notisfärgen för One UIs färgade statusrad (NOT-1)`() {
-        assertEquals(context.getColor(R.color.notification_accent), iconColor())
-    }
+    fun `notisikonen är en bitmapp – teal ark med solgula prickar (NOT-1)`() = assertSheetAndDots()
 
     @Test
     @Config(qualifiers = "night")
-    fun `notisikonen i mörkt läge är solgul (NOT-1)`() {
-        assertEquals(context.getColor(R.color.notification_accent), iconColor())
-    }
+    fun `notisikonen i mörkt läge – solgult ark med teal prickar (NOT-1)`() = assertSheetAndDots()
 }
