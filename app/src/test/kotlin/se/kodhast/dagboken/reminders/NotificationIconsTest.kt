@@ -2,8 +2,8 @@ package se.kodhast.dagboken.reminders
 
 import android.Manifest
 import android.app.NotificationManager
-import android.graphics.Bitmap
-import android.graphics.Canvas
+import android.graphics.drawable.BitmapDrawable
+import android.graphics.drawable.Icon
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import kotlinx.datetime.LocalDate
@@ -49,24 +49,31 @@ class NotificationIconsTest {
         val failed = posted.flatMap { n ->
             val icons = listOf(n.smallIcon) + n.actions.orEmpty().mapNotNull { it.getIcon() }
             icons.mapNotNull { icon ->
-                val name = context.resources.getResourceEntryName(icon.resId)
+                val name = if (icon.type == Icon.TYPE_RESOURCE) context.resources.getResourceEntryName(icon.resId) else "smallIcon"
                 name.takeIf { runCatching { icon.loadDrawable(context) }.getOrNull() == null }
             }
         }.distinct()
         assertTrue(failed.isEmpty(), "Notisikoner som plattformen inte kan rita: $failed")
     }
 
-    /** Ritar notisikonen i 48 × 48 och läser en punkt mitt i arkets högra kant (inte i en urstansning). */
+    /**
+     * Postar en notis och läser dess ikon: den ska vara en bitmapp (en vektorikon antas vara en siluett och färgas
+     * alltid vit i statusraden). Svaret är den vanligaste helt täckande färgen (kanterna är kantutjämnade).
+     */
     private fun iconColor(): Int {
-        val drawable = checkNotNull(context.getDrawable(R.drawable.ic_notification))
-        val bitmap = Bitmap.createBitmap(48, 48, Bitmap.Config.ARGB_8888)
-        drawable.setBounds(0, 0, 48, 48)
-        drawable.draw(Canvas(bitmap))
-        return bitmap.getPixel(36, 18)
+        shadowOf(context).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
+        helper.createChannels()
+        helper.postMoodReminder(Occasion.LUNCH)
+        val drawable = checkNotNull(shadowOf(manager).allNotifications.single().smallIcon.loadDrawable(context))
+        assertTrue(drawable is BitmapDrawable, "notisikonen ska vara en bitmapp, inte en vektor")
+        val bitmap = drawable.bitmap
+        val pixels = IntArray(bitmap.width * bitmap.height)
+        bitmap.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
+        return pixels.filter { it ushr 24 == 0xFF }.groupingBy { it }.eachCount().maxBy { it.value }.key
     }
 
     @Test
-    fun `notisikonen är själv ritad i notisfärgen för One UIs färgade statusrad (NOT-1)`() {
+    fun `notisikonen är en bitmapp i notisfärgen för One UIs färgade statusrad (NOT-1)`() {
         assertEquals(context.getColor(R.color.notification_accent), iconColor())
     }
 

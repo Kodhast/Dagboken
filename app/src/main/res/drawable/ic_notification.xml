@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Notisikonen (NOT-1): appikonen "Bladet" (DSN-7) som siluett – arket med textraderna och trendkurvan
-     urstansade (evenOdd) och Kodhästs två prickar ovanför. Android använder bara formen och färgar den med
-     notisens färg (@color/notification_accent). Formen är ändå ritad i samma färg: One UI med färgade
-     notisikoner visar ikonens egna färger i statusraden, inte notisens färg (4.28.x visade vit). Bara M, L, C och Z: plattformens vektortolk ritar notisikoner,
+     urstansade (evenOdd) och Kodhästs två prickar ovanför, ritad i notisfärgen (@color/notification_accent).
+     NotificationHelper skickar den som bitmapp: en vektorikon antas vara en siluett och färgas vit i statusraden,
+     en färgad bitmapp kan One UI visa i färg (4.30.2, obekräftat på telefon). Bara M, L, C och Z: plattformens vektortolk ritar notisikoner,
      och NotificationIconsTest läser dem med den (bågflaggor stoppade måendenotiserna i 4.24.2). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"

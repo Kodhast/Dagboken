@@ -3,6 +3,7 @@ package se.kodhast.dagboken.reminders
 import android.Manifest
 import android.app.Notification
 import android.app.NotificationManager
+import android.graphics.drawable.Icon
 import androidx.core.app.NotificationCompat
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -193,8 +194,8 @@ class NotificationHelperTest {
         val notifications = posted()
         assertEquals(4, notifications.size)
         for (notification in notifications) {
-            assertEquals(R.drawable.ic_notification, notification.smallIcon.resId)
-            assertEquals(R.drawable.ic_notification, checkNotNull(notification.publicVersion).smallIcon.resId)
+            assertEquals(Icon.TYPE_BITMAP, notification.smallIcon.type)
+            assertEquals(Icon.TYPE_BITMAP, checkNotNull(notification.publicVersion).smallIcon.type)
             assertEquals(context.getColor(R.color.notification_accent), notification.color)
         }
     }
@@ -210,7 +211,7 @@ class NotificationHelperTest {
         assertEquals(1, posted().map { it.group }.distinct().size)
         assertEquals(posted().first().group, summary.group)
         assertEquals(NotificationCompat.GROUP_ALERT_CHILDREN, NotificationCompat.getGroupAlertBehavior(summary))
-        assertEquals(R.drawable.ic_notification, summary.smallIcon.resId)
+        assertEquals(Icon.TYPE_BITMAP, summary.smallIcon.type)
         assertFalse("Levaxin" in summary.text() || "Levaxin" in checkNotNull(summary.publicVersion).text())
         assertEquals(ReminderLaunch.Today, ReminderLaunch.from(shadowOf(summary.contentIntent).savedIntent))
     }
