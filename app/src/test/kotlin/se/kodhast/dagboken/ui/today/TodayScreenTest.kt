@@ -13,6 +13,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertContentDescriptionEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
@@ -171,6 +172,7 @@ class TodayScreenTest {
         choices: AsNeededChoices = asNeededChoices(listOf(alvedon, imigran, loratadin), listOf(levaxin, betapred), today),
         unavailable: Map<String, PrnAvailability> = emptyMap(),
         takenToday: Map<String, Instant> = emptyMap(),
+        daysInRow: Map<String, Int> = emptyMap(),
         projectedIds: Set<String> = emptySet(),
         dosesPending: Boolean = false,
         dosesOffline: Boolean = false
@@ -190,6 +192,7 @@ class TodayScreenTest {
         choices = choices,
         unavailable = unavailable.toImmutableMap(),
         takenToday = takenToday.toImmutableMap(),
+        daysInRow = daysInRow.toImmutableMap(),
         projectedIds = projectedIds.toImmutableSet(),
         dosesPending = dosesPending,
         dosesOffline = dosesOffline,
@@ -565,6 +568,29 @@ class TodayScreenTest {
     @Test
     fun `skärmdump - vid behov över max dagar i rad och under paus`() = rule.captureScreenLightAndDark("Today_vid_behov_dagar_i_rad", open = { onNodeWithText("Fler (1)").performScrollTo().clickWithoutRipple() }) {
         TodayScreen(DetailUiState.Content(daysMarked().copy(collapsed = persistentSetOf(TodayCard.MEDICINES))), {}, {})
+    }
+
+    /** FAV-14: räknaren före gränsen – ett chip med 7/10 och en rad i "Fler" med 3 av 10. */
+    private fun daysCounted(): TodayContent {
+        val nezeril = PrnMedicine("n", "Nezeril", strength = "0,5 mg/ml", favorite = true, maxDaysInRow = 10)
+        val xylo = PrnMedicine("x", "Xylometazolin", "1", "sprut", maxDaysInRow = 10)
+        return content(
+            choices = asNeededChoices(listOf(nezeril, alvedon, xylo), emptyList(), today),
+            daysInRow = mapOf(nezeril.id to 7, xylo.id to 3)
+        )
+    }
+
+    @Test
+    fun `före gränsen visar chipet och raden i Fler en diskret räknare (FAV-14)`() {
+        show(daysCounted())
+        rule.onNodeWithText("Nezeril 0,5 mg/ml").performScrollTo().assertContentDescriptionEquals("dag 7 av 10 i rad")
+        rule.onNodeWithText("Fler (1)").performScrollTo().performClick()
+        rule.onNodeWithText("Dagar i rad · 3 av 10").assertIsDisplayed()
+    }
+
+    @Test
+    fun `skärmdump - vid behov med räknare före gränsen`() = rule.captureScreenLightAndDark("Today_vid_behov_raknare", open = { onNodeWithText("Fler (1)").performScrollTo().clickWithoutRipple() }) {
+        TodayScreen(DetailUiState.Content(daysCounted().copy(collapsed = persistentSetOf(TodayCard.MEDICINES))), {}, {})
     }
 
     @Test
