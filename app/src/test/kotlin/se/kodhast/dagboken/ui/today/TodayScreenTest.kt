@@ -76,6 +76,7 @@ import se.kodhast.dagboken.core.engine.FeelingEntry
 import se.kodhast.dagboken.core.engine.OTHER_SYMPTOM_ID
 import se.kodhast.dagboken.core.engine.OngoingIllness
 import se.kodhast.dagboken.core.engine.PrnAvailability
+import se.kodhast.dagboken.core.engine.PrnCheck
 import se.kodhast.dagboken.core.engine.WeekSummary
 import se.kodhast.dagboken.core.engine.asNeededChoices
 import se.kodhast.dagboken.core.engine.computeFeelingStats
@@ -535,6 +536,54 @@ class TodayScreenTest {
         rule.onNodeWithText("Du bör vänta 1h 50m till för Alvedon. Vill du ta ändå?").assertIsDisplayed()
         rule.onNodeWithText("Ta ändå").performClick()
         assertEquals(TodayEvent.ConfirmCooldown, events.last())
+    }
+
+    /** FAV-14: över max dagar i rad och under pausen – två chips och en rad i "Fler". */
+    private fun daysMarked(): TodayContent {
+        val nezeril = PrnMedicine("n", "Nezeril", strength = "0,5 mg/ml", favorite = true, maxDaysInRow = 10, pauseDays = 10)
+        val otrivin = PrnMedicine("o", "Otrivin", strength = "1 mg/ml", favorite = true, maxDaysInRow = 10, pauseDays = 10)
+        val xylo = PrnMedicine("x", "Xylometazolin", "1", "sprut", maxDaysInRow = 10)
+        return content(
+            choices = asNeededChoices(listOf(nezeril, otrivin, xylo), emptyList(), today),
+            unavailable = mapOf(
+                nezeril.id to PrnAvailability.DaysInRow(11, 10),
+                otrivin.id to PrnAvailability.Pause(LocalDate(2026, 10, 10)),
+                xylo.id to PrnAvailability.DaysInRow(12, 10)
+            )
+        )
+    }
+
+    @Test
+    fun `över max dagar i rad och under pausen markeras chipet och raden i Fler (FAV-14)`() {
+        show(daysMarked())
+        rule.onNodeWithText("Nezeril 0,5 mg/ml").performScrollTo().assertState("Nezeril 0,5 mg/ml, dag 11 i rad, högst 10")
+        rule.onNodeWithText("Otrivin 1 mg/ml").performScrollTo().assertState("Otrivin 1 mg/ml, paus till och med 10 okt")
+        rule.onNodeWithText("Fler (1)").performScrollTo().performClick()
+        rule.onNodeWithText("Dagar i rad · 12 av 10").assertIsDisplayed()
+    }
+
+    @Test
+    fun `skärmdump - vid behov över max dagar i rad och under paus`() = rule.captureScreenLightAndDark("Today_vid_behov_dagar_i_rad", open = { onNodeWithText("Fler (1)").performScrollTo().clickWithoutRipple() }) {
+        TodayScreen(DetailUiState.Content(daysMarked().copy(collapsed = persistentSetOf(TodayCard.MEDICINES))), {}, {})
+    }
+
+    @Test
+    fun `över max dagar i rad och under pausen frågar med Ta ändå (FAV-14)`() {
+        val events = mutableListOf<TodayEvent>()
+        val nezeril = PrnMedicine("n", "Nezeril", "1", "sprut", maxDaysInRow = 10, pauseDays = 10)
+        show(cooldown = CooldownPrompt(nezeril, PrnCheck.DaysInRow(11, 10)), onEvent = { events += it })
+        rule.onNodeWithText("Många dagar i rad").assertIsDisplayed()
+        rule.onNodeWithText("Nezeril är tagen 10 dagar i rad, och högst 10 är inställt. Vill du ta ändå?").assertIsDisplayed()
+        rule.onNodeWithText("Ta ändå").performClick()
+        assertEquals(TodayEvent.ConfirmCooldown, events.last())
+    }
+
+    @Test
+    fun `under pausen visar frågan när pausen slutar (FAV-14)`() {
+        val nezeril = PrnMedicine("n", "Nezeril", "1", "sprut", maxDaysInRow = 10, pauseDays = 10)
+        show(cooldown = CooldownPrompt(nezeril, PrnCheck.Pause(LocalDate(2026, 10, 10))))
+        rule.onNodeWithText("Paus").assertIsDisplayed()
+        rule.onNodeWithText("Pausen för Nezeril pågår till och med 10 okt. Vill du ta ändå?").assertIsDisplayed()
     }
 
     @Test

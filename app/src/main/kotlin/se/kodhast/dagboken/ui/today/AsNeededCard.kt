@@ -47,8 +47,9 @@ import se.kodhast.ui.theme.Tone
 private class PrnMark(@param:DrawableRes val icon: Int, val chipText: String, val supporting: String, @param:StringRes val description: Int, val args: List<Any>)
 
 /**
- * FAV-13: markeringen för [availability] – klockikonen med "från 15:40" (kylperioden, "från i morgon 01:10" efter midnatt)
- * eller spärrikonen med "2 av 2 idag" (dagsgränsen) – eller `null` när medicinen kan tas. Tiden visas i [zone], mot [today].
+ * FAV-13: markeringen för [availability] – klockikonen med "från 15:40" (kylperioden, "från i morgon 01:10" efter midnatt),
+ * spärrikonen med "2 av 2 idag" (dagsgränsen) eller varningsikonen med "dag 11 i rad" eller "paus t.o.m. 16 dec" (FAV-14) –
+ * eller `null` när medicinen kan tas. Tiden visas i [zone], mot [today].
  */
 @Composable
 private fun prnMark(availability: PrnAvailability?, today: LocalDate, zone: TimeZone): PrnMark? = when (availability) {
@@ -70,6 +71,25 @@ private fun prnMark(availability: PrnAvailability?, today: LocalDate, zone: Time
             stringResource(R.string.today_prn_limit_supporting, availability.taken, availability.limit),
             R.string.today_prn_limit_description,
             listOf(availability.taken, availability.limit)
+        )
+    }
+
+    is PrnAvailability.DaysInRow -> PrnMark(
+        UiR.drawable.ic_warning,
+        stringResource(R.string.today_prn_days_in_row, availability.day),
+        stringResource(R.string.today_prn_days_in_row_supporting, availability.day, availability.limit),
+        R.string.today_prn_days_in_row_description,
+        listOf(availability.day, availability.limit)
+    )
+
+    is PrnAvailability.Pause -> {
+        val until = DateFormat.short(availability.lastDay)
+        PrnMark(
+            UiR.drawable.ic_warning,
+            stringResource(R.string.today_prn_pause, until),
+            stringResource(R.string.today_prn_pause_supporting, until),
+            R.string.today_prn_pause_description,
+            listOf(until)
         )
     }
 }

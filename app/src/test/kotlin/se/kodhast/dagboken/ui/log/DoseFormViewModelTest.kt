@@ -167,6 +167,28 @@ class DoseFormViewModelTest {
     }
 
     @Test
+    fun `över max dagar i rad vid den valda dagen frågar, och Ta ändå sparar (FAV-14, MED-16)`() = runTest(main.dispatcher) {
+        val limited = alvedon.copy(minHoursBetween = 0, maxDaysInRow = 2)
+        factory.prnMedicines().upsert(limited).getOrThrow()
+        factory.doses().upsert(taken("d1", LocalDate(2026, 10, 3), 9)).getOrThrow()
+        factory.doses().upsert(taken("d2", LocalDate(2026, 10, 4), 9)).getOrThrow()
+        val vm = form(prnId = limited.id, date = yesterday)
+        assertEquals(PrnCheck.DaysInRow(3, 2), vm.check.value)
+        assertTrue(vm.editor.state.value.canSave, "gränsen går att bekräfta bort")
+
+        vm.form.onEvent(EntryEditEvent.Save)
+        assertEquals(CooldownPrompt(limited, PrnCheck.DaysInRow(3, 2)), vm.cooldown.value)
+        assertEquals(2, factory.doses().getAll().getOrThrow().size, "inget sparas förrän det bekräftats")
+
+        vm.editor.state.test {
+            vm.confirmCooldown()
+            awaitDone(vm.editor)
+            cancelAndIgnoreRemainingEvents()
+        }
+        assertEquals(3, factory.doses().getAll().getOrThrow().size)
+    }
+
+    @Test
     fun `Ta ändå gäller bara den tiden – ett misslyckat sparande eller en ny tid frågar igen (FAV-4)`() = runTest(main.dispatcher) {
         factory.prnMedicines().upsert(alvedon).getOrThrow()
         factory.doses().upsert(taken("tidigare", yesterday, 20)).getOrThrow()

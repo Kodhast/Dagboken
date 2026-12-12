@@ -287,6 +287,8 @@ object DocumentRules {
             "minHoursBetween" to Check.Min(0),
             "dispensingTime" to Check.ShortText,
             "maxPerDay" to Check.Min(0),
+            "maxDaysInRow" to Check.Min(0),
+            "pauseDays" to Check.Min(0),
             "favorite" to Check.BoolField
         ),
         CollectionNames.DOSES to ENTRY + mapOf(

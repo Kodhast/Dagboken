@@ -48,6 +48,9 @@ object PrnField {
 private const val MAX_HOURS = 24
 private const val MAX_PER_DAY = 10
 
+/** FAV-14: högst dagar i rad och paus, i dagar. */
+private const val MAX_DAYS = 30
+
 /** En ny vid behov-medicin: mg, minst 4 h mellan doser och ingen dagsgräns – som 3.x. */
 fun newPrnMedicine() = PrnMedicine(id = "", unit = MEDICINE_UNITS.first())
 
@@ -181,6 +184,27 @@ fun PrnMedicineEditScreen(
                 range = 0..maxOf(MAX_PER_DAY, m.maxPerDay),
                 valueText = { if (it <= 0) stringResource(R.string.prn_unlimited) else it.toString() }
             )
+        }
+        LabeledGroup(stringResource(R.string.prn_max_days_in_row), helper = stringResource(R.string.prn_max_days_in_row_help)) {
+            QuantityStepper(
+                m.maxDaysInRow,
+                { days -> change(null) { it.copy(maxDaysInRow = days) } },
+                stringResource(R.string.prn_max_days_in_row_label),
+                range = 0..maxOf(MAX_DAYS, m.maxDaysInRow),
+                valueText = { if (it <= 0) stringResource(R.string.prn_no_limit) else stringResource(R.string.prn_days_value, it) }
+            )
+        }
+        // FAV-14: pausen gäller bara efter en hel följd, så den visas först när gränsen är satt (värdet står kvar).
+        if (m.maxDaysInRow > 0) {
+            LabeledGroup(stringResource(R.string.prn_pause_days), helper = stringResource(R.string.prn_pause_days_help)) {
+                QuantityStepper(
+                    m.pauseDays,
+                    { days -> change(null) { it.copy(pauseDays = days) } },
+                    stringResource(R.string.prn_pause_days_label),
+                    range = 0..maxOf(MAX_DAYS, m.pauseDays),
+                    valueText = { if (it <= 0) stringResource(R.string.prn_no_pause) else stringResource(R.string.prn_days_value, it) }
+                )
+            }
         }
         NoteCard(m.note, { note -> change(null) { it.copy(note = note) } }, maxLength = TextLimits.LONG)
     }

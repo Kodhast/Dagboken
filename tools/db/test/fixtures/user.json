@@ -92,7 +92,7 @@
       "path": "users/uid-test/prnMedicines/a7b8c9d0-e1f2-4a3b-8c4d-5e6f7a8b9c0d",
       "data": {
         "name": "Alvedon", "strength": "500 mg", "form": "capsule", "dose": "500", "unit": "mg", "slot": "night", "minHoursBetween": 6,
-        "dispensingTime": "30 min", "maxPerDay": 4, "favorite": true, "note": "Max 3 g per dygn"
+        "dispensingTime": "30 min", "maxPerDay": 4, "maxDaysInRow": 10, "pauseDays": 10, "favorite": true, "note": "Max 3 g per dygn"
       }
     },
     {

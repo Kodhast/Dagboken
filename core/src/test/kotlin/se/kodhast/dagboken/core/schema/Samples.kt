@@ -95,7 +95,7 @@ object Samples {
 
     val prnMedicine = PrnMedicine(
         id = "alvedon", name = "Alvedon", strength = "500 mg", form = MedicineForm.CAPSULE, dose = "500", unit = "mg", slot = Slot.NIGHT, minHoursBetween = 6,
-        dispensingTime = "30 min", maxPerDay = 4, favorite = true, note = "Max 3 g per dygn"
+        dispensingTime = "30 min", maxPerDay = 4, maxDaysInRow = 10, pauseDays = 10, favorite = true, note = "Max 3 g per dygn"
     )
 
     val dose = Dose(
