@@ -69,28 +69,54 @@ fun PrnMedicine.takenOn(doses: Iterable<Dose>, date: LocalDate): Int = doses.cou
 /** FAV-14: dagarna med minst en tagen dos av den här medicinen ([isTakenDoseOf]). */
 private fun PrnMedicine.doseDays(doses: Iterable<Dose>): Set<LocalDate> = doses.filter(::isTakenDoseOf).mapNotNullTo(HashSet()) { it.date }
 
-/** FAV-14: antal dagar i följd med dos som slutar på [last] (0 om [last] saknar dos). */
+/** FAV-14: dagar utan dos som inte bryter en följd – en kort lucka räknas inte som vila för slemhinnan. */
+const val MAX_GAP_DAYS = 2
+
+/** FAV-14: den senaste dosdagen i [from] eller upp till [MAX_GAP_DAYS] dagar före – `null` om luckan är längre. */
+private fun Set<LocalDate>.latestWithinGap(from: LocalDate): LocalDate? = (0..MAX_GAP_DAYS).map { from.minus(it, DateTimeUnit.DAY) }.firstOrNull { it in this }
+
+/**
+ * FAV-14: antalet dosdagar i följden som slutar på [last] (0 om [last] saknar dos). Högst [MAX_GAP_DAYS] dagar utan dos
+ * mellan två dosdagar bryter inte följden; luckdagarna räknas inte.
+ */
 private fun Set<LocalDate>.runEndingOn(last: LocalDate): Int {
     var n = 0
-    while (last.minus(n, DateTimeUnit.DAY) in this) n++
+    var day: LocalDate? = last.takeIf { it in this }
+    while (day != null) {
+        n++
+        day = latestWithinGap(day.minus(1, DateTimeUnit.DAY))
+    }
     return n
 }
 
 /**
+ * FAV-14: antalet dosdagar i den pågående följden på [date], [date] medräknad om den har en dos – 0 utan gräns eller
+ * följd. Räknaren före gränsen ("7/10").
+ */
+fun PrnMedicine.daysInRowOn(doses: Iterable<Dose>, date: LocalDate): Int {
+    if (maxDaysInRow <= 0) return 0
+    val days = doseDays(doses)
+    return days.latestWithinGap(date)?.let(days::runEndingOn) ?: 0
+}
+
+/**
  * FAV-14: gränsen för dagar i rad på [date] – `null` när ingen gräns är satt eller den inte är passerad. Dagarna räknas
- * i kalenderdagar (dosens dag, som dagsgränsen). Är dagarna i rad före [date] redan [PrnMedicine.maxDaysInRow] blir en
- * dos dag max + 1 ([PrnCheck.DaysInRow]). Annars: slutade en följd på minst max dagar för färre än
- * [PrnMedicine.pauseDays] dagar sedan pågår pausen till och med slutdagen + pauseDays ([PrnCheck.Pause]); en dos under pausen förlänger den inte.
+ * i kalenderdagar (dosens dag, som dagsgränsen), och högst [MAX_GAP_DAYS] dagar utan dos bryter inte följden. Har
+ * följden före [date] redan [PrnMedicine.maxDaysInRow] dosdagar blir en dos dag max + 1 ([PrnCheck.DaysInRow]). Annars:
+ * slutade en följd på minst max dosdagar för färre än [PrnMedicine.pauseDays] dagar sedan pågår pausen till och med
+ * slutdagen + pauseDays ([PrnCheck.Pause]); en dos under pausen förlänger den inte.
  */
 fun PrnMedicine.daysInRowCheck(doses: Iterable<Dose>, date: LocalDate): PrnCheck? {
     if (maxDaysInRow <= 0) return null
     val days = doseDays(doses)
-    val before = days.runEndingOn(date.minus(1, DateTimeUnit.DAY))
+    val before = days.latestWithinGap(date.minus(1, DateTimeUnit.DAY))?.let(days::runEndingOn) ?: 0
     if (before >= maxDaysInRow) return PrnCheck.DaysInRow(before + 1, maxDaysInRow)
-    // Senaste möjliga slutdag först: en följd som slutade på `end` ger paus till och med end + pauseDays.
+    // Senaste möjliga slutdag först: en följd som slutade på `end` (ingen dos inom luckan efter, och luckan passerad
+    // före date) ger paus till och med end + pauseDays.
     for (back in 1..pauseDays) {
         val end = date.minus(back, DateTimeUnit.DAY)
-        val ended = end in days && end.plus(1, DateTimeUnit.DAY) !in days && end.plus(1, DateTimeUnit.DAY) < date
+        val gapEnd = end.plus(MAX_GAP_DAYS + 1, DateTimeUnit.DAY)
+        val ended = end in days && gapEnd < date && (1..MAX_GAP_DAYS + 1).none { end.plus(it, DateTimeUnit.DAY) in days }
         if (ended && days.runEndingOn(end) >= maxDaysInRow) return PrnCheck.Pause(end.plus(pauseDays, DateTimeUnit.DAY))
     }
     return null
@@ -109,8 +135,8 @@ fun PrnMedicine.checkDays(at: Instant, zone: TimeZone): ClosedRange<LocalDate> {
     val window = maxOf(minHoursBetween, MIN_LOOKBACK_HOURS).hours
     val date = at.toLocalDateTime(zone).date
     val from = (at - window).toLocalDateTime(zone).date.minus(EXTRA_LOOKBACK_DAYS, DateTimeUnit.DAY)
-    // FAV-14: en följd på max dagar som slutade för upp till pauseDays dagar sedan, och dagen före den.
-    val streakFrom = date.minus(maxDaysInRow + pauseDays + 1, DateTimeUnit.DAY)
+    // FAV-14: en följd på max dosdagar med luckor som slutade för upp till pauseDays dagar sedan, och luckan före den.
+    val streakFrom = date.minus(maxDaysInRow * (MAX_GAP_DAYS + 1) + pauseDays + MAX_GAP_DAYS + 1, DateTimeUnit.DAY)
     return (if (maxDaysInRow > 0) minOf(from, streakFrom) else from)..date
 }
 

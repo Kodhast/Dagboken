@@ -63,6 +63,7 @@ import se.kodhast.dagboken.core.engine.dayPartAt
 import se.kodhast.dagboken.core.engine.dayProgress
 import se.kodhast.dagboken.core.engine.dayStreak
 import se.kodhast.dagboken.core.engine.daysEnding
+import se.kodhast.dagboken.core.engine.daysInRowOn
 import se.kodhast.dagboken.core.engine.doseChecklist
 import se.kodhast.dagboken.core.engine.enabledOccasions
 import se.kodhast.dagboken.core.engine.feelingEntry
@@ -207,6 +208,11 @@ data class TodayContent(
      * tagen extrados – ett recept som saknas här har inte tagits idag. Räknas ur doserna, så det slår om direkt vid loggning och Ångra.
      */
     val takenToday: ImmutableMap<String, Instant> = persistentMapOf(),
+    /**
+     * Den diskreta räknaren (FAV-14): dag N i rad för varje vid behov-medicin (id) med högst dagar i rad, när N är 1 till
+     * gränsen – bara idag. Över gränsen tar varningen i [unavailable] över.
+     */
+    val daysInRow: ImmutableMap<String, Int> = persistentMapOf(),
     val dayDone: DayDone?,
     /** Tidszonen dagen räknades i – tagningstiden visas i den (MED-14). */
     val zone: TimeZone,
@@ -471,6 +477,15 @@ class TodayViewModel @Inject constructor(
                 .toImmutableMap()
         }
 
+        /** FAV-14: räknaren för de vid behov-mediciner som har högst dagar i rad – tomt en tidigare dag. */
+        private fun daysInRow(): ImmutableMap<String, Int> {
+            if (date != today) return persistentMapOf()
+            return (choices.favorites + choices.others)
+                .mapNotNull { m -> m.daysInRowOn(checkDoses, today).takeIf { it in 1..m.maxDaysInRow }?.let { m.id to it } }
+                .toMap()
+                .toImmutableMap()
+        }
+
         fun at(moment: Moment, illness: Pair<IllnessEpisode, List<Checkin>>?, collapsed: Set<TodayCard>): TodayContent = TodayContent(
             today = today,
             date = date,
@@ -487,6 +502,7 @@ class TodayViewModel @Inject constructor(
             choices = choices,
             unavailable = unavailable(moment),
             takenToday = takenToday(),
+            daysInRow = daysInRow(),
             dayDone = dayDone,
             zone = moment.zone,
             occasions = occasionStates(reminders, screenings, date, moment.now.toInstant(moment.zone), moment.zone).toImmutableList(),

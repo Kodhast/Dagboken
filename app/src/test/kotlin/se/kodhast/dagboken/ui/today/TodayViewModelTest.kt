@@ -553,6 +553,28 @@ class TodayViewModelTest {
     }
 
     @Test
+    fun `räknaren visar dagar i rad före gränsen, och ett glapp på en dag bryter inte serien (FAV-14)`() = runTest(main.dispatcher) {
+        val nezeril = PrnMedicine("nezeril", "Nezeril", "1", "sprut", minHoursBetween = 0, maxDaysInRow = 10)
+        seed()
+        factory.prnMedicines().upsert(nezeril).getOrThrow()
+        for (back in listOf(1, 2, 4)) {
+            val day = today.minus(back, DateTimeUnit.DAY)
+            factory.doses().upsert(Dose("n$back", day, Slot.AS_NEEDED, "Nezeril", "1", "sprut", DoseStatus.TAKEN, takenAt = at(day, 8, 0), prnId = nezeril.id)).getOrThrow()
+            factory.doses().upsert(Dose("a$back", day, Slot.AS_NEEDED, "Alvedon", "500", "mg", DoseStatus.TAKEN, takenAt = at(day, 8, 0), prnId = alvedon.id)).getOrThrow()
+        }
+        val vm = started(viewModel())
+        assertEquals(mapOf(nezeril.id to 3), vm.content.daysInRow, "Alvedon har ingen gräns och ingen räknare")
+        assertNull(vm.content.unavailable[nezeril.id])
+
+        vm.onEvent(TodayEvent.LogAsNeeded(nezeril))
+        runCurrent()
+        assertEquals(4, vm.content.daysInRow[nezeril.id], "dagens dos räknas direkt")
+        vm.onEvent(TodayEvent.SelectDate(yesterday))
+        runCurrent()
+        assertEquals(emptyMap(), vm.content.daysInRow, "en tidigare dag har ingen räknare")
+    }
+
+    @Test
     fun `över max dagar i rad markeras, frågar och Ta ändå loggar (FAV-14)`() = runTest(main.dispatcher) {
         val nezeril = PrnMedicine("nezeril", "Nezeril", "1", "sprut", minHoursBetween = 0, maxDaysInRow = 3, pauseDays = 3)
         seed()

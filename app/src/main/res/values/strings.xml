@@ -516,6 +516,8 @@
     <string name="today_prn_limit_supporting">Dagsgräns nådd · %1$d av %2$d</string>
     <string name="today_prn_days_in_row">dag %d i rad</string>
     <string name="today_prn_days_in_row_supporting">Dagar i rad · %1$d av %2$d</string>
+    <string name="today_prn_days_count">%1$d/%2$d</string>
+    <string name="today_prn_days_count_description">dag %1$d av %2$d i rad</string>
     <string name="today_prn_days_in_row_description">%1$s, dag %2$d i rad, högst %3$d</string>
     <string name="today_prn_pause">paus t.o.m. %s</string>
     <string name="today_prn_pause_supporting">Paus · t.o.m. %s</string>

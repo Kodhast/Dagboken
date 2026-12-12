@@ -192,6 +192,7 @@ private fun PrnChip(chip: AsNeededChip, content: TodayContent, onEvent: (TodayEv
         is AsNeededChip.Medicine -> prnMark(content.unavailable[chip.id], content.today, content.zone)
         is AsNeededChip.Recipe -> takenMark(content.takenToday[chip.id], content.zone)
     }
+    val counter = (chip as? AsNeededChip.Medicine)?.takeIf { mark == null }?.let { daysCounter(it.medicine, content) }
     AppFilterChip(
         title,
         selected = false,
@@ -200,19 +201,26 @@ private fun PrnChip(chip: AsNeededChip, content: TodayContent, onEvent: (TodayEv
         icon = if (chip.note.isNullOrBlank()) null else UiR.drawable.ic_note,
         onLongClick = onMenu,
         onLongClickLabel = stringResource(R.string.more_options),
-        pending = mark?.let { ChipPending(it.icon, it.chipText, stringResource(it.description, title, *it.args.toTypedArray())) }
+        pending = mark?.let { ChipPending(it.icon, it.chipText, stringResource(it.description, title, *it.args.toTypedArray())) },
+        value = counter?.let { (day, limit) -> stringResource(R.string.today_prn_days_count, day, limit) },
+        valueMuted = true,
+        valueDescription = counter?.let { (day, limit) -> stringResource(R.string.today_prn_days_count_description, day, limit) }
     )
 }
 
-/** Raden i "Fler": markerad med samma ikon, dämpad titel och en undertext i varningston när den inte går att ta nu (FAV-13). */
+/** FAV-14: dag och gräns för den diskreta räknaren ("7/10"), eller `null` utan räknare. */
+private fun daysCounter(medicine: PrnMedicine, content: TodayContent): Pair<Int, Int>? = content.daysInRow[medicine.id]?.let { it to medicine.maxDaysInRow }
+
+/** Raden i "Fler": markerad med samma ikon, dämpad titel och en undertext i varningston när den inte går att ta nu (FAV-13), annars "Dagar i rad · 7 av 10" i vanlig ton (FAV-14). */
 @Composable
 private fun moreItem(medicine: PrnMedicine, content: TodayContent, onEvent: (TodayEvent) -> Unit): AppMenuItem {
     val mark = prnMark(content.unavailable[medicine.id], content.today, content.zone)
+    val counter = daysCounter(medicine, content)?.let { (day, limit) -> stringResource(R.string.today_prn_days_in_row_supporting, day, limit) }
     return AppMenuItem(
         medicine.title(),
         { onEvent(TodayEvent.LogAsNeeded(medicine)) },
         icon = mark?.icon,
-        supporting = mark?.supporting,
+        supporting = mark?.supporting ?: counter,
         supportingTone = mark?.let { Tone.Warning },
         muted = mark != null
     )

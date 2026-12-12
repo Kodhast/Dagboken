@@ -207,26 +207,50 @@ class CooldownTest {
         assertEquals(PrnCheck.DaysInRow(day = 11, limit = 10), nezeril.daysInRowCheck(doses, day("2026-12-11")))
     }
 
-    @Test fun `en dag utan dos bryter följden`() {
-        val doses = daily("2026-12-01", 5) + daily("2026-12-07", 4)
-        assertNull(nezeril.copy(pauseDays = 0).daysInRowCheck(doses, day("2026-12-11")))
+    @Test fun `en lucka på högst två dagar bryter inte följden, och luckdagarna räknas inte`() {
+        val oneDay = daily("2026-12-01", 5) + daily("2026-12-07", 5) // lucka 6 dec
+        assertEquals(PrnCheck.DaysInRow(11, 10), nezeril.daysInRowCheck(oneDay, day("2026-12-12")))
+        val twoDays = daily("2026-12-01", 5) + daily("2026-12-08", 5) // lucka 6–7 dec
+        assertEquals(PrnCheck.DaysInRow(11, 10), nezeril.daysInRowCheck(twoDays, day("2026-12-13")))
+    }
+
+    @Test fun `tre dagar utan dos bryter följden`() {
+        val doses = daily("2026-12-01", 5) + daily("2026-12-09", 5) // lucka 6–8 dec
+        assertNull(nezeril.copy(pauseDays = 0).daysInRowCheck(doses, day("2026-12-14")))
+    }
+
+    @Test fun `räknaren före gränsen räknar dosdagarna i den pågående följden`() {
+        val doses = daily("2026-12-01", 3) + daily("2026-12-05", 4) // lucka 4 dec
+        assertEquals(7, nezeril.daysInRowOn(doses, day("2026-12-08")), "idag med dos räknas")
+        assertEquals(7, nezeril.daysInRowOn(doses, day("2026-12-10")), "två dagar utan dos – följden pågår")
+        assertEquals(0, nezeril.daysInRowOn(doses, day("2026-12-11")), "tre dagar utan dos – ingen följd")
+        assertEquals(0, prn().daysInRowOn(doses, day("2026-12-08")), "ingen gräns – ingen räknare")
     }
 
     @Test fun `paus efter en hel följd, till och med pausens sista dag`() {
         val doses = daily("2026-11-27", 10) // 27 nov – 6 dec
-        assertEquals(PrnCheck.Pause(day("2026-12-16")), nezeril.daysInRowCheck(doses, day("2026-12-08")))
+        assertEquals(PrnCheck.DaysInRow(11, 10), nezeril.daysInRowCheck(doses, day("2026-12-08")), "inom luckan pågår följden")
+        assertEquals(PrnCheck.Pause(day("2026-12-16")), nezeril.daysInRowCheck(doses, day("2026-12-10")))
         assertEquals(PrnCheck.Pause(day("2026-12-16")), nezeril.daysInRowCheck(doses, day("2026-12-16")))
         assertNull(nezeril.daysInRowCheck(doses, day("2026-12-17")))
     }
 
+    @Test fun `en paus på högst tre dagar ligger inom luckan och varnar som dag max plus ett`() {
+        val doses = daily("2026-11-27", 10) // 27 nov – 6 dec
+        val short = nezeril.copy(pauseDays = 2)
+        assertEquals(PrnCheck.DaysInRow(11, 10), short.daysInRowCheck(doses, day("2026-12-08")))
+        assertEquals(PrnCheck.DaysInRow(11, 10), short.daysInRowCheck(doses, day("2026-12-09")), "luckan räcker längre än pausen")
+        assertNull(short.daysInRowCheck(doses, day("2026-12-10")))
+    }
+
     @Test fun `en dos under pausen förlänger den inte`() {
-        val doses = daily("2026-11-27", 10) + taken("2026-12-09T08:00")
-        assertEquals(PrnCheck.Pause(day("2026-12-16")), nezeril.daysInRowCheck(doses, day("2026-12-11")))
+        val doses = daily("2026-11-27", 10) + taken("2026-12-12T08:00")
+        assertEquals(PrnCheck.Pause(day("2026-12-16")), nezeril.daysInRowCheck(doses, day("2026-12-14")))
     }
 
     @Test fun `ingen paus när följden aldrig nådde max eller pausen är 0`() {
         assertNull(nezeril.daysInRowCheck(daily("2026-11-30", 7), day("2026-12-09")))
-        assertNull(nezeril.copy(pauseDays = 0).daysInRowCheck(daily("2026-11-27", 10), day("2026-12-08")))
+        assertNull(nezeril.copy(pauseDays = 0).daysInRowCheck(daily("2026-11-27", 10), day("2026-12-10")))
     }
 
     @Test fun `bara tagna doser av samma medicin räknas för dagar i rad`() {
@@ -252,7 +276,7 @@ class CooldownTest {
 
     @Test fun `kontrollen läser följden och pausen bakåt`() {
         val now = at("2026-12-11T09:00")
-        assertEquals(day("2026-11-20")..day("2026-12-11"), nezeril.checkDays(now, STOCKHOLM))
+        assertEquals(day("2026-10-29")..day("2026-12-11"), nezeril.checkDays(now, STOCKHOLM))
         assertEquals(day("2026-12-03")..day("2026-12-11"), prn(minHoursBetween = 0).checkDays(now, STOCKHOLM))
     }
 }
