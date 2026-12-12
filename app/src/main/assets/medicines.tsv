@@ -1,5 +1,5 @@
 # Läkemedel som säljs i Sverige – Läkemedelsverket, CC BY 4.0 (https://www.lakemedelsverket.se/sv/om-webbplatsen/oppna-data)
-# updated 2026-11-17
+# updated 2026-12-12
 Abacavir/Lamivudine Accord	600 mg/300 mg	Filmdragerad tablett
 Abacavir/Lamivudine Glenmark	600 mg/300 mg	Filmdragerad tablett
 Abacavir/Lamivudine Medical Valley	600 mg/300 mg	Filmdragerad tablett
@@ -94,7 +94,6 @@ Actiq	400 mikrogram	Komprimerad sugtablett
 Actiq	600 mikrogram	Komprimerad sugtablett
 Actiq	800 mikrogram	Komprimerad sugtablett
 Activelle	1 mg/0,5 mg	Filmdragerad tablett
-Actos	45 mg	Tablett
 Adalat Oros	30 mg	Depottablett
 Adapalene/Benzoyl peroxide Orifarm	1 mg/g + 25 mg/g	Gel
 ADARTREL	0,5 mg	Filmdragerad tablett
@@ -165,7 +164,6 @@ Affenid	30 mg	Kapsel med modifierad frisättning, hård
 Affenid	40 mg	Kapsel med modifierad frisättning, hård
 Affenid	60 mg	Kapsel med modifierad frisättning, hård
 Afinitor	5 mg	Tablett
-Afinitor	10 mg	Tablett
 Aforbe	100 mikrogram/6 mikrogram/dos	Inhalationsspray, lösning
 Aforbe	200 mikrogram/6 mikrogram/dos	Inhalationsspray, lösning
 Afqlir	40 mg/ml	Injektionsvätska, lösning i förfylld spruta
@@ -278,7 +276,6 @@ Allopurinol Teva	100 mg	Tablett
 Allopurinol Teva	300 mg	Tablett
 Alluzience	200 Speywood-enheter/ml	Injektionsvätska, lösning
 Almogran	12,5 mg	Filmdragerad tablett
-Aloxi	250 mikrogram	Injektionsvätska, lösning
 Aloxi	500 mikrogram	Kapsel, mjuk
 Alphagan	0,2 % (2 mg/ml)	Ögondroppar, lösning
 Alprazolam Grindeks	0,5 mg	Tablett
@@ -482,6 +479,25 @@ Apexelsin	5 mg/ml	Pulver till infusionsvätska, dispersion
 Aphiahsone	50 mikrogram/dos	Nässpray, suspension
 Apidra	100 enheter/ml	Injektionsvätska, lösning
 Apidra (SoloStar)	100 enheter/ml	Injektionsvätska, lösning i förfylld injektionspenna
+Apixaban Accord	2,5 mg	Filmdragerad tablett
+Apixaban Accord	5 mg	Filmdragerad tablett
+Apixaban Glenmark	2,5 mg	Filmdragerad tablett
+Apixaban Glenmark	5 mg	Filmdragerad tablett
+Apixaban Krka	2,5 mg	Filmdragerad tablett
+Apixaban Krka	5 mg	Filmdragerad tablett
+Apixaban Medical Valley	2,5 mg	Filmdragerad tablett
+Apixaban Orion	2,5 mg	Filmdragerad tablett
+Apixaban Orion	5 mg	Filmdragerad tablett
+Apixaban Sandoz	2,5 mg	Filmdragerad tablett
+Apixaban Sandoz	5 mg	Filmdragerad tablett
+Apixaban STADA	2,5 mg	Filmdragerad tablett
+Apixaban STADA	5 mg	Filmdragerad tablett
+Apixaban Teva	2,5 mg	Filmdragerad tablett
+Apixaban Teva	5 mg	Filmdragerad tablett
+Apixaban Viatris	2,5 mg	Filmdragerad tablett
+Apixaban Viatris	5 mg	Filmdragerad tablett
+Apixaban Zentiva	2,5 mg	Filmdragerad tablett
+Apixaban Zentiva	5 mg	Filmdragerad tablett
 Apliora	8 mg	Tablett
 APO-go PEN	10 mg/ml	Injektionsvätska, lösning
 APO-go Pumpfill	5 mg/ml	Infusionsvätska, lösning i förfylld spruta
@@ -700,9 +716,6 @@ Atorvastatin Krka	10 mg	Filmdragerad tablett
 Atorvastatin Krka	20 mg	Filmdragerad tablett
 Atorvastatin Krka	40 mg	Filmdragerad tablett
 Atorvastatin Krka	80 mg	Filmdragerad tablett
-Atorvastatin Krka d.d.	10 mg	Filmdragerad tablett
-Atorvastatin Krka d.d.	20 mg	Filmdragerad tablett
-Atorvastatin Krka d.d.	40 mg	Filmdragerad tablett
 Atorvastatin Oresund Pharma	10 mg	Filmdragerad tablett
 Atorvastatin Oresund Pharma	20 mg	Filmdragerad tablett
 Atorvastatin Oresund Pharma	40 mg	Filmdragerad tablett
@@ -711,8 +724,6 @@ Atorvastatin SUN	10 mg	Filmdragerad tablett
 Atorvastatin SUN	20 mg	Filmdragerad tablett
 Atorvastatin SUN	40 mg	Filmdragerad tablett
 Atorvastatin SUN	80 mg	Filmdragerad tablett
-Atorvastatin Teva	20 mg	Filmdragerad tablett
-Atorvastatin Teva	40 mg	Filmdragerad tablett
 Atorvastatin Teva B.V.	10 mg	Filmdragerad tablett
 Atorvastatin Teva B.V.	20 mg	Filmdragerad tablett
 Atorvastatin Teva B.V.	40 mg	Filmdragerad tablett
@@ -964,6 +975,7 @@ Bimabloc	0,3 mg/ml + 5 mg/ml	Ögondroppar, lösning
 Bimaprez	0,1 mg/ml	Ögondroppar, lösning
 Bimatix	100 mg	Filmdragerad tablett
 Bimatix	400 mg	Filmdragerad tablett
+Bimatoprost Hexal	0,3 mg/ml	Ögondroppar, lösning i endosbehållare
 Bimatoprost STADA	0,1 mg/ml	Ögondroppar, lösning
 Bimatoprost STADA	0,3 mg/ml	Ögondroppar, lösning
 Bimatoprost STADA	0,3 mg/ml	Ögondroppar, lösning i endosbehållare
@@ -1055,7 +1067,6 @@ Bocouture	100 enheter	Pulver till injektionsvätska, lösning
 Bomyntra	120 mg	Injektionsvätska, lösning
 Bomyntra	120 mg	Injektionsvätska, lösning i förfylld spruta
 Bondronat	6 mg	Koncentrat till infusionsvätska, lösning
-Bondronat	50 mg	Filmdragerad tablett
 Bondulc	40 mikrogram/ml	Ögondroppar, lösning
 Bonjesta	20 mg/20 mg	Tablett med modifierad frisättning
 Boostrix		Injektionsvätska, suspension, förfylld spruta
@@ -1075,7 +1086,6 @@ Bosentan Sandoz	62,5 mg	Filmdragerad tablett
 Bosentan Sandoz	125 mg	Filmdragerad tablett
 Bosulif	100 mg	Filmdragerad tablett
 Bosulif	400 mg	Filmdragerad tablett
-Bosulif	500 mg	Filmdragerad tablett
 Bosutinib Sandoz	100 mg	Filmdragerad tablett
 Bosutinib Sandoz	400 mg	Filmdragerad tablett
 Bosutinib Sandoz	500 mg	Filmdragerad tablett
@@ -1212,7 +1222,6 @@ Bupivacaine Baxter	5 mg/ml	Injektionsvätska, lösning
 Bupivacaine Noridem	2,5 mg/ml	Injektionsvätska, lösning
 Bupivacaine Noridem	5 mg/ml	Injektionsvätska, lösning
 Bupivacaine Spinal Tung Grindeks	5 mg/ml	Injektionsvätska, lösning
-Buprefarm	20 mikrogram/timme	Depotplåster
 Buprenorfin Actavis	2 mg	Resoriblett, sublingual
 Buprenorfin Actavis	8 mg	Resoriblett, sublingual
 Buprenorphine Bluefish	2 mg	Resoriblett, sublingual
@@ -1234,7 +1243,6 @@ Buprenorphine Sandoz	40 mikrogram/timme	Depotplåster
 Buprenorphine STADA	5 mikrogram/timme	Depotplåster
 Buprenorphine STADA	10 mikrogram/timme	Depotplåster
 Buprenorphine STADA	20 mikrogram/timme	Depotplåster
-Buprenorphine Teva	20 mikrogram/timme	Depotplåster
 Buprenorphine/Naloxone G.L. Pharma	2 mg/0,5 mg	Resoriblett, sublingual
 Buprenorphine/Naloxone G.L. Pharma	8 mg/2 mg	Resoriblett, sublingual
 Buprenorphine/Naloxone Viatris	2 mg/0,5 mg	Resoriblett, sublingual
@@ -1662,6 +1670,7 @@ Clarityn	1 mg/ml	Sirap
 Clarityn	10 mg	Tablett
 Claversal	500 mg	Suppositorium
 Cleari	0,12 mg/ml	Ögondroppar, lösning
+Clemastine Macure	1 mg/ml	Injektionsvätska, lösning
 Clindamycin Abcur	150 mg/ml	Injektions-/infusionsvätska, lösning
 Clindamycin Actavis	300 mg	Kapsel, hård
 Clindamycin Bijon	150 mg	Kapsel, hård
@@ -1682,6 +1691,7 @@ Clobetasol Teva	0,05 %	Salva
 Clobex	500 mikrogram/g	Schampo
 Clopidogrel Accord	75 mg	Filmdragerad tablett
 Clopidogrel Actavis	75 mg	Filmdragerad tablett
+Clopidogrel Amarox	75 mg	Filmdragerad tablett
 Clopidogrel Krka	75 mg	Filmdragerad tablett
 Clopidogrel Medical Valley	75 mg	Filmdragerad tablett
 Clopidogrel STADA	75 mg	Filmdragerad tablett
@@ -1701,10 +1711,10 @@ Cloxacillin XGX Pharma	2 g	Pulver till injektions-/infusionsvätska, lösning
 Clozapine Accord	25 mg	Tablett
 Clozapine Accord	100 mg	Tablett
 Clozapine Actavis	100 mg	Tablett
-Clozapine Holsten	25 mg	Tablett
-Clozapine Holsten	100 mg	Tablett
 Clozapine Sandoz	25 mg	Tablett
 Clozapine Sandoz	100 mg	Tablett
+Clozapine STADA	25 mg	Tablett
+Clozapine STADA	100 mg	Tablett
 Cluvot	250 IE	Pulver och vätska till injektions-/infusionsvätska, lösning
 Cluvot	1250 IE	Pulver och vätska till injektions-/infusionsvätska, lösning
 Coagadex	250 IE	Pulver och vätska till injektionsvätska, lösning
@@ -1726,14 +1736,13 @@ Colrefuz	500 mikrogram	Tablett
 Columvi	2,5 mg	Koncentrat till infusionsvätska, lösning
 Columvi	10 mg	Koncentrat till infusionsvätska, lösning
 Combigan	2 mg/ml + 5 mg/ml	Ögondroppar, lösning
-Combivir	150 mg/ 300 mg	Filmdragerad tablett
 Comboval	10 mg/ml +3 mg/ml	Infusionsvätska, lösning
 Cometriq	20 mg + 80 mg	Kapsel, hård
 Comirnaty LP.8.1	30 mikrogram/dos	Injektionsvätska, dispersion
 Comirnaty XFG	10 mikrogram/dos	Injektionsvätska, dispersion
 Comirnaty XFG	30 mikrogram/dos	Injektionsvätska, dispersion
 Comirnaty XFG	30 mikrogram/dos	Injektionsvätska, dispersion i förfylld spruta
-Comtess	200 mg	Filmdragerad tablett
+Comtan	200 mg	Filmdragerad tablett
 Concerta	18 mg	Depottablett
 Concerta	27 mg	Depottablett
 Concerta	36 mg	Depottablett
@@ -1984,6 +1993,8 @@ Desloratadin Bijon	5 mg	Munsönderfallande tablett
 Desloratadin Ebb	2,5 mg	Munsönderfallande tablett
 Desloratadin Ebb	5 mg	Munsönderfallande tablett
 Desloratadin NET	0,5 mg/ml	Oral lösning
+Desloratadin NET	5 mg	Filmdragerad tablett
+Desloratadin Orion	2,5 mg	Munsönderfallande tablett
 Desloratadin Orion	5 mg	Munsönderfallande tablett
 Desloratadin Punkt	5 mg	Filmdragerad tablett
 Desloratadin STADA	5 mg	Filmdragerad tablett
@@ -2107,7 +2118,6 @@ Dimetylfumarat Avansor	240 mg	Enterokapsel, hård
 Dimor	2 mg	Filmdragerad tablett
 Dinetrel	100 mg	Kapsel, hård
 Diovan	3 mg/ml	Oral lösning
-Diovan	40 mg	Filmdragerad tablett
 Diovan	160 mg	Filmdragerad tablett
 Diovan Comp	160 mg/12,5 mg	Filmdragerad tablett
 Diovan Comp	320 mg/12,5 mg	Filmdragerad tablett
@@ -2298,6 +2308,7 @@ Efedrin Viatris	50 mg/ml	Injektionsvätska, lösning
 Effortil	5 mg	Tablett
 Efient	5 mg	Filmdragerad tablett
 Efient	10 mg	Filmdragerad tablett
+Efluelda		Injektionsvätska, suspension, förfylld spruta
 Efmody	5 mg	Kapsel med modifierad frisättning, hård
 Efmody	10 mg	Kapsel med modifierad frisättning, hård
 Ejulir	6 mg/ml	Injektionsvätska, lösning i förfylld injektionspenna
@@ -2391,7 +2402,6 @@ Emtricitabine/Tenofovir disoproxil Sandoz	200 mg/245 mg	Filmdragerad tablett
 Emtricitabine/Tenofovir disoproxil STADA	200 mg/245 mg	Filmdragerad tablett
 Emtricitabine/Tenofovir disoproxil Teva	200 mg/245 mg	Filmdragerad tablett
 Emtricitabine/Tenofovir disoproxil Tillomed	200 mg/245 mg	Filmdragerad tablett
-Emtricitabine/Tenofovir disoproxil Zentiva	200 mg/245 mg	Filmdragerad tablett
 Emtriva	200 mg	Kapsel, hård
 Enalapril Accord	2,5 mg	Tablett
 Enalapril Accord	5 mg	Tablett
@@ -2453,7 +2463,6 @@ Enoxaparin Ledraxen	10 000 IE (100 mg)/1 ml	Injektionsvätska, lösning i förfy
 Enrylaze	10 mg/0,5 ml	Injektions-/infusionsvätska, lösning
 Enspryng	120 mg	Injektionsvätska, lösning i förfylld spruta
 Enstilar	50 mikrogram/g + 0,5 mg/g	Kutant skum
-Entacapone Orion	200 mg	Filmdragerad tablett
 Entacapone Teva	200 mg	Filmdragerad tablett
 Entacapone Viatris	200 mg	Filmdragerad tablett
 Entecavir Accord	0,5 mg	Filmdragerad tablett
@@ -2506,6 +2515,8 @@ Eplerenon Medical Valley	25 mg	Filmdragerad tablett
 Eplerenon Medical Valley	50 mg	Filmdragerad tablett
 Eplerenon STADA	25 mg	Filmdragerad tablett
 Eplerenon STADA	50 mg	Filmdragerad tablett
+Eplerenon Vivanta	25 mg	Filmdragerad tablett
+Eplerenon Vivanta	50 mg	Filmdragerad tablett
 Eplerenone Sandoz	25 mg	Filmdragerad tablett
 Eplerenone Sandoz	50 mg	Filmdragerad tablett
 Eplerenone Teva	25 mg	Filmdragerad tablett
@@ -2552,7 +2563,6 @@ Ertapenem Fresenius Kabi	1 g	Pulver till koncentrat till infusionsvätska, lösn
 Ertapenem Qilu	1 g	Pulver till koncentrat till infusionsvätska, lösning
 Ertapenem SUN	1 g	Pulver till koncentrat till infusionsvätska, lösning
 Erwinase	10000 E	Pulver till injektions-/infusionsvätska, lösning
-Ery-Max	100 mg/ml	Granulat till oral suspension
 Ery-Max	200 mg	Granulat till oral suspension i dospåse
 Erythromycin Panpharma	1 g	Pulver till infusionsvätska, lösning
 Esberitox		Tablett
@@ -2702,7 +2712,6 @@ Everolimus Teva	2,5 mg	Tablett
 Everolimus Teva	5 mg	Tablett
 Everolimus Teva	10 mg	Tablett
 Everolimus Viatris	2,5 mg	Tablett
-Everolimus Viatris	10 mg	Tablett
 Everolimus Zentiva	2,5 mg	Tablett
 Everolimus Zentiva	5 mg	Tablett
 Everolimus Zentiva	10 mg	Tablett
@@ -2732,7 +2741,6 @@ Exemestan Stada	25 mg	Filmdragerad tablett
 Exemestane Accord	25 mg	Filmdragerad tablett
 Exforge	5 mg/160 mg	Filmdragerad tablett
 Exforge	10 mg/160 mg	Filmdragerad tablett
-EXJADE	360 mg	Filmdragerad tablett
 Exlutena	0,5 mg	Tablett
 Extraneal		Peritonealdialysvätska
 Eydenzelt	40 mg/ml	Injektionsvätska, lösning
@@ -2760,6 +2768,7 @@ Ezmekly	1 mg	Kapsel, hård
 Ezmekly	2 mg	Kapsel, hård
 FABHALTA	200 mg	Kapsel, hård
 Fabrazyme		Pulver till koncentrat till infusionsvätska, lösning
+Fampridin Medical Valley	10 mg	Depottablett
 Fampridin Zentiva	10 mg	Depottablett
 Fampridine Accord	10 mg	Depottablett
 Fampridine Newbury	10 mg	Depottablett
@@ -2973,6 +2982,8 @@ Fluoxetin Viatris	20 mg	Kapsel, hård
 Fluoxetine Accord	20 mg	Kapsel, hård
 Fluoxetine Orion	20 mg	Kapsel, hård
 Fluoxetine Vitabalans	20 mg	Filmdragerad tablett
+Flurbiprofen STADA	8,75 mg	Sugtablett
+Flurbiprofen Stada	16,2 mg/ml	Munhålespray, lösning
 Fluticasone Cipla	125 mikrogram/dos	Inhalationsspray, suspension
 Fluticasone furoate Evolan	27,5 mikrogram/spraydos	Nässpray, suspension
 Flutide Diskus	50 mikrogram/dos	Inhalationspulver, avdelad dos
@@ -3184,7 +3195,6 @@ Genvoya	150 mg/150 mg/200 mg/10 mg	Filmdragerad tablett
 Gepretix	100 mg	Kapsel, mjuk
 Gepretix	200 mg	Kapsel, mjuk
 Gestrina	75 mikrogram	Filmdragerad tablett
-GHRYVELIN	60 mg	Granulat till oral suspension i dospåse
 GIAPREZA	2,5 mg/ml	Koncentrat till infusionsvätska, lösning
 Giduxa		Kapsel, mjuk
 GILENYA	0,5 mg	Kapsel, hård
@@ -3279,6 +3289,7 @@ Halzin Jordgubb		Sugtablett
 Harvoni	33,75 mg/150 mg	Dragerat granulat i dospåse
 Harvoni	45 mg/200 mg	Dragerat granulat i dospåse
 Harvoni	90 mg/400 mg	Filmdragerad tablett
+Havrix	720 ELISA U	Injektionsvätska, suspension, förfylld spruta
 Havrix	1440 ELISA U	Injektionsvätska, suspension, förfylld spruta
 Havrix	1440 ELISA U/ml	Injektionsvätska, suspension
 HBVAXPRO	5 mikrogram	Injektionsvätska, suspension, förfylld spruta
@@ -3323,7 +3334,6 @@ Hexvix	85 mg	Pulver och vätska till intravesikal lösning
 Hexyon		Injektionsvätska, suspension, förfylld spruta
 Hibiscrub	40 mg/ml	Kutan lösning
 Hibiwash	40 mg/ml	Kutan lösning
-Hidrasec	10 mg	Granulat till oral suspension
 Hidrasec	100 mg	Kapsel, hård
 Hiprex	1 g	Oralt pulver i dospåse
 Hiprex	1 g	Tablett
@@ -3630,8 +3640,6 @@ Irbesartan/Hydrochlorothiazide STADA	150 mg/12,5 mg	Filmdragerad tablett
 Irbesartan/Hydrochlorothiazide STADA	300 mg/12,5 mg	Filmdragerad tablett
 Irbesartan/Hydrochlorothiazide STADA	300 mg/25 mg	Filmdragerad tablett
 Irbesartan/Hydrochlorothiazide Teva	300 mg/25 mg	Filmdragerad tablett
-Irbesartan/Hydroklortiazid Actavis	300 mg/12,5 mg	Filmdragerad tablett
-Irbesartan/Hydroklortiazid Actavis	300 mg/25 mg	Filmdragerad tablett
 Irinotecan Accord	20 mg/ml	Koncentrat till infusionsvätska, lösning
 Irinotecan Fresenius Kabi	20 mg/ml	Koncentrat till infusionsvätska, lösning
 Irinotecan SUN	1,5 mg/ml	Infusionsvätska, lösning
@@ -3713,7 +3721,6 @@ Jakavi	10 mg	Tablett
 Jakavi	15 mg	Tablett
 Jakavi	20 mg	Tablett
 Janumet	50 mg/1000 mg	Filmdragerad tablett
-Januvia	25 mg	Filmdragerad tablett
 Januvia	50 mg	Filmdragerad tablett
 Januvia	100 mg	Filmdragerad tablett
 Jardiance	10 mg	Filmdragerad tablett
@@ -3742,6 +3749,7 @@ Jubbonti	60 mg	Injektionsvätska, lösning i förfylld spruta
 Jubereq	120 mg	Injektionsvätska, lösning
 Juluca	50 mg/25 mg	Filmdragerad tablett
 Junod	60 mg	Injektionsvätska, lösning i förfylld spruta
+Junyelt		Koncentrat till infusionsvätska, lösning
 Jylamvo	2 mg/ml	Oral lösning
 Jyseleca	100 mg	Filmdragerad tablett
 Jyseleca	200 mg	Filmdragerad tablett
@@ -3980,6 +3988,7 @@ Lamotrigin Bluefish	200 mg	Tablett
 Lamotrigin Ebb	50 mg	Tablett
 Lamotrigin Ebb	100 mg	Tablett
 Lamotrigin Ebb	200 mg	Tablett
+Lamotrigin Oresund Pharma	200 mg	Tablett
 Lamotrigin Orifarm	100 mg	Tablett
 Lamotrigin Orion	25 mg	Tablett
 Lamotrigin Orion	50 mg	Tablett
@@ -4261,6 +4270,7 @@ Lindoxa	10 mg/ml	Injektions-/infusionsvätska, lösning
 Linezolid Accord	2 mg/ml	Infusionsvätska, lösning
 Linezolid Accord	600 mg	Filmdragerad tablett
 Linezolid Glenmark	600 mg	Filmdragerad tablett
+Linezolid Kalceks	2 mg/ml	Infusionsvätska, lösning
 Linezolid Krka	600 mg	Filmdragerad tablett
 Linezolid Sandoz	600 mg	Filmdragerad tablett
 Linezolid Teva	600 mg	Filmdragerad tablett
@@ -4318,6 +4328,7 @@ Locoid Lipid	0,1 %	Kräm
 Logimat forte	10 mg/100 mg	Depottablett
 Logimax	5 mg/50 mg	Depottablett
 Logimax forte	10 mg/100 mg	Depottablett
+Lojuxta	2 mg	Kapsel, hård
 Lojuxta	5 mg	Kapsel, hård
 Lojuxta	10 mg	Kapsel, hård
 Lojuxta	20 mg	Kapsel, hård
@@ -4387,13 +4398,13 @@ Losec	10 mg	Enterotablett
 Losec	20 mg	Enterotablett
 Loxentia	20 mg	Enterokapsel, hård
 Loxentia	40 mg	Enterokapsel, hård
+Loyada	15 mikrogram/ml+5 mg/ml	Ögondroppar, lösning i endosbehållare
 Lucentis	10 mg/ml	Injektionsvätska, lösning
 Lucentis	10 mg/ml	Injektionsvätska, lösning i förfylld spruta
 LUMIGAN	0,1 mg/ml	Ögondroppar, lösning
 LUMIGAN	0,3 mg/ml	Ögondroppar, lösning
 LUMIGAN	0,3 mg/ml	Ögondroppar, lösning i endosbehållare
 Lumobry	0,25 mg/ml	Ögondroppar, lösning
-LUMYKRAS	120 mg	Filmdragerad tablett
 LUMYKRAS	240 mg	Filmdragerad tablett
 Lung test gas CO/He Linde	0,28 %, 9,3 %	Medicinsk gas, komprimerad
 Lunixen		Filmdragerad tablett
@@ -4435,8 +4446,8 @@ LYRICA	300 mg	Kapsel, hård
 Lysodren	500 mg	Tablett
 Lyvdelzi	10 mg	Kapsel, hård
 M-M-RVAXPRO		Pulver och vätska till injektionsvätska, suspension i förfylld spruta
-Mabthera	100 mg	Koncentrat till infusionsvätska, lösning
-Mabthera	500 mg	Koncentrat till infusionsvätska, lösning
+MabThera	100 mg	Koncentrat till infusionsvätska, lösning
+MabThera	500 mg	Koncentrat till infusionsvätska, lösning
 MabThera	1400 mg	Injektionsvätska, lösning
 MabThera	1600 mg	Injektionsvätska, lösning
 Macrovic		Pulver till oral lösning
@@ -4522,6 +4533,7 @@ Melatonin Bluefish	2 mg	Depottablett
 Melatonin Ebb	3 mg	Tablett
 Melatonin Evolan	1 mg/ml	Oral lösning
 Melatonin Glenmark	3 mg	Filmdragerad tablett
+Melatonin NET	1 mg/ml	Oral lösning
 Melatonin OPQ Labs	2 mg	Filmdragerad tablett
 Melatonin OPQ Labs	3 mg	Filmdragerad tablett
 Melatonin OPQ Labs	4 mg	Filmdragerad tablett
@@ -4537,14 +4549,14 @@ Mellozzan	3 mg	Tablett
 Mellozzan	4 mg	Tablett
 Mellozzan	5 mg	Tablett
 Meloxicam Ebb	15 mg	Tablett
-Melphalan Macure	50 mg	Pulver och vätska till injektions-/infusionsvätska, lösning
 Memantin Medartuum	10 mg/ml	Oral lösning
 Memantin STADA	10 mg/ml	Oral lösning
 Memantine Accord	10 mg	Filmdragerad tablett
 Memantine Accord	20 mg	Filmdragerad tablett
+Memantine Mylan	10 mg	Filmdragerad tablett
+Memantine Mylan	20 mg	Filmdragerad tablett
 Memantine Sandoz	10 mg	Filmdragerad tablett
 Memantine Sandoz	20 mg	Filmdragerad tablett
-Memantine-Merz	5 mg + 10 mg + 15 mg + 20 mg	Filmdragerad tablett
 Menisy	8 mg	Tablett
 Menisy	16 mg	Tablett
 Menisy	24 mg	Tablett
@@ -4633,12 +4645,12 @@ Metformin Medical Valley	500 mg	Filmdragerad tablett
 Metformin Medical Valley	850 mg	Filmdragerad tablett
 Metformin Medical Valley	1000 mg	Filmdragerad tablett
 Metformin Orifarm	500 mg	Filmdragerad tablett
+Metformin Orifarm	850 mg	Filmdragerad tablett
 Metformin Orifarm	1000 mg	Filmdragerad tablett
 Metformin Sandoz	500 mg	Filmdragerad tablett
 Metformin Sandoz	850 mg	Filmdragerad tablett
 Metformin Sandoz	1000 mg	Filmdragerad tablett
 Metformin STADA	1000 mg	Filmdragerad tablett
-Metformin Teva	500 mg	Filmdragerad tablett
 Metformin Teva B.V.	500 mg	Filmdragerad tablett
 Metformin Teva B.V.	1000 mg	Filmdragerad tablett
 Metformin Zentiva	500 mg	Filmdragerad tablett
@@ -4756,6 +4768,8 @@ Micafungin Viatris	100 mg	Pulver till koncentrat till infusionsvätska, lösning
 Micardis	40 mg	Tablett
 Micardis	80 mg	Tablett
 MicardisPlus	80 mg/25 mg	Tablett
+Micrazym	10000 E	Enterokapsel, hård
+Micrazym	25000 E	Enterokapsel, hård
 Microcid	1 %	Kräm
 Microlax		Rektallösning
 Midazolam Accord	5 mg/ml	Injektions-/infusionsvätska, lösning
@@ -4783,7 +4797,6 @@ Midodrine Tillomed	5 mg	Tablett
 Mifegyne	200 mg	Tablett
 Miglustat Bluefish	100 mg	Kapsel, hård
 Miglustat Dipharma	100 mg	Kapsel, hård
-Miglustat Gen. Orph	100 mg	Kapsel, hård
 Mikafungin Teva	100 mg	Pulver till koncentrat till infusionsvätska, lösning
 Mildison Lipid	1 %	Kräm
 Milrinon Carinopharm	1 mg/ml	Injektions-/infusionsvätska, lösning
@@ -4811,10 +4824,6 @@ Minoxidil Orifarm Forte	50 mg/ml	Kutan lösning
 Minprostin	1 mg	Vaginalgel
 Minprostin	2 mg	Vaginalgel
 Miochol-E	10 mg/ml	Pulver och vätska till instillationsvätska, lösning för intraokulär användning
-Mirapexin	0,7 mg	Tablett
-Mirapexin	0,18 mg	Tablett
-MIRAPEXIN	0,26 mg	Depottablett
-MIRAPEXIN	2,1 mg	Depottablett
 Mirena	20 mikrogram/24 timmar	Intrauterint inlägg
 Mirtazapin 2care4	15 mg	Munsönderfallande tablett
 Mirtazapin 2care4	45 mg	Filmdragerad tablett
@@ -4837,6 +4846,9 @@ Mirtazapin Hexal	45 mg	Filmdragerad tablett
 Mirtazapin Krka	15 mg	Filmdragerad tablett
 Mirtazapin Krka	30 mg	Filmdragerad tablett
 Mirtazapin Krka	45 mg	Filmdragerad tablett
+Mirtazapin Newbury	15 mg	Filmdragerad tablett
+Mirtazapin Newbury	30 mg	Filmdragerad tablett
+Mirtazapin Newbury	45 mg	Filmdragerad tablett
 Mirtazapin Orion	15 mg	Filmdragerad tablett
 Mirtazapin Orion	15 mg	Munsönderfallande tablett
 Mirtazapin Orion	30 mg	Filmdragerad tablett
@@ -5043,6 +5055,7 @@ Nefoxef	180 mg	Filmdragerad tablett
 Nemdatine	5 mg + 10 mg + 15 mg + 20 mg	Filmdragerad tablett
 Nemdatine	10 mg	Filmdragerad tablett
 Nemdatine	20 mg	Filmdragerad tablett
+Nemluvio	30 mg	Pulver och vätska till injektionsvätska, lösning i förfylld injektionspenna
 Neofordex	40 mg	Tablett
 Neohepatect	50 IE/ml	Infusionsvätska, lösning
 NeoRecormon	10 000 IE	Injektionsvätska, lösning i förfylld spruta
@@ -5150,9 +5163,15 @@ Nimvastid	6 mg	Kapsel, hård
 NINLARO	2,3 mg	Kapsel, hård
 NINLARO	3 mg	Kapsel, hård
 NINLARO	4 mg	Kapsel, hård
+Ninotira	2 mg	Filmdragerad tablett
+Ninotira	3 mg	Filmdragerad tablett
+Ninotira	4 mg	Filmdragerad tablett
+Ninotira	5 mg	Filmdragerad tablett
 Ninoxan	50 %/50 %	Medicinsk gas, komprimerad
 Nintedanib Accord	100 mg	Kapsel, mjuk
 Nintedanib Accord	150 mg	Kapsel, mjuk
+Nintedanib Glenmark	100 mg	Kapsel, mjuk
+Nintedanib Glenmark	150 mg	Kapsel, mjuk
 Nintedanib Newbury	100 mg	Kapsel, mjuk
 Nintedanib Newbury	150 mg	Kapsel, mjuk
 Nintedanib Sandoz	100 mg	Kapsel, mjuk
@@ -5237,10 +5256,6 @@ Norvir	100 mg	Pulver till oral suspension
 Novalucol		Tuggtablett
 Novastan	100 mg/ml	Koncentrat till infusionsvätska, lösning
 Novavita	1 mg	Filmdragerad tablett
-NovoEight	500 IE	Pulver och vätska till injektionsvätska, lösning
-NovoEight	1000 IE	Pulver och vätska till injektionsvätska, lösning
-NovoEight	2000 IE	Pulver och vätska till injektionsvätska, lösning
-NovoEight	3000 IE	Pulver och vätska till injektionsvätska, lösning
 Novofem		Filmdragerad tablett
 NovoMix 30 FlexPen	100 E/ml	Injektionsvätska, suspension i förfylld injektionspenna
 NovoMix 30 Penfill	100 E/ml	Injektionsvätska, suspension, cylinderampull
@@ -5404,6 +5419,7 @@ Olimel N12		Infusionsvätska, emulsion
 Olimel N12E		Infusionsvätska, emulsion
 OLIMEL perifer N4E		Infusionsvätska, emulsion
 Olopatadin Orifarm	1 mg/ml	Ögondroppar, lösning
+Olpalan	1 mg/ml	Ögondroppar, lösning
 Olumiant	2 mg	Filmdragerad tablett
 Olumiant	4 mg	Filmdragerad tablett
 Omegaven		Infusionsvätska, emulsion
@@ -5488,7 +5504,6 @@ Ondansetron STADA	8 mg	Filmdragerad tablett
 Ondansetron Teva	4 mg	Filmdragerad tablett
 Ondansetron Teva	8 mg	Filmdragerad tablett
 Ongentys	50 mg	Kapsel, hård
-Onglyza	5 mg	Filmdragerad tablett
 Onpattro	2 mg/ml	Koncentrat till infusionsvätska, lösning
 Ontozry	25 mg + 12,5 mg	Filmdragerad tablett + tablett
 Ontozry	50 mg	Filmdragerad tablett
@@ -5506,6 +5521,7 @@ Opfolda	65 mg	Kapsel, hård
 Ophtesic	20 mg/g	Ögongel i endosbehållare
 Ophthajod	50 mg/ml	Ögondroppar, lösning
 Opnol	1 mg/ml	Ögondroppar, lösning i endosbehållare
+Oprixxa	500 mg/150 mg	Filmdragerad tablett
 Oprymea	0,7 mg	Tablett
 Oprymea	0,18 mg	Tablett
 Oprymea	0,26 mg	Depottablett
@@ -5523,6 +5539,8 @@ Oracea	40 mg	Kapsel med modifierad frisättning, hård
 Oralin	50 mg	Filmdragerad tablett
 Oralin	100 mg	Filmdragerad tablett
 Oraqix		Periodontalgel
+Orazyl Honung & Citron		Sugtablett
+Orazyl Jordgubb		Sugtablett
 Oremten	200 mg/245 mg	Filmdragerad tablett
 ORENCIA	125 mg	Injektionsvätska, lösning i förfylld injektionspenna
 ORENCIA	125 mg	Injektionsvätska, lösning i förfylld spruta
@@ -5738,6 +5756,7 @@ Pamorelin	22,5 mg	Pulver och vätska till injektionsvätska, depotsuspension
 Panocod	500 mg/30 mg	Brustablett
 Panocod	500 mg/30 mg	Tablett
 Panodil	1 g	Suppositorium
+Panodil	24 mg/ml	Oral lösning
 Panodil	24 mg/ml	Oral suspension
 Panodil	60 mg	Suppositorium
 Panodil	125 mg	Suppositorium
@@ -5761,7 +5780,7 @@ Pantoprazol Orion	20 mg	Enterotablett
 Pantoprazol Orion	40 mg	Enterotablett
 Pantoprazol Sandoz	20 mg	Enterotablett
 Pantoprazol Sandoz	40 mg	Enterotablett
-Pantoprazol SUN	40 mg	Pulver till injektionsvätska, lösning
+Pantoprazol SUN Pharma	40 mg	Pulver till injektionsvätska, lösning
 Pantoprazol Viatris	20 mg	Enterotablett
 Pantoprazol Viatris	40 mg	Enterotablett
 Pantoprazole Kalceks	40 mg	Pulver till injektionsvätska, lösning
@@ -5813,6 +5832,7 @@ Paroxetin HEXAL	20 mg	Filmdragerad tablett
 Paroxetin Orion	20 mg	Filmdragerad tablett
 Paroxetin Teva	10 mg	Filmdragerad tablett
 Paroxetin Teva	20 mg	Filmdragerad tablett
+Paroxetine Oresund Pharma	20 mg	Filmdragerad tablett
 Paroxiflex	20 mg	Filmdragerad tablett
 Parsabiv	2,5 mg	Injektionsvätska, lösning
 Parsabiv	5 mg	Injektionsvätska, lösning
@@ -5957,6 +5977,7 @@ Pirfenidone STADA	801 mg	Filmdragerad tablett
 Pirfenidone Vivanta	267 mg	Filmdragerad tablett
 Pirfenidone Vivanta	801 mg	Filmdragerad tablett
 Pixxoscan	1,0 mmol/ml	Injektionsvätska, lösning
+Pixxoscan	1,0 mmol/ml	Injektionsvätska, lösning i förfylld spruta
 Plaquenil	200 mg	Filmdragerad tablett
 Plasmalyte		Infusionsvätska, lösning
 Plasmalyte Glucos		Infusionsvätska, lösning
@@ -5983,6 +6004,9 @@ Pomalidomid Avansor	4 mg	Kapsel, hård
 Pomalidomide Accord	2 mg	Kapsel, hård
 Pomalidomide Accord	3 mg	Kapsel, hård
 Pomalidomide Accord	4 mg	Kapsel, hård
+Pomalidomide Bioglan	2 mg	Kapsel, hård
+Pomalidomide Bioglan	3 mg	Kapsel, hård
+Pomalidomide Bioglan	4 mg	Kapsel, hård
 Pomalidomide Glenmark	2 mg	Kapsel, hård
 Pomalidomide Glenmark	3 mg	Kapsel, hård
 Pomalidomide Glenmark	4 mg	Kapsel, hård
@@ -6145,7 +6169,6 @@ Prevenar 20		Injektionsvätska, suspension, förfylld spruta
 PREVYMIS	240 mg	Filmdragerad tablett
 PREVYMIS	240 mg	Koncentrat till infusionsvätska, lösning
 PREVYMIS	480 mg	Filmdragerad tablett
-PREZISTA	600 mg	Filmdragerad tablett
 Prialt	100 mikrogram/ml	Infusionsvätska, lösning
 Primolut-Nor	5 mg	Tablett
 Primovist	0,25 mmol/ml	Injektionsvätska, lösning i förfylld spruta
@@ -6158,8 +6181,6 @@ Prismasol	4 mmol/l kalium	Hemofiltrationsvätska/hemodialysvätska
 Privigen	100 mg/ml	Infusionsvätska, lösning
 Pro-Epanutin	75 mg/ml (50 mgFE/ml)	Koncentrat till infusionsvätska, lösning/injektionsvätska, lösning
 Probecid	500 mg	Tablett
-Procoralan	5 mg	Filmdragerad tablett
-Procoralan	7,5 mg	Filmdragerad tablett
 Procren Depot	11,25 mg	Pulver och vätska till injektionsvätska, suspension i förfylld spruta
 Procren Depot	30 mg	Pulver och vätska till injektionsvätska, suspension i förfylld spruta
 Procrin Depot	30 mg	Pulver och vätska till injektionsvätska, suspension i förfylld spruta
@@ -6178,7 +6199,6 @@ ProHance	279,3 mg/ml	Injektionsvätska, lösning
 Prolastina	1000 mg	Pulver och vätska till infusionsvätska, lösning
 Prolia	60 mg	Injektionsvätska, lösning i förfylld spruta
 Prolutex	25 mg	Injektionsvätska, lösning
-Prometax	4,5 mg	Kapsel, hård
 Prometazin Actavis	25 mg	Filmdragerad tablett
 Pronaxen	250 mg	Tablett
 Pronaxen	500 mg	Tablett
@@ -6234,11 +6254,11 @@ Pulmicort Turbuhaler	100 mikrogram/dos	Inhalationspulver
 Pulmicort Turbuhaler	200 mikrogram/dos	Inhalationspulver
 Pulmicort Turbuhaler	400 mikrogram/dos	Inhalationspulver
 Pulmozyme	1 mg/ml	Lösning för nebulisator
-Puregon	900 IE/1,08 ml	Injektionsvätska, lösning i cylinderampull
 Puri-nethol	50 mg	Tablett
 Purimmun	50 mg	Tablett
 Pursennid Ex-Lax	12 mg	Dragerad tablett
 Pyridostigmin Orifarm	60 mg	Dragerad tablett
+Pyrukynd	100 mg	Filmdragerad tablett
 Pyrvin	100 mg	Filmdragerad tablett
 Pyzchiva	45 mg	Injektionsvätska, lösning i förfylld injektionspenna
 Pyzchiva	45 mg	Injektionsvätska, lösning i förfylld spruta
@@ -6404,7 +6424,6 @@ Remsima	40 mg/ml	Koncentrat till infusionsvätska, lösning
 Remsima	100 mg	Pulver till koncentrat till infusionsvätska, lösning
 Remsima	120 mg	Injektionsvätska, lösning i förfylld injektionspenna
 Rennie	680 mg/80 mg	Tuggtablett
-Renvela	800 mg	Filmdragerad tablett
 Repaglinid Actavis	2 mg	Tablett
 Repaglinid STADA	0,5 mg	Tablett
 Repaglinid STADA	1 mg	Tablett
@@ -6451,14 +6470,12 @@ Retsevmo	80 mg	Kapsel, hård
 Revastad	20 mg	Filmdragerad tablett
 Revatio	0,8 mg/ml	Injektionsvätska, lösning
 Revatio	10 mg/ml	Pulver till oral suspension
-Revatio	20 mg	Filmdragerad tablett
 Revestive	1,25 mg	Pulver och vätska till injektionsvätska, lösning
 Revestive	5 mg	Pulver och vätska till injektionsvätska, lösning
 Revolade	25 mg	Filmdragerad tablett
 Revolade	25 mg	Pulver till oral suspension
 Revolade	50 mg	Filmdragerad tablett
 Revolade	75 mg	Filmdragerad tablett
-Reyataz	300 mg	Kapsel, hård
 REZOLSTA	800 mg/150 mg	Filmdragerad tablett
 REZZAYO	200 mg	Pulver till koncentrat till infusionsvätska, lösning
 Rhinocort Aqua	64 mikrogram/dos	Nässpray, suspension
@@ -6616,8 +6633,6 @@ Rivastigmin Orion	1,5 mg	Kapsel, hård
 Rivastigmin Orion	3 mg	Kapsel, hård
 Rivastigmin Orion	4,5 mg	Kapsel, hård
 Rivastigmin Orion	6 mg	Kapsel, hård
-Rivastigmin STADA	4,6 mg/24 timmar	Depotplåster
-Rivastigmin STADA	9,5 mg/24 timmar	Depotplåster
 Rivastigmin STADA Arzneimittel	4,6 mg/24 timmar	Depotplåster
 Rivastigmin STADA Arzneimittel	9,5 mg/24 timmar	Depotplåster
 Rivastigmine Actavis	1,5 mg	Kapsel, hård
@@ -7137,8 +7152,6 @@ Spironolakton Pfizer	25 mg	Tablett
 Spironolakton Pfizer	50 mg	Tablett
 Sporanox	100 mg	Kapsel, hård
 Spravato	28 mg	Nässpray, lösning
-Sprycel	70 mg	Filmdragerad tablett
-Sprycel	100 mg	Filmdragerad tablett
 Stalevo	50 mg/12,5 mg/200 mg	Filmdragerad tablett
 Stalevo	75 mg/18,75 mg/ 200 mg	Filmdragerad tablett
 Stalevo	100 mg/25 mg/200 mg	Filmdragerad tablett
@@ -7226,6 +7239,7 @@ Sumatriptan Teva	50 mg	Filmdragerad tablett
 Sumatriptan Teva	100 mg	Filmdragerad tablett
 Sumatriptan Viatris	50 mg	Filmdragerad tablett
 Sumatriptan Viatris	100 mg	Filmdragerad tablett
+Sumore	50 mg	Tablett
 Sunitinib Accord	12,5 mg	Kapsel, hård
 Sunitinib Accord	25 mg	Kapsel, hård
 Sunitinib Accord	50 mg	Kapsel, hård
@@ -7254,7 +7268,6 @@ Suprefact	1 mg/ml	Injektionsvätska, lösning
 Suprefact Depot	9,45 mg	Implantat
 Suscard	2,5 mg	Buckaltablett
 Suscard	5 mg	Buckaltablett
-SUTENT	50 mg	Kapsel, hård
 Suxamethonium Aguettant	10 mg/ml	Injektionsvätska, lösning i förfylld spruta
 Suxinutin	50 mg/ml	Oral lösning
 SYLVANT	100 mg	Pulver till koncentrat till infusionsvätska, lösning
@@ -7314,6 +7327,7 @@ Tadalafil Zentiva	5 mg	Filmdragerad tablett
 Tadalafil Zentiva	10 mg	Filmdragerad tablett
 Tadalafil Zentiva	20 mg	Filmdragerad tablett
 Tadim	1 miljon IE	Pulver till infusionsvätska, lösning
+Tafamidis Viatris	61 mg	Kapsel, mjuk
 TAFINLAR	50 mg	Kapsel, hård
 TAFINLAR	75 mg	Kapsel, hård
 Taflotan	15 mikrogram/ml	Ögondroppar, lösning i endosbehållare
@@ -7420,7 +7434,6 @@ Temgesic	0,4 mg	Resoriblett, sublingual
 Temodal	2,5 mg/ml	Pulver till infusionsvätska, lösning
 Temodal	100 mg	Kapsel, hård
 Temodal	140 mg	Kapsel, hård
-Temomedac	140 mg	Kapsel, hård
 Temozolomid STADA	20 mg	Kapsel, hård
 Temozolomid STADA	100 mg	Kapsel, hård
 Temozolomid STADA	140 mg	Kapsel, hård
@@ -7443,9 +7456,7 @@ Tenofovir disoproxil Sandoz	245 mg	Filmdragerad tablett
 Tenofovir disoproxil STADA	245 mg	Filmdragerad tablett
 Tenofovir disoproxil Teva	245 mg	Filmdragerad tablett
 Tenofovir Disoproxil Viatris	245 mg	Filmdragerad tablett
-Tenofovir disoproxil Zentiva	245 mg	Filmdragerad tablett
 Tenutex	20 mg/g + 225 mg/g	Kutan emulsion
-Teofyllamin Viatris	23 mg/ml	Injektionsvätska, lösning
 TEPADINA	15 mg	Pulver till koncentrat till infusionsvätska, lösning
 TEPADINA	100 mg	Pulver till koncentrat till infusionsvätska, lösning
 TEPADINA	400 mg	Pulver och vätska till infusionsvätska, lösning
@@ -7647,7 +7658,6 @@ Trabectedin Teva	0,25 mg	Pulver till koncentrat till infusionsvätska, lösning
 Trabectedin Teva	1 mg	Pulver till koncentrat till infusionsvätska, lösning
 Trabektedin SUN	0,25 mg	Pulver till koncentrat till infusionsvätska, lösning
 Trabektedin SUN	1 mg	Pulver till koncentrat till infusionsvätska, lösning
-Tracleer	62,5 mg	Filmdragerad tablett
 Tracleer	125 mg	Filmdragerad tablett
 TRACTOCILE	6,75 mg/0,9 ml	Injektionsvätska, lösning
 TRACTOCILE	37,5 mg/5 ml	Koncentrat till infusionsvätska, lösning
@@ -7831,7 +7841,6 @@ Valaciclovir Sandoz	500 mg	Filmdragerad tablett
 Valaciclovir Viatris	500 mg	Filmdragerad tablett
 Valaciklovir Ebb	500 mg	Filmdragerad tablett
 Valcyte	50 mg/ml	Pulver till oral lösning
-Valdoxan	25 mg	Filmdragerad tablett
 Valerina Forte		Filmdragerad tablett
 Valganciclovir Abacus Medicine	450 mg	Filmdragerad tablett
 Valganciclovir Accord	450 mg	Filmdragerad tablett
@@ -7908,6 +7917,9 @@ Varenicline Newbury	1 mg	Filmdragerad tablett
 Varenicline Orion	0,5 mg	Filmdragerad tablett
 Varenicline Orion	0,5 mg + 1 mg	Filmdragerad tablett
 Varenicline Orion	1 mg	Filmdragerad tablett
+Varenicline STADA	0,5 mg	Filmdragerad tablett
+Varenicline STADA	0,5 mg + 1 mg	Filmdragerad tablett
+Varenicline STADA	1 mg	Filmdragerad tablett
 Varenicline Teva	0,5 mg	Filmdragerad tablett
 Varenicline Teva	0,5 mg + 1 mg	Filmdragerad tablett
 Varenicline Teva	1 mg	Filmdragerad tablett
@@ -7923,6 +7935,7 @@ Vaxchora		Pulver och bruspulver till oral suspension
 Vaxigrip		Injektionsvätska, suspension, förfylld spruta
 Vaxneuvance		Injektionsvätska, suspension, förfylld spruta
 Vazkepa	998 mg	Kapsel, mjuk
+Veanibek	100 mg	Kapsel, hård
 Vectavir	1 %	Kräm
 Vectibix	20 mg/ml	Koncentrat till infusionsvätska, lösning
 Vedrop	50 mg/ml	Oral lösning
@@ -8000,6 +8013,7 @@ Vesicare	1 mg/ml	Oral suspension
 Vesicare	5 mg	Filmdragerad tablett
 Vesicare	10 mg	Filmdragerad tablett
 Vesiculture	30 mg	Pulver till intravesikal suspension
+Vesoxx	1 mg/ml	Intravesikal lösning
 Vevizye	1 mg/ml	Ögondroppar, lösning
 VEYVONDI	650 IE	Pulver och vätska till injektionsvätska, lösning
 VEYVONDI	1300 IE	Pulver och vätska till injektionsvätska, lösning
@@ -8018,6 +8032,7 @@ Victoza	6 mg/ml	Injektionsvätska, lösning i förfylld injektionspenna
 Vidaza	25 mg/ml	Pulver till injektionsvätska, suspension
 Vigamox	5 mg/ml	Ögondroppar, lösning
 Vildagliptin Accord	50 mg	Tablett
+Vildagliptin Ebb	50 mg	Tablett
 Vildagliptin Krka	50 mg	Tablett
 Vildagliptin STADA	50 mg	Tablett
 Vildagliptin/Metformin hydrochloride Accord	50 mg/1000 mg	Filmdragerad tablett
@@ -8047,7 +8062,6 @@ Vinorelbine Orifarm	30 mg	Kapsel, mjuk
 Vinorelbine Orifarm	80 mg	Kapsel, mjuk
 Virafosc	24 mg/ml	Infusionsvätska, lösning
 Viramune	50 mg/5 ml	Oral suspension
-Viramune	400 mg	Depottablett
 Viread	33 mg/g	Granulat
 Viread	123 mg	Filmdragerad tablett
 Viread	163 mg	Filmdragerad tablett
@@ -8114,6 +8128,7 @@ Vueway	0,5 mmol/ml	Injektionsvätska, lösning
 Vumerity	231 mg	Enterokapsel, hård
 Vydura	75 mg	Frystorkad tablett
 Vyepti	100 mg	Koncentrat till infusionsvätska, lösning
+VYEPTI	300 mg	Koncentrat till infusionsvätska, lösning
 Vyloy	100 mg	Pulver till koncentrat till infusionsvätska, lösning
 Vyloy	300 mg	Pulver till koncentrat till infusionsvätska, lösning
 Vyndaqel	61 mg	Kapsel, mjuk
@@ -8167,17 +8182,16 @@ Xanor Depot	0,5 mg	Depottablett
 Xanor Depot	1 mg	Depottablett
 Xanor Depot	2 mg	Depottablett
 Xarelto	1 mg/ml	Granulat till oral suspension
-Xarelto	2,5 mg	Filmdragerad tablett
 Xarelto	10 mg	Filmdragerad tablett
 Xarelto	15 mg	Filmdragerad tablett
 Xarelto	20 mg	Filmdragerad tablett
 Xatabloc	50 mikrogram/ml + 5 mg/ml	Ögondroppar, lösning
+Xatamont	50 mikrogram/ml	Ögondroppar, lösning
 Xbryk	120 mg	Injektionsvätska, lösning
 XELJANZ	1 mg/ml	Oral lösning
 XELJANZ	5 mg	Filmdragerad tablett
 XELJANZ	10 mg	Filmdragerad tablett
 XELJANZ	11 mg	Depottablett
-Xeloda	500 mg	Filmdragerad tablett
 Xembify	200 mg/ml	Injektionsvätska, lösning
 Xenazine	25 mg	Tablett
 Xenical	120 mg	Kapsel, hård
@@ -8394,7 +8408,7 @@ Zyclara	3,75 %	Kräm
 Zydelig	100 mg	Filmdragerad tablett
 Zydelig	150 mg	Filmdragerad tablett
 Zykadia	150 mg	Filmdragerad tablett
-Zykadia	150 mg	Kapsel, hård
+Zymelin Comp	0,5 mg/ml + 0,6 mg/ml	Nässpray, lösning
 ZYNYZ	500 mg	Koncentrat till infusionsvätska, lösning
 ZYPADHERA	210 mg	Pulver och vätska till injektionsvätska, depotsuspension
 ZYPADHERA	300 mg	Pulver och vätska till injektionsvätska, depotsuspension
