@@ -1,5 +1,5 @@
 # Läkemedel som säljs i Sverige – Läkemedelsverket, CC BY 4.0 (https://www.lakemedelsverket.se/sv/om-webbplatsen/oppna-data)
-# updated 2026-12-12
+# updated 2026-12-20
 Abacavir/Lamivudine Accord	600 mg/300 mg	Filmdragerad tablett
 Abacavir/Lamivudine Glenmark	600 mg/300 mg	Filmdragerad tablett
 Abacavir/Lamivudine Medical Valley	600 mg/300 mg	Filmdragerad tablett
@@ -297,6 +297,8 @@ ALPROLIX	1000 IE	Pulver och vätska till injektionsvätska, lösning
 ALPROLIX	2000 IE	Pulver och vätska till injektionsvätska, lösning
 ALPROLIX	3000 IE	Pulver och vätska till injektionsvätska, lösning
 Alprostadil Ebb	0,5 mg/ml	Koncentrat till infusionsvätska, lösning
+Alsemora	10 mg	Filmdragerad tablett
+Alsemora	20 mg	Filmdragerad tablett
 Altermol	500 mg/30 mg	Tablett
 Altifex	120 mg	Filmdragerad tablett
 Altifex	180 mg	Filmdragerad tablett
@@ -486,6 +488,7 @@ Apixaban Glenmark	5 mg	Filmdragerad tablett
 Apixaban Krka	2,5 mg	Filmdragerad tablett
 Apixaban Krka	5 mg	Filmdragerad tablett
 Apixaban Medical Valley	2,5 mg	Filmdragerad tablett
+Apixaban Medical Valley	5 mg	Filmdragerad tablett
 Apixaban Orion	2,5 mg	Filmdragerad tablett
 Apixaban Orion	5 mg	Filmdragerad tablett
 Apixaban Sandoz	2,5 mg	Filmdragerad tablett
@@ -1178,7 +1181,6 @@ Briviact	75 mg	Filmdragerad tablett
 Briviact	100 mg	Filmdragerad tablett
 Bromhexin ABECE	0,8 mg/ml	Oral lösning
 Bromhexin ABECE	1,6 mg/ml	Oral lösning
-Bromhexin Apofri	0,8 mg/ml	Oral lösning
 Bromhexin Apofri	1,6 mg/ml	Oral lösning
 Bronwel Comp		Oral lösning
 Bronwel Comp		Sugtablett
@@ -1841,6 +1843,7 @@ Dabigatran etexilate Krka	150 mg	Kapsel, hård
 Dabigatran etexilate Medical Valley	75 mg	Kapsel, hård
 Dabigatran etexilate Medical Valley	110 mg	Kapsel, hård
 Dabigatran etexilate Medical Valley	150 mg	Kapsel, hård
+Dabigatran etexilate Orion	75 mg	Kapsel, hård
 Dabigatran etexilate Orion	110 mg	Kapsel, hård
 Dabigatran etexilate Orion	150 mg	Kapsel, hård
 Dabigatran etexilate Sandoz	75 mg	Kapsel, hård
@@ -2440,7 +2443,6 @@ Enbrel	10 mg	Pulver och vätska till injektionsvätska, lösning
 Enbrel	25 mg	Injektionsvätska, lösning i förfylld spruta
 Enbrel	25 mg	Pulver och vätska till injektionsvätska, lösning
 Enbrel	50 mg	Injektionsvätska, lösning i förfylld injektionspenna
-Enbrel	50 mg	Injektionsvätska, lösning i förfylld spruta
 Encepur		Injektionsvätska, suspension
 Encepur Barn		Injektionsvätska, suspension
 Endovelle	2 mg	Tablett
@@ -3311,7 +3313,6 @@ Heminevrin	300 mg	Kapsel, mjuk
 Hemlibra	30 mg/ml	Injektionsvätska, lösning
 Hemlibra	150 mg/ml	Injektionsvätska, lösning
 Hemosol B0		Hemofiltrationsvätska/hemodialysvätska
-Heparin LEO	100 IE/ml	Injektionsvätska, lösning
 Heparin LEO	5000 IE/ml	Injektionsvätska, lösning
 HEPCLUDEX	2 mg	Pulver till injektionsvätska, lösning
 Heracillin	1 g	Filmdragerad tablett
@@ -3425,7 +3426,7 @@ Ibumax	400 mg	Filmdragerad tablett
 Ibumax	600 mg	Filmdragerad tablett
 Ibumetin	400 mg	Filmdragerad tablett
 Ibumetin	400 mg	Kapsel, mjuk
-Ibumetin	600 mg	Tablett
+Ibumetin	600 mg	Filmdragerad tablett
 Ibuprofen ABECE	20 mg/ml	Oral suspension
 Ibuprofen ABECE	200 mg	Filmdragerad tablett
 Ibuprofen ABECE	400 mg	Filmdragerad tablett
@@ -4031,7 +4032,6 @@ Lariam	250 mg	Tablett
 Latacomp	50 mikrogram/ml + 5 mg/ml	Ögondroppar, lösning
 Latanoprost Actavis	50 mikrogram/ml	Ögondroppar, lösning
 Latanoprost Ebb	50 mikrogram/ml	Ögondroppar, lösning
-Latanoprost Sandoz	50 mikrogram/ml	Ögondroppar, lösning
 Latanoprost STADA	50 mikrogram/ml	Ögondroppar, lösning
 Latanoprost Yonsung	50 mikrogram/ml	Ögondroppar, lösning i endosbehållare
 Latox	50 %/50 %	Medicinsk gas, komprimerad
@@ -5052,6 +5052,8 @@ Nebcina	40 mg/ml	Injektionsvätska, lösning
 Nebcina	80 mg/ml	Injektionsvätska, lösning
 Nebido	1000 mg/4 ml	Injektionsvätska, lösning
 Nefoxef	180 mg	Filmdragerad tablett
+Negaban	1 g	Pulver till injektions-/infusionsvätska, lösning
+Negaban	2 g	Pulver till injektions-/infusionsvätska, lösning
 Nemdatine	5 mg + 10 mg + 15 mg + 20 mg	Filmdragerad tablett
 Nemdatine	10 mg	Filmdragerad tablett
 Nemdatine	20 mg	Filmdragerad tablett
@@ -5094,6 +5096,7 @@ Nexium	20 mg	Enterotablett
 Nexium	40 mg	Enterotablett
 Nexium	40 mg	Pulver till injektions-/infusionsvätska, lösning
 Nexizol	10 mg	Granulat till oral enterosuspension i dospåse
+NexoBrid	5 g	Pulver och gel till gel
 Nexplanon	68 mg	Implantat
 NEXPOVIO	20 mg	Filmdragerad tablett
 Nexviadyme	100 mg	Pulver till koncentrat till infusionsvätska, lösning
@@ -5304,7 +5307,6 @@ Nuwiq	2500 IE	Pulver och vätska till injektionsvätska, lösning
 Nuwiq	3000 IE	Pulver och vätska till injektionsvätska, lösning
 Nuwiq	4000 IE	Pulver och vätska till injektionsvätska, lösning
 Nyodex	75 mg/ml	Koncentrat till gurgelvatten
-Nystafox	100000 IE/ml	Oral suspension
 Nystatin Abacus Medicine	100000 IE/ml	Oral suspension
 Nystatin Ebb	100000 IE/ml	Oral suspension
 Nystatin Evolan	100 000 IE/ml	Oral suspension
@@ -5503,6 +5505,7 @@ Ondansetron STADA	4 mg	Filmdragerad tablett
 Ondansetron STADA	8 mg	Filmdragerad tablett
 Ondansetron Teva	4 mg	Filmdragerad tablett
 Ondansetron Teva	8 mg	Filmdragerad tablett
+Ondibta	100 IE/ml	Injektionsvätska, lösning i förfylld injektionspenna
 Ongentys	50 mg	Kapsel, hård
 Onpattro	2 mg/ml	Koncentrat till infusionsvätska, lösning
 Ontozry	25 mg + 12,5 mg	Filmdragerad tablett + tablett
@@ -5534,6 +5537,8 @@ Optamont	1 mg/ml	Ögondroppar, lösning
 Optax	1,25 mg/ml + 3 mg/ml	Ögondroppar, lösning
 Optimol	5 mg/ml	Ögondroppar, lösning
 Optison	0,19 mg/ml	Injektionsvätska, dispersion
+Opuviz	40 mg/ml	Injektionsvätska, lösning
+Opuviz	40 mg/ml	Injektionsvätska, lösning i förfylld spruta
 Opzelura	15 mg/g	Kräm
 Oracea	40 mg	Kapsel med modifierad frisättning, hård
 Oralin	50 mg	Filmdragerad tablett
@@ -5622,6 +5627,7 @@ Oxikodon Depot Actavis	80 mg	Depottablett
 Oxiore	500 mg/ml	Oral lösning
 Oxis Turbuhaler	4,5 mikrogram/dos	Inhalationspulver
 Oxis Turbuhaler	9 mikrogram/dos	Inhalationspulver
+Oxlumo	94,5 mg/0,5 ml	Injektionsvätska, lösning
 Oxybutynin Accord	5 mg	Tablett
 Oxybutynin Ebb	5 mg	Tablett
 Oxybutynin Mylan	5 mg	Tablett
@@ -5992,8 +5998,8 @@ Plendil	10 mg	Depottablett
 Plenvu		Pulver till oral lösning
 Plerixafor Accord	20 mg/ml	Injektionsvätska, lösning
 Plerixafor Seacross	20 mg/ml	Injektionsvätska, lösning
-Plerixafor Teva	20 mg/ml	Injektionsvätska, lösning
 Plerixafor Vivanta	20 mg/ml	Injektionsvätska, lösning
+Plungymed	85 mikrogram/43 mikrogram	Inhalationspulver, hård kapsel
 Pluvicto	1 000 MBq/ml	Injektions-/infusionsvätska, lösning
 Pneumovax		Injektionsvätska, lösning i förfylld spruta
 Polivy	30 mg	Pulver till koncentrat till infusionsvätska, lösning
@@ -6075,7 +6081,6 @@ Pramipexol STADA	1,05 mg	Depottablett
 Pramipexol STADA	2,10 mg	Depottablett
 Pramipexol Teva Pharma	0,52 mg	Depottablett
 Pramipexol Teva Pharma	1,05 mg	Depottablett
-Pramipexol Teva Pharma	2,1 mg	Depottablett
 Pramipexol Zentiva	0,26 mg	Depottablett
 Pramipexol Zentiva	0,52 mg	Depottablett
 Pramipexol Zentiva	1,05 mg	Depottablett
@@ -7152,6 +7157,7 @@ Spironolakton Pfizer	25 mg	Tablett
 Spironolakton Pfizer	50 mg	Tablett
 Sporanox	100 mg	Kapsel, hård
 Spravato	28 mg	Nässpray, lösning
+Sprycel	20 mg	Filmdragerad tablett
 Stalevo	50 mg/12,5 mg/200 mg	Filmdragerad tablett
 Stalevo	75 mg/18,75 mg/ 200 mg	Filmdragerad tablett
 Stalevo	100 mg/25 mg/200 mg	Filmdragerad tablett
@@ -7327,6 +7333,7 @@ Tadalafil Zentiva	5 mg	Filmdragerad tablett
 Tadalafil Zentiva	10 mg	Filmdragerad tablett
 Tadalafil Zentiva	20 mg	Filmdragerad tablett
 Tadim	1 miljon IE	Pulver till infusionsvätska, lösning
+Tafamidis STADA Nordic	61 mg	Kapsel, mjuk
 Tafamidis Viatris	61 mg	Kapsel, mjuk
 TAFINLAR	50 mg	Kapsel, hård
 TAFINLAR	75 mg	Kapsel, hård
@@ -7389,18 +7396,16 @@ Targiniq	5 mg/2,5 mg	Depottablett
 Targiniq	10 mg/5 mg	Depottablett
 Targiniq	20 mg/10 mg	Depottablett
 Targiniq	40 mg/20 mg	Depottablett
-Targocid	400 mg	Pulver till injektions-/infusionsvätska, lösning
 Targretin	75 mg	Kapsel, mjuk
 Tasigna	50 mg	Kapsel, hård
 Tasigna	150 mg	Kapsel, hård
 Tasigna	200 mg	Kapsel, hård
 Tasmar	100 mg	Filmdragerad tablett
-Tavanic	5 mg/ml	Infusionsvätska, lösning
 Tavegyl	1 mg	Tablett
 TAVLESSE	100 mg	Filmdragerad tablett
 TAVLESSE	150 mg	Filmdragerad tablett
-Tears Naturale	3 mg/ml + 1 mg/ml	Ögondroppar, lösning
-Tears Naturale	3 mg/ml + 1 mg/ml	Ögondroppar, lösning i endosbehållare
+Tears Naturale	1 mg/ml + 3 mg/ml	Ögondroppar, lösning
+Tears Naturale	1 mg/ml + 3 mg/ml	Ögondroppar, lösning i endosbehållare
 Tecartus	40 - 200 miljoner celler	Infusionsvätska, dispersion
 Tecentriq	840 mg	Koncentrat till infusionsvätska, lösning
 Tecentriq	1200 mg	Koncentrat till infusionsvätska, lösning
@@ -8105,7 +8110,6 @@ Voriconazole Fresenius Kabi	200 mg	Pulver till infusionsvätska, lösning
 Voriconazole hameln	200 mg	Pulver till infusionsvätska, lösning
 Voriconazole Sandoz	200 mg	Filmdragerad tablett
 Voriconazole Teva	50 mg	Filmdragerad tablett
-Voriconazole Teva	200 mg	Filmdragerad tablett
 Vorikonazol Ebb	200 mg	Filmdragerad tablett
 Vosevi	400 mg/100 mg/100 mg	Filmdragerad tablett
 Votrient	200 mg	Filmdragerad tablett
