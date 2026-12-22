@@ -1,5 +1,5 @@
 # Läkemedel som säljs i Sverige – Läkemedelsverket, CC BY 4.0 (https://www.lakemedelsverket.se/sv/om-webbplatsen/oppna-data)
-# updated 2026-12-20
+# updated 2026-12-22
 Abacavir/Lamivudine Accord	600 mg/300 mg	Filmdragerad tablett
 Abacavir/Lamivudine Glenmark	600 mg/300 mg	Filmdragerad tablett
 Abacavir/Lamivudine Medical Valley	600 mg/300 mg	Filmdragerad tablett
@@ -2875,6 +2875,7 @@ Fexofenadin Cipla	180 mg	Filmdragerad tablett
 Fexofenadin Ebb	180 mg	Filmdragerad tablett
 Fexofenadine Amarox	120 mg	Filmdragerad tablett
 Fexofenadine Amarox	180 mg	Filmdragerad tablett
+Fexofenadine Viatris	180 mg	Filmdragerad tablett
 Fiasp	100 enheter/ml	Injektionsvätska, lösning
 Fiasp	100 enheter/ml	Injektionsvätska, lösning i cylinderampull
 Fibryga	1 g	Pulver och vätska till injektions-/infusionsvätska, lösning
@@ -3158,6 +3159,7 @@ Galieve Peppermint		Tuggtablett
 Galvus	50 mg	Tablett
 Gammagard S/D		Pulver och vätska till infusionsvätska, lösning
 Gamunex	100 mg/ml	Infusionsvätska, lösning
+Ganciclovir Bioglan	500 mg	Pulver till koncentrat till infusionsvätska, lösning
 Ganciclovir Oresund Pharma	500 mg	Pulver till koncentrat till infusionsvätska, lösning
 GANFORT	0,3 mg/ml + 5 mg/ml	Ögondroppar, lösning
 GANFORT	0,3 mg/ml + 5 mg/ml	Ögondroppar, lösning i endosbehållare
@@ -5052,8 +5054,6 @@ Nebcina	40 mg/ml	Injektionsvätska, lösning
 Nebcina	80 mg/ml	Injektionsvätska, lösning
 Nebido	1000 mg/4 ml	Injektionsvätska, lösning
 Nefoxef	180 mg	Filmdragerad tablett
-Negaban	1 g	Pulver till injektions-/infusionsvätska, lösning
-Negaban	2 g	Pulver till injektions-/infusionsvätska, lösning
 Nemdatine	5 mg + 10 mg + 15 mg + 20 mg	Filmdragerad tablett
 Nemdatine	10 mg	Filmdragerad tablett
 Nemdatine	20 mg	Filmdragerad tablett
@@ -5900,6 +5900,12 @@ Pentocur	0,5 g	Pulver till injektionsvätska, lösning
 Pentocur	1 g	Pulver till injektionsvätska, lösning
 Pepaxti	20 mg	Pulver till koncentrat till infusionsvätska, lösning
 Pepcid	10 mg	Filmdragerad tablett
+Perampanel Vivanta	2 mg	Filmdragerad tablett
+Perampanel Vivanta	4 mg	Filmdragerad tablett
+Perampanel Vivanta	6 mg	Filmdragerad tablett
+Perampanel Vivanta	8 mg	Filmdragerad tablett
+Perampanel Vivanta	10 mg	Filmdragerad tablett
+Perampanel Vivanta	12 mg	Filmdragerad tablett
 Pergoveris	(300 IE + 150 IE)/0,48 ml	Injektionsvätska, lösning i förfylld injektionspenna
 Pergoveris	(450 IE + 225 IE)/0,72 ml	Injektionsvätska, lösning i förfylld injektionspenna
 Pergoveris	(900 IE + 450 IE)/1,44 ml	Injektionsvätska, lösning i förfylld injektionspenna

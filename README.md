@@ -264,7 +264,7 @@ Versionen och raden nedan höjs och skrivs i funktions-PR:en; releasen görs via
 
 | Version | Innehåll |
 |---|---|
-| 4.33.0 | **Mediciner och Vid behov är stängda när appen öppnas utan något att ta**: korten fälls ut av sig själva när en dos blir aktuell, och ett kort du själv fällt ihop rörs inte (HEM-22, #510). |
+| 4.33.0 | **Mediciner och Vid behov är stängda när appen öppnas utan något att ta**: korten fälls ut av sig själva när en dos blir aktuell, och ett kort du själv fällt ihop rörs inte (HEM-22, #510). Uppdaterad läkemedelslista. |
 | 4.32.1 | Uppdaterad läkemedelslista. Uppdaterat delade UI-bibliotek: android-ui 5.13.0 (långa dialogtexter rullar, StatPill kortar för långt värde med "…"). Inget annat beteende ändrat. |
 | 4.32.0 | **Räknare för dagar i rad**: före gränsen visar Idag en diskret grå räknare ("7/10") på vid behov-mediciner med högst dagar i rad, och ett glapp på högst två dagar utan dos bryter inte följden (FAV-13, FAV-14). android-ui 5.10.0. |
 | 4.31.0 | **Högst dagar i rad för vid behov-mediciner**: en vid behov-medicin kan ha högst dagar i rad och en paus efter gränsen, t.ex. avsvällande nässpray. Över gränsen och under pausen markeras den med en varning, och dosen går att ta efter en fråga (FAV-14, #502). Uppdaterad läkemedelslista (12 dec 2026). |
