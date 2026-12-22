@@ -260,10 +260,10 @@ hemligheter → `data-privacy-security`; larm och notiser → `notifications-ala
   behåller `applicationId`, så den installeras som uppdatering ovanpå 3.x; migreringen på enheten
   (~~OMB-2~~) togs bort i 4.8.0 och importen av 3.x-backuper (~~BCK-14~~) i 4.9.0.
 - **Workflow:** `release.yml` (owner `Kodhast`, repo `Dagboken`), jobben:
-  - `gate` (sekunder): commiten ligger på `master`, versionen är `versionName` i
+  - `gate` (sekunder, plus väntan på CI): commiten ligger på `master`, versionen är `versionName` i
     `version.properties`, taggen finns inte, secrets finns och `ci-ok` är grönt på commiten –
     master-pushen har kört alla tester, `cpdCheck`, rules-tester och dokumentkontroller, och de
-    körs inte om. Starta releasen först när CI på `master` är klart, annars stoppar `gate` den.
+    körs inte om. Pågår CI på `master` väntar `gate`, högst 15 minuter.
   - `build`: lint och det signerade, minifierade bygget i en Gradle-körning, parallellt med
   - `instrumented` (`instrumented.yml`): hoppas över när sökvägarna i filtret `instrumented` är
     oförändrade sedan en PR-commit där de var gröna (pluginens `checks/instrumented-paths.mjs`).
