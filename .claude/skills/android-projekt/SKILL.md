@@ -171,7 +171,7 @@ Stegen står i pluginen; det här är Dagbokens delar.
   `android:testskrivare` tester på tre eller fler nivåer, `android:granskare` diffen (Granska i rundor),
   `android:ci-doktor` rött CI och `dagboken-db-inspektor` faktisk data. Går ett steg fel två gånger i rad flyttas det upp en nivå
   (`dagboken-byggare` → `dagboken-arkitekt`, Sonnet → Opus). Saknar issuet **Agent · modell · effort** kompletteras
-  det utifrån etapptabellen (avsnittet Issues nedan).
+  det enligt skill `android:ai-model-choice` (avsnittet Issues nedan).
 - **`/code-review` krävs** (efter `android:granskare`) när ändringen rör logik i `:core` (motorer,
   diagrammatematik, importens läsare), datalagret, `firestore.rules`, `tools/db`, larmen eller en
   delad ram eller komponent (`ui/components`, `ui/diagram`, `ui/common`), eller när diffen är
@@ -219,8 +219,7 @@ hemligheter → `data-privacy-security`; larm och notiser → `notifications-ala
 - **Repo:** owner `Kodhast`, repo `Dagboken`; dubblettsökning med
   `mcp__github__search_issues` (`repo:Kodhast/Dagboken <ord>`).
 - **Extra undersökningspunkter:**
-  - **Ombyggnaden:** vilken etapp i `ARKITEKTUR.md` hör det till, och vilken modell och effort
-    anger etapptabellen? Rör det 3.x-paritet: vilka krav är paritetspunkter (OMB-6) och var ligger
+  - **Ombyggnaden:** vilken etapp i `ARKITEKTUR.md` hör det till? Rör det 3.x-paritet: vilka krav är paritetspunkter (OMB-6) och var ligger
     3.x-koden på branchen `legacy`?
   - **Beräkning:** berörs en regel som räknas (doser, kylperiod, periodslut, dagens energi,
     diagram)? Den ligger i `:core` och står i kravlistan (skill `requirements-kravlista`).
@@ -235,20 +234,19 @@ hemligheter → `data-privacy-security`; larm och notiser → `notifications-ala
 - **Verifiering**, exempel: `./gradlew :core:test --tests "*Cooldown*"` eller vilka Roborazzi-bilder
   som ändras.
 - **Etiketter:** `funktion`, `arkitektur`, `ai-regler`, `ombyggnad`, `prio:1`–`prio:3`, `epic`.
-- **Agent · modell · effort** (obligatoriskt). Utgå från etapptabellen och agenttabellen i
-  `ARKITEKTUR.md` och Modellval i [`.claude/README.md`](../../README.md); standarden är agentens
-  frontmatter:
+- **Agent · modell · effort** (obligatoriskt). Modellval: skill `android:ai-model-choice`; standarden är
+  agentens frontmatter:
 
   | Agent | Tar | Standard |
   |---|---|---|
   | `dagboken-byggare` | portar, komponenter, skärmar på ramarna, CI-filer | Opus · medium |
-  | `dagboken-arkitekt` | datamodell, codecs, importen, rules, migrering, arkitekturval | Opus · high (Fable vid väldigt komplexa issues) |
+  | `dagboken-arkitekt` | datamodell, codecs, importen, rules, migrering, arkitekturval | Opus · high |
   | `android:testskrivare` | tester när tre eller fler nivåer berörs | Sonnet · medium |
-  | `android:granskare` | granskningsrundorna, alltid med | sessionens modell · medium |
+  | `android:granskare` | granskningsrundorna, alltid med | Opus · medium |
   | `android:ci-doktor` | rött CI – startas vid behov, anges inte i förväg | Sonnet · medium |
   | `dagboken-db-inspektor` | faktisk data, bara läsning – anges när issuet kräver det | Haiku · low |
 
-  Data, rules och migrering minst `dagboken-arkitekt` · high. Exempel: `dagboken-arkitekt` · Fable · high – codecs
+  Data, rules och migrering minst `dagboken-arkitekt` · high. Exempel: `dagboken-arkitekt` · Opus · high – codecs
   och rules; `dagboken-byggare` · Opus · medium – skärmarna.
 
 ## Release (android:release)
