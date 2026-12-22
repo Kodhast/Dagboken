@@ -149,7 +149,7 @@ fun TodayRoute(
  * "Allt klart för idag" med konfetti (HEM-19), Dagens känslor när dagens måendeloggar har känslor (HEM-21), och sedan korten Mediciner (MED-1–3, MED-5, MED-13) och Vid
  * behov (FAV-2, FAV-11) med Mående emellan (HEM-4, HEM-5), sedan pågående sjukdom (HEM-12), hälsokortet (HEM-15,
  * [health] ur `HealthTodayViewModel`, `null` = ingen klocka) och "Senaste veckan" med steg-, vilopuls- och energitrenden
- * (HEM-17, HEM-7). Korten från Mediciner och nedåt fälls ihop på titelraden, utfällda som standard (HEM-22). En söndag eller måndag står "Din vecka" överst (HEM-13). [onHealthEvent] tar hälsokortets "Ge åtkomst".
+ * (HEM-17, HEM-7). Korten från Mediciner och nedåt fälls ihop på titelraden, utfällda som standard utom medicinkorten när inget finns att ta (HEM-22). En söndag eller måndag står "Din vecka" överst (HEM-13). [onHealthEvent] tar hälsokortets "Ge åtkomst".
  * Ångra och bekräftelserna visas i ramens meddelandeyta. [onScreening] öppnar måendearket – samma ark som plusknappen
  * (`LogViewModel`, ovanpå flikarna) – med en ny logg eller en loggad för ändring. [onEditPrn] öppnar vid
  * behov-formuläret och [onEditPrescription] receptformuläret från långtrycksmenyn (HEM-11, FAV-12), [onLogLater] dosformuläret för medicinen i efterhand mot den visade
