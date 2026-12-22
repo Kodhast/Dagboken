@@ -23,16 +23,11 @@ Från pluginen (generella, läser Dagbokens delar ur repot):
 
 ## Modellval
 
-Modellen väljs efter uppgiftens komplexitet – för sessionen och för varje agent. **Opus är
-standard.** Frontmatterns modell är agentens standard; huvudsessionen anger `model` när
-agenten startas, efter uppgiften. Sessionen byter själv via `/model`, eller låter en billigare
-agent ta rutindelarna.
-
-Vilken modell som tar vad, och kostnadsspärrarna för Fable 5.2, står i skill
-`android:ai-model-choice` (pluginen) – Opus 5.6 är standard.
+Skill `android:ai-model-choice` (pluginen) är enda källan. Agenternas standard är frontmatterns
+`model` och `effort`.
 
 Skills `android:refine-issue` och `android:implement-issue` sätter och följer **Agent · modell · effort** per
-issue utifrån skillen (Dagbokens agenter och etapptabellen: `android-projekt` → Issues).
+issue utifrån skillen (Dagbokens agenter: `android-projekt` → Issues).
 
 ## Skills (`.claude/skills/`)
 

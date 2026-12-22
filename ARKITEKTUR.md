@@ -553,15 +553,15 @@ Trösklar och versioner ändras bara här och i filen de pekar på, med motiveri
   | Agent | Modell · effort | Används för |
   |---|---|---|
   | `dagboken-byggare` (ny) | Opus 5.6 · medium | portar, komponenter, skärmar på ramarna, CI-filer |
-  | `dagboken-arkitekt` (ny) | Opus 5.6 · high (Fable 5.2 vid väldigt komplexa issues) | datamodell, codecs, importen, rules, migrering |
+  | `dagboken-arkitekt` (ny) | Opus 5.6 · high | datamodell, codecs, importen, rules, migrering |
   | `android:testskrivare` (pluginen) | Sonnet 5.6 · medium | tester på tre eller fler nivåer, fixturer |
-  | `android:granskare` (pluginen) | sessionens modell · medium | diffen mot reglerna före varje PR – inte svagare än modellen som skrev koden |
+  | `android:granskare` (pluginen) | Opus 5.6 · medium | diffen mot reglerna före varje PR |
   | `android:ci-doktor` (pluginen) | Sonnet 5.6 · medium | röd CI, loggar, skärmdumpsdiffar |
   | `dagboken-db-inspektor` | Haiku 4.5 · low | läsfrågor mot Firestore via `tools/db` |
 
   Regel: går ett steg fel två gånger i rad flyttas det upp en nivå (`dagboken-byggare` → `dagboken-arkitekt`,
   Sonnet → Opus). Huvudsessionen orkestrerar och granskar; modellen väljs efter uppgiften
-  (`.claude/README.md` → Modellval).
+  (skill `android:ai-model-choice`).
 - **Kravlistan** behåller sina ID-serier; 3.x-lydelser som ändras står kvar strukna med
   hänvisning. NFR-15–18 (kort- och radstandarden) är mer genomarbetade än ReseApotekets och
   behålls som de är.
@@ -570,12 +570,8 @@ Trösklar och versioner ändras bara här och i filen de pekar på, med motiveri
 
 ## Etapper, modell och effort
 
-Grundregel: **Fable high** för allt som rör datamodell, migrering, rules och arkitekturval;
-**Opus 5.6** för skärmar, komponenter och CI-arbete; **Sonnet 5.6** för mekaniska portar med
-färdiga tester och för agenterna; **Haiku 4.5** bara för rena läsfrågor (`dagboken-db-inspektor`).
-Byt upp en nivå så fort något går fel två gånger i rad. Från 2026-11-10 gäller skill
-`android:ai-model-choice` för nya steg: Opus 5.6 som standard och Fable 5.2 (medium/high) bara med
-skäl – Fable-raderna nedan är etappernas historiska val.
+Modellvalet följer skill `android:ai-model-choice` (enda källan). Kolumnen Modell · effort nedan är
+etappernas historiska val och gäller inte för nya steg.
 
 | Etapp | Innehåll | PR | Modell · effort |
 |---|---|---|---|
