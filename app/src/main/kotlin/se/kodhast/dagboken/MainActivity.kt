@@ -20,6 +20,7 @@ import se.kodhast.dagboken.reminders.NotificationHelper
 import se.kodhast.dagboken.reminders.ReminderLaunch
 import se.kodhast.dagboken.reminders.ReminderSync
 import se.kodhast.dagboken.ui.AppRoot
+import se.kodhast.dagboken.ui.common.AppOpenings
 import se.kodhast.dagboken.ui.settings.AppTheme
 import se.kodhast.dagboken.ui.settings.AppThemeViewModel
 import se.kodhast.dagboken.ui.settings.setDagbokenContent
@@ -34,6 +35,8 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var healthPermissions: HealthPermissionsImpl
 
+    @Inject lateinit var openings: AppOpenings
+
     /** Vad en tryckt påminnelse ska öppna (NOT-9, NOT-11, NOT-12) tills navigationen tagit hand om det. */
     private val launch = MutableStateFlow<ReminderLaunch?>(null)
 
@@ -47,6 +50,8 @@ class MainActivity : ComponentActivity() {
         reminderSync.start()
         // Health Connects samtyckesdialog registreras före STARTED; läget läses om när appen kommer tillbaka (HLS-3, HLS-4).
         healthPermissions.attach(this)
+        // Idag avgör kortens startläge varje gång appen öppnas (HEM-22).
+        openings.attach(this)
         // Ny start: notisens önskan, en gång (från Senaste spelas den inte upp igen). Ombyggd: den som ännu inte hanterats.
         launch.value = if (savedInstanceState == null) {
             ReminderLaunch.consume(intent)?.also(notifications::dismiss)

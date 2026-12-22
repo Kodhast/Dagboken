@@ -31,6 +31,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalDate
@@ -98,6 +99,7 @@ import se.kodhast.dagboken.data.repository.ScreeningRepository
 import se.kodhast.dagboken.data.repository.SettingsRepository
 import se.kodhast.dagboken.data.repository.currentReminders
 import se.kodhast.dagboken.ui.common.AppErrors
+import se.kodhast.dagboken.ui.common.AppOpenings
 import se.kodhast.dagboken.ui.common.SelectedDay
 import se.kodhast.dagboken.ui.common.attemptingEach
 import se.kodhast.dagboken.ui.common.dataError
@@ -244,13 +246,49 @@ data class TodayContent(
      * (inga aktiviteter – ingen ny läsning), eller `null` när dagen saknar känslor – då visas inget kort.
      */
     val feelings: FeelingDay? = null,
-    /** Ihopfällda kort (HEM-22) – tomt = alla utfällda; hålls över dagbyten och persisteras inte. */
+    /** Ihopfällda kort (HEM-22), av användaren eller av appen när inget fanns att ta; hålls över dagbyten och persisteras inte. */
     val collapsed: ImmutableSet<TodayCard> = persistentSetOf()
 ) {
     val isToday: Boolean get() = date == today
 
     /** Doser som recepten ger saknas – kortet säger det och varför, aldrig "Allt avklarat" (HEM-10). */
     val dosesMissing: Boolean get() = missingCause != null
+
+    /**
+     * HEM-22: om något finns att ta idag – försenat, aktuellt, "Snart" eller en öppen vid behov-dos – eller om doser
+     * saknas, så att "Doser saknas" aldrig göms (HEM-10). `null` när det inte går att säga: en annan dag visas eller doserna laddas.
+     */
+    val hasDosesToTake: Boolean?
+        get() = when {
+            !isToday -> null
+            checklist.shown.isNotEmpty() || dosesMissing -> true
+            dosesPending -> null
+            else -> false
+        }
+}
+
+/**
+ * Kortens läge på Idag (HEM-22): de ihopfällda ([collapsed]) och vilka av dem appen själv fällt ihop ([byApp]) för att inget
+ * fanns att ta. [judged] är appöppningen (`AppOpenings`) som startläget senast avgjordes för – en gång per öppning.
+ */
+private data class CardFolds(val collapsed: Set<TodayCard> = emptySet(), val byApp: Set<TodayCard> = emptySet(), val judged: Int? = null) {
+    /** Användarens tryck på titelraden: kortet är därefter användarens, inte appens. */
+    fun toggled(card: TodayCard) = copy(collapsed = if (card in collapsed) collapsed - card else collapsed + card, byApp = byApp - card)
+
+    /**
+     * Läget för öppningen [opening]. Något att ta ([toTake]) fäller ut det appen stängt, när som helst, så att en dos aldrig göms.
+     * Inget att ta fäller ihop medicinkorten, men bara när appen öppnas – aldrig medan den används. `null` avgör inget än.
+     */
+    fun judgedFor(opening: Int, toTake: Boolean?): CardFolds = when {
+        toTake == null -> this
+        toTake -> CardFolds(collapsed - byApp, judged = opening)
+        opening == judged -> this
+        else -> CardFolds(collapsed + MEDICINE_CARDS, byApp + (MEDICINE_CARDS - collapsed), opening)
+    }
+
+    private companion object {
+        val MEDICINE_CARDS = setOf(TodayCard.MEDICINES, TodayCard.AS_NEEDED)
+    }
 }
 
 /** Ett meddelande efter ett snabbval: [text] med [args] (FAV-2, FAV-6). */
@@ -272,6 +310,7 @@ class TodayViewModel @Inject constructor(
     private val settings: SettingsRepository,
     private val illnesses: IllnessRepository,
     private val selectedDay: SelectedDay,
+    private val openings: AppOpenings,
     private val clock: Clock,
     private val zone: Provider<TimeZone>
 ) : ViewModel() {
@@ -306,7 +345,7 @@ class TodayViewModel @Inject constructor(
     private val week = MutableStateFlow<LocalDate?>(null)
     private val showDone = MutableStateFlow(false)
     private val showUpcoming = MutableStateFlow(false)
-    private val collapsed = MutableStateFlow<Set<TodayCard>>(emptySet())
+    private val folds = MutableStateFlow(CardFolds())
 
     /** Dagen konfettin redan fallit (HEM-19) – en gång per dag, så länge ViewModeln lever. */
     private val celebrated = MutableStateFlow<LocalDate?>(null)
@@ -397,10 +436,14 @@ class TodayViewModel @Inject constructor(
 
     /**
      * Per minut räknas bara det som beror på klockslaget: hälsningen och "Snart"/"Försenat" (MED-13). Hopfällda kort
-     * ([collapsed]) läggs till här – att fälla ihop ett kort räknar inte om dagen.
+     * ([folds]) läggs till här – att fälla ihop ett kort räknar inte om dagen – och startläget avgörs innan innehållet sänds,
+     * så att korten inte blinkar när appen öppnas (HEM-22).
      */
     private val content: Flow<TodayContent> =
-        combine(day, now, illness.onStart { emit(null) }, collapsed) { day, now, illness, collapsed -> day.at(clock(now), illness, collapsed) }
+        combine(day, now, illness.onStart { emit(null) }, folds, openings.count) { day, now, illness, _, opening ->
+            val content = day.at(clock(now), illness)
+            content.copy(collapsed = folds.updateAndGet { it.judgedFor(opening, content.hasDosesToTake) }.collapsed.toImmutableSet())
+        }
 
     /**
      * Det som beror på klockslaget [now] (hela minuter) i tidszonen [zone]. [exact] är ögonblicket då innehållet räknas om
@@ -486,7 +529,7 @@ class TodayViewModel @Inject constructor(
                 .toImmutableMap()
         }
 
-        fun at(moment: Moment, illness: Pair<IllnessEpisode, List<Checkin>>?, collapsed: Set<TodayCard>): TodayContent = TodayContent(
+        fun at(moment: Moment, illness: Pair<IllnessEpisode, List<Checkin>>?): TodayContent = TodayContent(
             today = today,
             date = date,
             week = week,
@@ -514,8 +557,7 @@ class TodayViewModel @Inject constructor(
             projectedIds = projectedIds,
             dosesPending = dosesPending,
             dosesOffline = dosesOffline,
-            feelings = feelings,
-            collapsed = collapsed.toImmutableSet()
+            feelings = feelings
         )
     }
 
@@ -611,7 +653,7 @@ class TodayViewModel @Inject constructor(
 
             TodayEvent.ToggleUpcoming -> showUpcoming.value = !showUpcoming.value
 
-            is TodayEvent.ToggleCard -> collapsed.update { if (event.card in it) it - event.card else it + event.card }
+            is TodayEvent.ToggleCard -> folds.update { it.toggled(event.card) }
 
             is TodayEvent.LogAsNeeded -> if (viewingToday) logAsNeeded(event.medicine, force = false)
 

@@ -80,6 +80,7 @@ import se.kodhast.dagboken.data.repository.ScreeningRepository
 import se.kodhast.dagboken.data.repository.testDoses
 import se.kodhast.dagboken.data.repository.testPrescriptions
 import se.kodhast.dagboken.testing.MainDispatcherRule
+import se.kodhast.dagboken.ui.common.AppOpenings
 import se.kodhast.dagboken.ui.common.SelectedDay
 import se.kodhast.dagboken.ui.common.dataError
 import se.kodhast.dagboken.ui.log.CooldownPrompt
@@ -121,7 +122,8 @@ class TodayViewModelTest {
         prescriptions: PrescriptionRepository = testPrescriptions(factory, doses, zone, clock),
         screenings: ScreeningRepository = DefaultScreeningRepository(factory, clock),
         illnesses: IllnessRepository = DefaultIllnessRepository(factory, clock),
-        selectedDay: SelectedDay = SelectedDay(factory.scope)
+        selectedDay: SelectedDay = SelectedDay(factory.scope),
+        openings: AppOpenings = AppOpenings()
     ) = TodayViewModel(
         doses,
         prescriptions,
@@ -130,6 +132,7 @@ class TodayViewModelTest {
         DefaultSettingsRepository(factory),
         illnesses,
         selectedDay,
+        openings,
         clock
     ) { zone }
 
@@ -530,6 +533,148 @@ class TodayViewModelTest {
         vm.onEvent(TodayEvent.ToggleCard(TodayCard.MEDICINES))
         runCurrent()
         assertEquals(setOf(TodayCard.MOOD), vm.content.collapsed, "ett kort fälls ut utan att påverka de andra")
+    }
+
+    private val medicineCards = setOf(TodayCard.MEDICINES, TodayCard.AS_NEEDED)
+
+    /** Dagens morgondos är tagen: bara kvällens kommande dos återstår – inget att ta kl. 10:30. */
+    private suspend fun seedMorningTaken() {
+        seed()
+        factory.doses().upsert(Dose(morning(), today, Slot.MORNING, "Levaxin", "100", "µg", DoseStatus.TAKEN, takenAt = at(today, 7, 0), prescriptionId = levaxin.id)).getOrThrow()
+    }
+
+    private fun TestScope.advanceClockTo(instant: Instant) {
+        clock.instant = instant
+        advanceTimeBy(1.minutes)
+        runCurrent()
+    }
+
+    /** Appen öppnas igen från bakgrunden (`AppOpeningsTest` prövar aktiviteten). */
+    private fun TestScope.reopen(openings: AppOpenings) {
+        openings.opened()
+        runCurrent()
+    }
+
+    @Test
+    fun `inget att ta när appen öppnas – Mediciner och Vid behov är stängda redan i det första innehållet (HEM-22)`() = runTest(main.dispatcher) {
+        seedMorningTaken()
+        val shown = mutableListOf<Set<TodayCard>>()
+        val vm = viewModel()
+        backgroundScope.launch { vm.state.collect { if (it is DetailUiState.Content) shown += it.value.collapsed } }
+        runCurrent()
+        assertEquals(listOf(evening()), vm.content.checklist.upcoming.map { it.dose.id })
+        assertEquals(setOf<Set<TodayCard>>(medicineCards), shown.toSet(), "korten blinkar aldrig utfällda")
+    }
+
+    @Test
+    fun `utan några mediciner alls är korten stängda (HEM-22)`() = runTest(main.dispatcher) {
+        val vm = started(viewModel())
+        assertTrue(vm.content.checklist.isEmpty)
+        assertEquals(medicineCards, vm.content.collapsed)
+    }
+
+    @Test
+    fun `en dos som blir aktuell fäller ut korten som appen stängt (HEM-22)`() = runTest(main.dispatcher) {
+        seedMorningTaken()
+        val vm = started(viewModel())
+        assertEquals(medicineCards, vm.content.collapsed)
+        advanceClockTo(at(today, 19, 0))
+        assertEquals(listOf(evening()), vm.content.checklist.shown.map { it.dose.id })
+        assertTrue(vm.content.collapsed.isEmpty())
+    }
+
+    @Test
+    fun `Ångra på en tagen dos fäller ut korten som appen stängt (HEM-22)`() = runTest(main.dispatcher) {
+        seedMorningTaken()
+        val vm = started(viewModel())
+        assertEquals(medicineCards, vm.content.collapsed)
+        vm.onEvent(TodayEvent.SetTaken(vm.content.checklist.done.single(), taken = false))
+        runCurrent()
+        assertTrue(vm.content.collapsed.isEmpty())
+    }
+
+    @Test
+    fun `ett kort användaren själv fällt ihop fälls inte ut av en dos eller en ny öppning (HEM-22)`() = runTest(main.dispatcher) {
+        seedMorningTaken()
+        val openings = AppOpenings()
+        val vm = started(viewModel(openings = openings))
+        // Appens stängning öppnad och stängd igen för hand: kortet är användarens.
+        repeat(2) { vm.onEvent(TodayEvent.ToggleCard(TodayCard.AS_NEEDED)) }
+        runCurrent()
+        assertEquals(medicineCards, vm.content.collapsed)
+        advanceClockTo(at(today, 19, 0))
+        assertEquals(setOf(TodayCard.AS_NEEDED), vm.content.collapsed)
+        reopen(openings)
+        assertEquals(setOf(TodayCard.AS_NEEDED), vm.content.collapsed)
+    }
+
+    @Test
+    fun `sista dosen stänger inget medan appen används, men nästa öppning gör det (HEM-22)`() = runTest(main.dispatcher) {
+        seed()
+        val openings = AppOpenings()
+        val vm = started(viewModel(openings = openings))
+        assertTrue(vm.content.collapsed.isEmpty(), "morgonens dos är att ta")
+        vm.onEvent(TodayEvent.SetTaken(vm.content.checklist.shown.single().dose, taken = true))
+        runCurrent()
+        assertTrue(vm.content.checklist.shown.isEmpty())
+        assertTrue(vm.content.collapsed.isEmpty(), "inget stängs medan appen används")
+        reopen(openings)
+        assertEquals(medicineCards, vm.content.collapsed)
+    }
+
+    @Test
+    fun `ett handutfällt kort står kvar tills appen öppnas på nytt (HEM-22)`() = runTest(main.dispatcher) {
+        seedMorningTaken()
+        val openings = AppOpenings()
+        val vm = started(viewModel(openings = openings))
+        vm.onEvent(TodayEvent.ToggleCard(TodayCard.AS_NEEDED))
+        advanceClockTo(at(today, 10, 31))
+        assertEquals(setOf(TodayCard.MEDICINES), vm.content.collapsed)
+        reopen(openings)
+        assertEquals(medicineCards, vm.content.collapsed)
+    }
+
+    @Test
+    fun `öppnad med en tidigare dag vald avgörs läget först när idag visas (HEM-22)`() = runTest(main.dispatcher) {
+        seed()
+        val openings = AppOpenings()
+        val vm = started(viewModel(openings = openings))
+        vm.onEvent(TodayEvent.SetTaken(vm.content.checklist.shown.single().dose, taken = true))
+        vm.onEvent(TodayEvent.SelectDate(yesterday))
+        runCurrent()
+        reopen(openings)
+        assertTrue(vm.content.collapsed.isEmpty())
+        vm.onEvent(TodayEvent.SelectDate(today))
+        runCurrent()
+        assertEquals(medicineCards, vm.content.collapsed)
+    }
+
+    @Test
+    fun `doser som saknas fäller ut korten som appen stängt, så att felet syns (HEM-10, HEM-22)`() = runTest(main.dispatcher) {
+        factory.prescriptions().upsert(levaxin.copy(slots = listOf(Slot.EVENING))).getOrThrow()
+        val attempt = CompletableDeferred<Unit>()
+        val failing = object : PrescriptionRepository by testPrescriptions(factory, doses, zone, clock) {
+            override suspend fun tidyUp(today: LocalDate): Result<Unit> = Result.success(Unit)
+            override suspend fun ensureDay(date: LocalDate, today: LocalDate): Result<Unit> {
+                attempt.await()
+                return Result.failure(DataError.QuotaExceeded)
+            }
+        }
+        val vm = started(viewModel(failing))
+        assertEquals(medicineCards, vm.content.collapsed, "bara en kommande dos")
+        attempt.complete(Unit)
+        runCurrent()
+        assertTrue(vm.content.dosesMissing)
+        assertTrue(vm.content.collapsed.isEmpty())
+    }
+
+    @Test
+    fun `midnatt med appen öppen stänger inget (HEM-22)`() = runTest(main.dispatcher) {
+        seed()
+        val vm = started(viewModel())
+        advanceClockTo(at(LocalDate(2026, 10, 5), 0, 0))
+        assertTrue(vm.content.checklist.shown.isEmpty(), "morgonens dos är kommande")
+        assertTrue(vm.content.collapsed.isEmpty())
     }
 
     @Test
@@ -1199,10 +1344,18 @@ class TodayViewModelTest {
         val vm = started(viewModel(slow))
         assertTrue(vm.content.dosesPending)
         assertNull(vm.content.dayDone)
+        assertTrue(vm.content.collapsed.isEmpty(), "inget avgörs medan doserna laddas (HEM-22)")
 
         attempt.complete(Unit)
         runCurrent()
         assertFalse(vm.content.dosesPending, "försöket gav utfall")
+        assertEquals(medicineCards, vm.content.collapsed)
+
+        // Recepten kommer sent ur den kalla cachen: dosen att ta fäller ut korten igen.
+        seed()
+        runCurrent()
+        assertTrue(vm.content.checklist.shown.isNotEmpty())
+        assertTrue(vm.content.collapsed.isEmpty())
     }
 
     @Test

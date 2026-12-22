@@ -45,6 +45,7 @@ import se.kodhast.dagboken.data.repository.DefaultSettingsRepository
 import se.kodhast.dagboken.data.repository.testDoses
 import se.kodhast.dagboken.data.repository.testPrescriptions
 import se.kodhast.dagboken.testing.MainDispatcherRule
+import se.kodhast.dagboken.ui.common.AppOpenings
 import se.kodhast.dagboken.ui.common.SelectedDay
 import se.kodhast.dagboken.ui.diary.DiaryEvent
 import se.kodhast.dagboken.ui.diary.DiaryViewModel
@@ -126,6 +127,7 @@ class ReadBudgetTest {
         DefaultSettingsRepository(factory),
         illnesses,
         SelectedDay(factory.scope),
+        AppOpenings(),
         clock
     ) { zone }
 
