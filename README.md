@@ -140,7 +140,7 @@ GitHub-secrets.
 **Nätverk** – tillåt dessa värdar:
 `firestore.googleapis.com`, `oauth2.googleapis.com`, `www.googleapis.com`,
 `registry.npmjs.org`, `dl.google.com`, `maven.google.com`, `services.gradle.org`,
-`plugins.gradle.org`, `repo.maven.apache.org`, och för Firebase-emulatorn (rules- och
+`plugins.gradle.org`, `maven-central.storage-download.googleapis.com`, `repo.maven.apache.org`, och för Firebase-emulatorn (rules- och
 rundturstesterna) `storage.googleapis.com`.
 
 ### Läsa databasen från sessionen
