@@ -1,6 +1,6 @@
 name: Rules- och rundturstester
 description: >-
-  Node 22, Java 21 och tools/db:s tester mot Firebase-emulatorn med ett demo-projekt – inga
+  Node 24, Java 25 och tools/db:s tester mot Firebase-emulatorn med ett demo-projekt – inga
   riktiga Firebase-hemligheter (skill data-safety-backup). Kräver att repot redan är utcheckat.
 
 runs:

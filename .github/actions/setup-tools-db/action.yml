@@ -1,6 +1,6 @@
 name: tools/db
 description: >-
-  Node 22 med npm-cache och tools/db:s beroenden, utan livscykelskript. Kräver att repot redan
+  Node 24 med npm-cache och tools/db:s beroenden, utan livscykelskript. Kräver att repot redan
   är utcheckat. Gemensamt för rules-tester, rules-deploy och backup (skill ci-budget).
 
 inputs:
@@ -12,10 +12,10 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: Node 22
+    - name: Node 24
       uses: actions/setup-node@v4
       with:
-        node-version: '22'
+        node-version: '24'
         cache: npm
         cache-dependency-path: tools/db/package-lock.json
 
