@@ -214,7 +214,7 @@ chatten (skill [`data-privacy-security`](.claude/skills/data-privacy-security/SK
 5. **GitHub-secrets för release:** `SIGNING_KEYSTORE_BASE64` (`base64 -w0 dagboken.jks`),
    `SIGNING_STORE_PASSWORD`, `SIGNING_KEY_ALIAS`, `SIGNING_KEY_PASSWORD` – samma som i 3.x.
 
-**Testa reglerna lokalt** (kräver Java 21; startar Firebase-emulatorn med ett demo-projekt och rör
+**Testa reglerna lokalt** (kräver Java 25; startar Firebase-emulatorn med ett demo-projekt och rör
 aldrig den riktiga databasen):
 ```bash
 npm ci --prefix tools/db

@@ -32,6 +32,7 @@ jobs:
         with:
           token: ${{ secrets.GPR_TOKEN }}
 
+      # Firebase-emulatorn kör på Java 25 (setup-firebase-emulator); appen byggs med 21 (JAVA_HOME_21_X64).
       # Kontraktstestet för FirestoreCollection kör mot Firebase-emulatorerna (firestore + auth)
       # på värddatorn – aldrig mot den riktiga databasen.
       - uses: ./.github/actions/setup-tools-db
@@ -57,7 +58,7 @@ jobs:
           disable-animations: true
           disk-size: 4G
           emulator-options: -no-window -no-boot-anim -no-snapshot -camera-back none -gpu swiftshader_indirect
-          script: npx --prefix tools/db firebase emulators:exec --only firestore,auth --project demo-dagboken "./gradlew --configuration-cache :app:connectedDebugAndroidTest"
+          script: npx --prefix tools/db firebase emulators:exec --only firestore,auth --project demo-dagboken "JAVA_HOME=$JAVA_HOME_21_X64 ./gradlew --configuration-cache :app:connectedDebugAndroidTest"
 
       # connectedDebugAndroidTest skriver inga testnamn i loggen – fallerade tester och deras första
       # rader syns här och i jobbsammanfattningen, utan att artifacten behöver laddas ner.

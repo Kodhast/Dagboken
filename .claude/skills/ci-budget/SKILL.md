@@ -45,7 +45,7 @@ resten med `dorny/paths-filter`.
 - **Gradle build cache** (`org.gradle.caching=true` + `gradle/actions/setup-gradle`) gör
   att oförändrade testtasks blir `FROM-CACHE`/`UP-TO-DATE` även inom en modul. Det kräver
   deterministiska tester (regel 2).
-- **Firebase-emulatorn är inte Android-emulatorn.** Den kräver Java 21 och `firebase-tools`,
+- **Firebase-emulatorn är inte Android-emulatorn.** Den kräver Java 25 och `firebase-tools`,
   tar ca 1–2 minuter med cache och körs bara i jobbet `rules` (filter `tools`). Android-emulatorn
   körs bara i jobbet `instrumented` (filter `instrumented`).
 - **Node ≥ 22** pinnas i alla jobb som kör `node --test` (globmönster kräver Node 21+).
@@ -96,7 +96,7 @@ agenter som finns. Framåtreferenser står i `.github/scripts/link-allowlist.txt
 ## Dagbokens composite actions och token
 
 - Gemensamma steg i composite actions (`.github/actions/setup-build` = `check-gpr-token` + `setup-android`, `doc-checks`,
-  `open-issue-on-failure`, `setup-tools-db`, `setup-firebase-emulator` = Java 21 + emulatorcache,
+  `open-issue-on-failure`, `setup-tools-db`, `setup-firebase-emulator` = Java 25 + emulatorcache,
   `rules-tests`, `deploy-rules`) – en ändring, alla flöden.
 - Varje jobb som kör Gradle mot `:app` löser android-ui ur GitHub Packages: det börjar efter checkout med
   steget "GPR_TOKEN når android-ui" (composite action `check-gpr-token`, en sekund; skill
